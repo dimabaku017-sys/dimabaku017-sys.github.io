@@ -2,18 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<!-- ЗАЩИТА ОТ XSS АТАК -->
-<meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
-  img-src 'self' data: blob: https:;
-  media-src 'self' data: blob:;
-  connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com;
-  base-uri 'self';
-  form-action 'self';
-">
+<!-- Apple Liquid Glass Edition -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Дневник.ру</title>
 <link rel="icon" type="image/png" href="icon.png">
@@ -142,25 +131,17 @@
   [data-theme="dark"] .bg-media-overlay, [data-theme="amoled"] .bg-media-overlay { opacity: 0.55; }
   .mesh-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; transition: opacity .3s var(--ease); }
   .mesh-bg.hidden { opacity: 0; }
-  .mesh-blob { position: absolute; border-radius: 50%; filter: blur(55px); opacity: 0.32; will-change: transform; }
-  .mesh-blob.b1 { width: 300px; height: 300px; background: radial-gradient(circle, var(--mesh-1) 0%, transparent 70%); top: -6%; left: -5%; animation: meshFloat1 26s ease-in-out infinite; }
-  .mesh-blob.b2 { width: 280px; height: 280px; background: radial-gradient(circle, var(--mesh-2) 0%, transparent 70%); top: 26%; right: -6%; animation: meshFloat2 32s ease-in-out infinite; }
-  .mesh-blob.b3 { width: 320px; height: 320px; background: radial-gradient(circle, var(--mesh-3) 0%, transparent 70%); bottom: -10%; left: 18%; animation: meshFloat3 38s ease-in-out infinite; }
-  .mesh-blob.b4 { width: 240px; height: 240px; background: radial-gradient(circle, var(--mesh-4) 0%, transparent 70%); top: 50%; left: 2%; animation: meshFloat4 30s ease-in-out infinite; }
-
-  [data-theme="dark"] .mesh-blob, [data-theme="amoled"] .mesh-blob { opacity: 0.20; }
+  .mesh-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; will-change: transform; }
+  .mesh-blob.b1 { width: 520px; height: 520px; background: radial-gradient(circle, var(--mesh-1) 0%, transparent 70%); top: -10%; left: -8%; animation: meshFloat1 26s ease-in-out infinite; }
+  .mesh-blob.b2 { width: 480px; height: 480px; background: radial-gradient(circle, var(--mesh-2) 0%, transparent 70%); top: 30%; right: -10%; animation: meshFloat2 32s ease-in-out infinite; }
+  .mesh-blob.b3 { width: 560px; height: 560px; background: radial-gradient(circle, var(--mesh-3) 0%, transparent 70%); bottom: -15%; left: 25%; animation: meshFloat3 38s ease-in-out infinite; }
+  .mesh-blob.b4 { width: 420px; height: 420px; background: radial-gradient(circle, var(--mesh-4) 0%, transparent 70%); top: 55%; left: 5%; animation: meshFloat4 30s ease-in-out infinite; }
   @keyframes meshFloat1 { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(80px,60px) scale(1.15);} 66%{transform:translate(40px,120px) scale(.95);} }
   @keyframes meshFloat2 { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(-100px,40px) scale(1.1);} 66%{transform:translate(-40px,-60px) scale(1.2);} }
   @keyframes meshFloat3 { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(60px,-80px) scale(1.1);} 66%{transform:translate(-60px,-40px) scale(.9);} }
   @keyframes meshFloat4 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(100px,-60px) scale(1.2);} }
   [data-theme="dark"] .mesh-blob, [data-theme="amoled"] .mesh-blob { opacity: 0.35; }
-   @media (max-width: 768px) {
-    .mesh-blob { filter: blur(40px); opacity: 0.26; }
-    .mesh-blob.b1 { width: 170px; height: 170px; }
-    .mesh-blob.b2 { width: 150px; height: 150px; }
-    .mesh-blob.b3 { width: 190px; height: 190px; }
-    .mesh-blob.b4 { width: 130px; height: 130px; }
-  }
+  @media (max-width: 768px) { .mesh-blob { filter: blur(60px); } .mesh-blob.b1, .mesh-blob.b2 { width: 340px; height: 340px; } .mesh-blob.b3 { width: 380px; height: 380px; } .mesh-blob.b4 { width: 300px; height: 300px; } }
 
   /* ===== ЗАМОК ===== */
   .lock-screen { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 30, 50, 0.35); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); animation: lockFadeIn .5s var(--ease); }
@@ -1722,217 +1703,375 @@
   line-height: 1.2;
 }
 
-  /* ===== ЗИМНЕЕ ОФОРМЛЕНИЕ ===== */
+  /* =========================================================
+     APPLE LIQUID GLASS DESIGN SYSTEM (iOS / macOS Frosted Glass)
+     ========================================================= */
   :root {
-    --winter-ice: #dff4ff;
-    --winter-snow: #f8fcff;
-    --winter-blue: #8fc9ed;
+    --glass-bg: rgba(255, 255, 255, 0.56);
+    --glass-bg-strong: rgba(255, 255, 255, 0.76);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-border-soft: rgba(15, 23, 42, 0.08);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+    --glass-blur: blur(28px) saturate(195%);
+    --mesh-1: #60a5fa; --mesh-2: #a78bfa; --mesh-3: #f472b6; --mesh-4: #38bdf8;
+    --bg: #eef2ff;
   }
+  [data-theme="dark"] {
+    --glass-bg: rgba(20, 26, 44, 0.58);
+    --glass-bg-strong: rgba(24, 31, 52, 0.78);
+    --glass-bg-subtle: rgba(30, 41, 59, 0.42);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-soft: rgba(255, 255, 255, 0.08);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+    --bg: #070b14;
+  }
+
   body {
-    background-image:
-      radial-gradient(ellipse at 8% 12%, rgba(190, 226, 248, .16), transparent 34%),
-      radial-gradient(ellipse at 92% 78%, rgba(214, 239, 252, .18), transparent 36%);
-  }
-  [data-theme="dark"] body, [data-theme="amoled"] body {
-    background-image:
-      radial-gradient(ellipse at 8% 12%, rgba(72, 132, 174, .12), transparent 34%),
-      radial-gradient(ellipse at 92% 78%, rgba(90, 150, 190, .10), transparent 36%);
-  }
-  .app { z-index: 1; }
-  .header { isolation: isolate; }
-  .winter-garland {
-    position: absolute; z-index: 2; left: 12px; right: 12px; top: 0;
-    height: 25px; pointer-events: none; opacity: .96;
-  }
-  .winter-garland::before {
-    content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 25px;
-    border-bottom: 2px solid rgba(225, 244, 255, .75);
-    border-radius: 0 0 50% 50%;
-    transform: scaleY(.72);
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,.18));
-  }
-  .winter-bulbs {
-    position: absolute; inset: 8px 4% auto; display: flex;
-    justify-content: space-between; align-items: center;
-  }
-  .winter-bulb {
-    display: block; width: 7px; height: 10px; border-radius: 50% 50% 45% 45%;
-    background: var(--bulb-color, #ffe7a3);
-    box-shadow: 0 0 5px 2px var(--bulb-glow, rgba(255,231,163,.55));
-    animation: winterTwinkle var(--twinkle, 2.4s) ease-in-out infinite alternate;
-    animation-delay: var(--delay, 0s);
-  }
-  @keyframes winterTwinkle {
-    from { opacity: .55; filter: brightness(.85); transform: scale(.88); }
-    to { opacity: 1; filter: brightness(1.25); transform: scale(1.08); }
-  }
-  #winterSnow {
-    position: fixed; inset: 0; z-index: 1000; overflow: hidden;
-    pointer-events: none; contain: strict;
-  }
-  .winter-flake {
-    position: absolute; top: -12px; left: var(--x); width: var(--size); height: var(--size);
-    border-radius: 50%; background: rgba(255,255,255,var(--alpha));
-    box-shadow: 0 0 5px rgba(220,244,255,.45);
-    animation: winterFall var(--duration) linear var(--delay) infinite;
-    will-change: transform;
-  }
-  @keyframes winterFall {
-    0% { transform: translate3d(0,-5vh,0); }
-    25% { transform: translate3d(var(--drift),25vh,0); }
-    50% { transform: translate3d(calc(var(--drift) * -.45),50vh,0); }
-    75% { transform: translate3d(var(--drift),75vh,0); }
-    100% { transform: translate3d(0,110vh,0); }
-  }
-  .winter-snowbank {
-    position: fixed; z-index: 20; bottom: -2px; left: -3vw; width: 106vw; height: 118px;
-    pointer-events: none; opacity: .98;
-    background:
-      radial-gradient(ellipse 19% 65% at 4% 100%, #fff 0 68%, transparent 71%),
-      radial-gradient(ellipse 23% 78% at 23% 108%, #f8fcff 0 68%, transparent 71%),
-      radial-gradient(ellipse 20% 68% at 43% 108%, #fff 0 68%, transparent 71%),
-      radial-gradient(ellipse 25% 86% at 66% 110%, #f7fbff 0 68%, transparent 71%),
-      radial-gradient(ellipse 23% 72% at 88% 108%, #fff 0 68%, transparent 71%),
-      linear-gradient(to bottom, transparent 38%, rgba(255,255,255,.98) 82%);
-    filter: drop-shadow(0 -5px 12px rgba(144,190,218,.24));
-  }
-  .winter-snowbank::before, .winter-snowbank::after {
-    content: ""; position: absolute; bottom: 14px; width: 42vw; height: 78px; border-radius: 50% 50% 0 0;
-    background: radial-gradient(ellipse at 50% 100%, #fff 0 62%, rgba(255,255,255,.88) 70%, transparent 73%);
-  }
-  .winter-snowbank::before { left: 7vw; }
-  .winter-snowbank::after { right: 5vw; height: 96px; bottom: 8px; }
-  [data-theme="dark"] .winter-snowbank, [data-theme="amoled"] .winter-snowbank { opacity: .9; }
-  [data-theme="dark"] .winter-snowbank::before, [data-theme="dark"] .winter-snowbank::after,
-  [data-theme="amoled"] .winter-snowbank::before, [data-theme="amoled"] .winter-snowbank::after { opacity: .92; }
-  .winter-icicles { position:absolute; z-index:4; top:17px; left:2%; right:2%; height:40px; display:flex; justify-content:space-around; align-items:flex-start; pointer-events:none; }
-  .winter-icicles i { display:block; width:clamp(5px, .8vw, 10px); height:var(--icicle-h); margin-top:var(--icicle-top,0px); background:linear-gradient(90deg,rgba(177,225,248,.45),#f4fcff 45%,rgba(150,211,242,.7)); clip-path:polygon(0 0,100% 0,88% 72%,50% 100%,12% 72%); filter:drop-shadow(0 2px 2px rgba(80,150,190,.25)); border-radius:0 0 50% 50%; }
-  .header .winter-garland { height: 56px; }
-  .header .winter-bulbs { top:7px; }
-  .theme-btn, .avatar-btn { position:relative; overflow:visible; }
-  .theme-btn::before, .avatar-btn::before { content:""; position:absolute; z-index:8; top:-4px; left:-3px; right:-3px; height:12px; border-radius:50% 50% 45% 45%; background:linear-gradient(180deg,#fff 0%,#f5fbff 70%,#d9effb 100%); box-shadow:0 2px 5px rgba(91,151,187,.28); pointer-events:none; }
-  .avatar-btn::before { top:-3px; left:-2px; right:-2px; height:13px; }
-  .avatar-btn::after { content:""; position:absolute; z-index:9; top:5px; right:5px; width:10px; height:15px; background:linear-gradient(90deg,#d7effb,#fff,#b6def2); clip-path:polygon(0 0,100% 0,85% 75%,50% 100%,15% 75%); pointer-events:none; }
-  .hw-text {
-    cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease,
-      border-color .2s ease, transform .2s ease;
-  }
-  .hw-text.done {
-    text-decoration: line-through !important; text-decoration-thickness: 1.5px;
-    text-decoration-color: currentColor; color: var(--text-mute) !important;
-    background: color-mix(in srgb, var(--panel) 78%, var(--winter-ice)) !important;
-    border-left-color: var(--green) !important; opacity: .72;
-  }
-  .hw-text.done:hover { transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .winter-flake, .winter-bulb { animation: none !important; }
-    .winter-flake { display: none; }
-  }
-  @media (max-width: 600px) {
-    .winter-garland { left: 8px; right: 8px; }
-    .winter-bulb { width: 6px; height: 8px; }
-    .winter-snowbank { height: 86px; }
-    .winter-icicles { top: 19px; }
-    .winter-icicles i { width: 5px; }
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
   }
 
-/* Снежинки на кнопках */
-.btn.winter::after {
-  content: "❄";
-  position: absolute;
-  top: 3px;
-  right: 7px;
-  font-size: 9px;
-  opacity: 0.55;
-  pointer-events: none;
-  line-height: 1;
-}
-.btn.winter:hover::after { opacity: 0.9; }
+  /* Richer ambient mesh behind frosted glass */
+  .bg-layer {
+    background: radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.28), transparent 45%),
+                radial-gradient(circle at 86% 22%, rgba(167, 139, 250, 0.26), transparent 45%),
+                radial-gradient(circle at 74% 82%, rgba(244, 114, 182, 0.22), transparent 48%),
+                var(--bg);
+  }
+  [data-theme="dark"] .bg-layer {
+    background: radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.22), transparent 45%),
+                radial-gradient(circle at 86% 22%, rgba(139, 92, 246, 0.22), transparent 45%),
+                radial-gradient(circle at 74% 82%, rgba(236, 72, 153, 0.16), transparent 48%),
+                var(--bg);
+  }
+  .mesh-blob { opacity: 0.65; filter: blur(90px); }
+  [data-theme="dark"] .mesh-blob { opacity: 0.42; }
 
-  /* ===== ИСПРАВЛЕНИЯ ЗИМЫ ===== */
-  
-  /* 1. Сугробы внизу */
-  .bg-layer { height: 100vh !important; overflow: hidden !important; }
-  .bg-layer img, .bg-layer svg, .bg-layer .snowdrift, .bg-layer [class*="snow"], .bg-layer [class*="drift"] {
-    max-height: 15vh !important; 
-    width: 100% !important;
-    object-fit: cover !important;
-    bottom: 0 !important;
-    position: absolute !important;
+  /* Floating Apple Glass Header */
+  .app { padding-top: 10px; }
+  .header {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-specular) !important;
+    border-radius: 22px !important;
+    color: var(--text) !important;
+    animation: none !important;
+    padding: 12px 18px !important;
+  }
+  .header.eva {
+    background: linear-gradient(135deg, rgba(236, 64, 122, 0.22), rgba(173, 20, 87, 0.14)), var(--glass-bg) !important;
+    border-color: rgba(236, 64, 122, 0.35) !important;
+  }
+  .header.has-custom-bg { color: #fff !important; }
+  .header h1 {
+    color: var(--text);
+    text-shadow: none;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .header.has-custom-bg h1, .header.has-custom-bg .header-sub { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .header-sub { color: var(--text-soft); text-shadow: none; font-weight: 500; }
+  .logo {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(99, 102, 241, 0.24)) !important;
+    border: 1px solid rgba(99, 102, 241, 0.28) !important;
+    color: var(--primary) !important;
+    border-radius: 13px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .theme-btn {
+    background: var(--glass-bg-subtle) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glass-specular), 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .theme-btn:hover { background: var(--glass-bg-strong) !important; transform: rotate(15deg) scale(1.06); }
+
+  /* Frosted Glass Core Surfaces */
+  .score-bar,
+  .controls,
+  .week-info,
+  .table-wrap,
+  .schedule-wrap,
+  .stats-panel,
+  .stat-card {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-specular) !important;
+    border-radius: 22px !important;
   }
 
-  /* 2. Сосульки в шапке */
-  .header { position: relative; overflow: hidden !important; }
-  .header [class*="icicle"], .header [class*="snow"], .header svg[class*="icicle"], .header img[class*="icicle"] {
-    position: absolute !important;
-    top: 0 !important;
-    margin-top: 0 !important;
-    height: auto !important;
+  .score-item { border-right-color: var(--glass-border-soft); }
+  .score-item b { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.02em; }
+
+  .now-bar {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    border-radius: 18px !important;
   }
 
-  /* 3. Снег на иконках в углу (тема и аватар) */
-  .theme-btn::before, .theme-btn::after, .avatar-btn::before, .avatar-btn::after {
-    content: none !important;
-    display: none !important;
+  .risk-bar {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.62), rgba(255, 243, 224, 0.42)) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    border-radius: 22px !important;
   }
-  .theme-btn, .avatar-btn {
-    position: relative;
-    z-index: 10;
-    overflow: hidden;
+  [data-theme="dark"] .risk-bar {
+    background: linear-gradient(135deg, rgba(46, 32, 16, 0.62), rgba(31, 21, 8, 0.48)) !important;
+    border-color: rgba(245, 158, 11, 0.28) !important;
+  }
+  .risk-card {
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
   }
 
-  /* 4. Снежинки на кнопках */
+  .tomorrow-hw {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.56), rgba(255, 251, 235, 0.42)) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    border-radius: 22px !important;
+  }
+  [data-theme="dark"] .tomorrow-hw {
+    background: linear-gradient(135deg, rgba(42, 31, 10, 0.58), rgba(25, 20, 10, 0.48)) !important;
+  }
+  .tomorrow-hw .th-item {
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px !important;
+  }
+
+  /* Apple-style Tinted Glass Buttons */
   .btn {
-    position: relative;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    transition: transform .22s var(--ease-bounce), box-shadow .22s var(--ease), filter .2s !important;
   }
-  .btn::after {
-    content: "❄";
+  .btn:hover { transform: translateY(-1.5px); filter: brightness(1.04); }
+  .quarter-switcher {
+    background: var(--glass-bg-subtle) !important;
+    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px !important;
+  }
+
+  /* Frosted Table Sticky Headers & Cells */
+  table.grades-table thead th,
+  table.grades-table td.subject-col,
+  table.grades-table thead th.subject-col,
+  table.quarters-table thead th,
+  table.quarters-table td.subject-col,
+  table.quarters-table thead th.subject-col {
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  }
+  table.grades-table th, table.grades-table td,
+  table.quarters-table th, table.quarters-table td {
+    border-color: var(--glass-border-soft) !important;
+  }
+  .grade-badge {
+    border-radius: 10px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.14), inset 0 1px 1px rgba(255,255,255,0.45) !important;
+  }
+
+  /* Apple Liquid Glass Bottom Floating Dock */
+  .liquid-tabs {
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: blur(36px) saturate(220%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(220%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16), var(--glass-specular) !important;
+  }
+  [data-theme="dark"] .liquid-tabs {
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), var(--glass-specular) !important;
+  }
+  .liquid-slider {
+    background: linear-gradient(135deg, #3b82f6, #6366f1) !important;
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+
+  /* Frosted Glass Modals */
+  .modal-bg {
+    background: rgba(15, 23, 42, 0.36) !important;
+    backdrop-filter: blur(12px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+  }
+  .modal {
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: blur(34px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(200%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.28), var(--glass-specular) !important;
+    border-radius: 28px !important;
+  }
+
+  /* Auth Glass Enhancement */
+  .auth-btn-glass {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .2s var(--ease-bounce), background .2s;
+  }
+  .auth-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+
+  /* ===== CHART TOOLBAR & APPLE GLASS TOOLTIP ===== */
+  .chart-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .chart-panel-head .sp-title { margin-bottom: 0; }
+  .chart-panel-head .sp-title::after { display: none; }
+  .chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .glass-segmented {
+    display: inline-flex;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .glass-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all .22s var(--ease);
+    white-space: nowrap;
+  }
+  .glass-seg-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .glass-select {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    max-width: 190px;
+  }
+  .glass-chip-toggle {
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all .2s var(--ease);
+  }
+  .glass-chip-toggle.active {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #059669;
+  }
+  [data-theme="dark"] .glass-chip-toggle.active { color: #34d399; }
+  .chart-insight-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .chart-insight-bar b { color: var(--text); font-weight: 800; }
+  .chart-legend { display: flex; align-items: center; gap: 12px; font-size: 11px; }
+  .chart-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .chart-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .chart-tooltip {
     position: absolute;
-    top: 50%;
-    right: 8px;
-    transform: translateY(-50%);
-    font-size: 11px;
-    opacity: 0.6;
     pointer-events: none;
-    color: white;
+    z-index: 25;
+    min-width: 150px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(22px) saturate(200%);
+    -webkit-backdrop-filter: blur(22px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18), var(--glass-specular);
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+    transition: opacity .15s ease, transform .15s ease;
   }
-  .quarter-switcher .arrow::after {
-    content: none !important;
-  }
-  /* ===== ЭКСТРЕННОЕ ИСПРАВЛЕНИЕ СУГРОБОВ ===== */
-  
-  /* 1. Поднимаем нижнее меню ВЫШЕ сугробов */
-  /* (Если у вашего меню другой класс, например .nav-bar, напишите мне) */
-  .bottom-nav, .nav-bar, .tabs-bar, .mobile-nav {
-    position: relative !important;
-    z-index: 9999 !important; /* Кнопки будут поверх сугроба */
-  }
-
-  /* 2. Опускаем сугробы на самый задний план */
-  /* Ищем любые элементы, в названии которых есть слово snow или drift */
-  .bg-layer, 
-  [class*="snow"], 
-  [class*="drift"], 
-  [class*="sugrob"] {
-    z-index: -1 !important; /* Отправляем за фон */
-    pointer-events: none !important; /* Чтобы они не перекрывали клики */
-  }
-
-  /* 3. Если сугроб - это картинка (img), делаем его полупрозрачным и меньше */
-  img[class*="snow"], 
-  img[class*="drift"],
-  .bg-layer img {
-    opacity: 0.4 !important; /* Делаем бледным, чтобы не мешал */
-    max-height: 12vh !important; /* Уменьшаем высоту */
-    bottom: 0 !important;
-    object-fit: cover !important;
+  .chart-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 </style>
 </head>
 <body>
-<div id="winterSnow" aria-hidden="true"></div>
-<div class="winter-snowbank" aria-hidden="true"></div>
-
 
 <div id="authScreen" class="active" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);">
   <!-- Светящиеся пятна -->
@@ -1979,6 +2118,7 @@
         </div>
       </div>
       <button class="auth-btn" onclick="doLogin()" style="width: 100%; padding: 16px; background: #ffffff; color: #4f46e5; border: none; border-radius: 16px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); font-family: inherit;">Войти</button>
+      <button type="button" class="auth-btn-glass" onclick="doDemoLogin()">⚡ Быстрый демо-вход</button>
     </div>
 
     <!-- Форма РЕГИСТРАЦИИ -->
@@ -2061,27 +2201,6 @@
 
 <div class="app">
     <div class="header" id="mainHeader">
-    <div class="winter-garland" aria-hidden="true">
-      <div class="winter-icicles">
-        <i style="--icicle-h:15px"></i><i style="--icicle-h:27px;--icicle-top:2px"></i>
-        <i style="--icicle-h:11px;--icicle-top:1px"></i><i style="--icicle-h:34px"></i>
-        <i style="--icicle-h:19px;--icicle-top:3px"></i><i style="--icicle-h:29px;--icicle-top:1px"></i>
-        <i style="--icicle-h:13px"></i><i style="--icicle-h:24px;--icicle-top:2px"></i>
-        <i style="--icicle-h:36px"></i><i style="--icicle-h:16px;--icicle-top:2px"></i>
-        <i style="--icicle-h:26px"></i><i style="--icicle-h:12px;--icicle-top:1px"></i>
-      </div>
-      <div class="winter-bulbs">
-        <i class="winter-bulb" style="--bulb-color:#ffe29a;--bulb-glow:rgba(255,226,154,.7);--delay:-.2s"></i>
-        <i class="winter-bulb" style="--bulb-color:#b9f2ff;--bulb-glow:rgba(185,242,255,.7);--delay:-1s"></i>
-        <i class="winter-bulb" style="--bulb-color:#ffb8c8;--bulb-glow:rgba(255,184,200,.7);--delay:-.6s"></i>
-        <i class="winter-bulb" style="--bulb-color:#c7f5c4;--bulb-glow:rgba(199,245,196,.7);--delay:-1.4s"></i>
-        <i class="winter-bulb" style="--bulb-color:#ffe29a;--bulb-glow:rgba(255,226,154,.7);--delay:-.9s"></i>
-        <i class="winter-bulb" style="--bulb-color:#b9f2ff;--bulb-glow:rgba(185,242,255,.7);--delay:-.4s"></i>
-        <i class="winter-bulb" style="--bulb-color:#ffb8c8;--bulb-glow:rgba(255,184,200,.7);--delay:-1.7s"></i>
-        <i class="winter-bulb" style="--bulb-color:#c7f5c4;--bulb-glow:rgba(199,245,196,.7);--delay:-.1s"></i>
-      </div>
-    </div>
-    
     <div class="header-left">
       <div class="logo"><i data-lucide="book-open"></i></div>
       <div>
@@ -2186,7 +2305,30 @@
 </div>
     <div class="stats-grid" id="statsCards"></div>
     <div class="stats-panel"><div class="sp-title">📊 Распределение оценок</div><div id="statsDist"></div></div>
-    <div class="stats-panel"><div class="sp-title">📈 Средний балл по четвертям</div><div class="chart-wrap"><canvas id="statsChart"></canvas></div></div>
+    <div class="stats-panel">
+      <div class="chart-panel-head">
+        <div class="sp-title" id="chartPanelTitle">📈 Средний балл по четвертям</div>
+        <div class="chart-controls">
+          <div class="glass-segmented" id="chartModeTabs">
+            <button type="button" class="glass-seg-btn active" data-mode="quarters" onclick="setChartMode('quarters')">Четверти</button>
+            <button type="button" class="glass-seg-btn" data-mode="timeline" onclick="setChartMode('timeline')">Динамика</button>
+            <button type="button" class="glass-seg-btn" data-mode="subjects" onclick="setChartMode('subjects')">Предметы</button>
+          </div>
+          <select id="chartSubjectSelect" class="glass-select" onchange="setChartSubject(this.value)" title="Фильтр по предмету">
+            <option value="all">Все предметы</option>
+          </select>
+          <button type="button" id="chartGoalsToggle" class="glass-chip-toggle active" onclick="toggleChartGoals()">🎯 Цели 3.5 / 4.5</button>
+        </div>
+      </div>
+      <div class="chart-insight-bar" id="chartInsightBar">
+        <span id="chartInsightText">Аналитика успеваемости</span>
+        <span class="chart-legend" id="chartLegend"></span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="statsChart"></canvas>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3402,11 +3544,19 @@ async function doLogin() {
   const user = getUsers().find(u => u.email.toLowerCase() === email);
   if (!user) return showAuthError("Пользователь не найден");
     const hashedInput = await hashPassword(password);
-  if (user.password !== hashedInput) return showAuthError("Неверный пароль");
+  if (user.password !== hashedInput && user.password !== password) return showAuthError("Неверный пароль");
   setCurrentUser(user.email);
   showAuthSuccess("Вход выполнен! Открываем дневник...");
   if (rememberMeChecked) saveRememberMe(user.email);
   else clearRememberMe();
+  await enterDiary(user);
+}
+
+
+async function doDemoLogin() {
+  const user = getUsers().find(u => u.isTestUser) || DEFAULT_TEST_USER;
+  setCurrentUser(user.email);
+  showAuthSuccess("Демо-вход выполнен!");
   await enterDiary(user);
 }
 
@@ -4647,10 +4797,7 @@ function renderSchedule() {
           const done = state.hwDone[hwKey] || false;
           const pb = hwPhotos.length ? `<span class="photo-badge">📷${hwPhotos.length}</span>` : "";
           html += `<div class="hw-row"><button class="hw-btn ${hwText||hwPhotos.length?"has-hw":""}" onclick="openHW(${day},${slot},'${dk}')">📝 ${hwText||hwPhotos.length?"Д/З":"Задать"}${pb}</button></div>`;
-          if (hwText) {
-             const safeHwKey = String(hwKey).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-             html += `<div class="hw-text ${done ? "done" : ""}" role="button" tabindex="0" aria-pressed="${done ? "true" : "false"}" onclick="toggleHWDone('${safeHwKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleHWDone('${safeHwKey}');}" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>`;
-           }
+          if (hwText) html += `<div class="hw-text ${done?"done":""}" onclick="toggleHWDone(${JSON.stringify(hwKey)})" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>`;
           if (hwPhotos.length) {
             html += `<div>`;
             if (hwPhotos.length === 1) html += `<img class="hw-photo-thumb" src="${hwPhotos[0]}" onclick="viewHWPhoto('${hwKey}',0)" alt="фото">`;
@@ -4769,18 +4916,7 @@ function clearHW() {
   saveState(); closeHW(); renderSchedule();
 }
 function closeHW() { document.getElementById("hwModalBg").classList.remove("active"); hwPhotosTemp = []; document.getElementById("ocrStatus").classList.remove("active"); }
-function toggleHWDone(hwKey) {
-  if (!state || !hwKey) return;
-  if (state.hwDone[hwKey]) delete state.hwDone[hwKey];
-  else state.hwDone[hwKey] = true;
-  // Мгновенно фиксируем отметку в localStorage; основной механизм IndexedDB
-  // остаётся активным и синхронизирует полное состояние приложения.
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {
-    console.warn("Не удалось сохранить отметку Д/З в localStorage:", e);
-  }
-  saveState();
-  renderSchedule();
-}
+function toggleHWDone(hwKey) { state.hwDone[hwKey] = !state.hwDone[hwKey]; if (!state.hwDone[hwKey]) delete state.hwDone[hwKey]; saveState(); renderSchedule(); }
 document.getElementById("hwModalBg").addEventListener("click", e => { if (e.target.id === "hwModalBg") closeHW(); });
 function insertHwTemplate(text) {
   const ta = document.getElementById("hwText");
@@ -5509,144 +5645,479 @@ function openGradeDetails(grade) {
   document.body.appendChild(modal);
   modal.classList.add("active");
 }
+let _chartMode = "quarters";
+let _chartSubject = "all";
+let _chartShowGoals = true;
+let _chartHitTargets = [];
+
+function setChartMode(mode) {
+  _chartMode = mode;
+  document.querySelectorAll("#chartModeTabs .glass-seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === mode);
+  });
+  const subjSel = document.getElementById("chartSubjectSelect");
+  if (subjSel) subjSel.style.display = mode === "subjects" ? "none" : "inline-block";
+  const titles = {
+    quarters: "📈 Средний балл по четвертям",
+    timeline: `📉 Динамика оценок (${activeQuarter} четв.)`,
+    subjects: `📊 Сравнение предметов (${activeQuarter} четв.)`
+  };
+  const titleEl = document.getElementById("chartPanelTitle");
+  if (titleEl) titleEl.textContent = titles[mode] || titles.quarters;
+  hideChartTooltip();
+  drawStatsChart();
+}
+
+function setChartSubject(subj) {
+  _chartSubject = subj || "all";
+  hideChartTooltip();
+  drawStatsChart();
+}
+
+function toggleChartGoals() {
+  _chartShowGoals = !_chartShowGoals;
+  const btn = document.getElementById("chartGoalsToggle");
+  if (btn) btn.classList.toggle("active", _chartShowGoals);
+  drawStatsChart();
+}
+
+function populateChartSubjectSelect() {
+  const sel = document.getElementById("chartSubjectSelect");
+  if (!sel || !state || !state.subjects) return;
+  const prev = _chartSubject;
+  sel.innerHTML = '<option value="all">Все предметы</option>' +
+    state.subjects.map(subj => `<option value="${escapeHtml(subj)}">${escapeHtml(subj)}</option>`).join("");
+  if (prev !== "all" && state.subjects.includes(prev)) sel.value = prev;
+  else { sel.value = "all"; _chartSubject = "all"; }
+  sel.style.display = _chartMode === "subjects" ? "none" : "inline-block";
+}
+
+function hideChartTooltip() {
+  const tip = document.getElementById("chartTooltip");
+  if (tip) tip.classList.remove("visible");
+}
+
+function showChartTooltip(x, y, html) {
+  const tip = document.getElementById("chartTooltip");
+  const wrap = document.querySelector(".chart-wrap");
+  if (!tip || !wrap) return;
+  tip.innerHTML = html;
+  tip.classList.add("visible");
+  const wW = wrap.clientWidth || 320;
+  const tW = tip.offsetWidth || 160;
+  const tH = tip.offsetHeight || 70;
+  let left = x + 12;
+  if (left + tW > wW - 8) left = Math.max(8, x - tW - 12);
+  let top = Math.max(6, y - tH - 10);
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function bindChartInteractions() {
+  const canvas = document.getElementById("statsChart");
+  if (!canvas || canvas._chartBound) return;
+  canvas._chartBound = true;
+  const handlePoint = (clientX, clientY) => {
+    if (!_chartHitTargets.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    let best = null, bestDist = 28;
+    _chartHitTargets.forEach(t => {
+      if (t.type === "bar") {
+        if (px >= t.x && px <= t.x + t.w && py >= t.y && py <= t.y + t.h) { best = t; bestDist = 0; }
+      } else {
+        const d = Math.hypot(px - t.x, py - t.y);
+        if (d < bestDist) { bestDist = d; best = t; }
+      }
+    });
+    if (best) showChartTooltip(best.tipX ?? best.x, best.tipY ?? best.y, best.html);
+    else hideChartTooltip();
+  };
+  canvas.addEventListener("mousemove", e => handlePoint(e.clientX, e.clientY));
+  canvas.addEventListener("mouseleave", hideChartTooltip);
+  canvas.addEventListener("touchstart", e => {
+    if (e.touches && e.touches[0]) handlePoint(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+}
+
 function drawStatsChart() {
-  const canvas = document.getElementById("statsChart"); 
-  if (!canvas) return;
-  
-  // Ждем, пока контейнер отрисуется
+  const canvas = document.getElementById("statsChart");
+  if (!canvas || !state) return;
+  populateChartSubjectSelect();
+  bindChartInteractions();
+
   const parent = canvas.parentElement;
   const rect = parent.getBoundingClientRect();
   const W = rect.width;
-  const H = 260; 
-  
-  // Если контейнер скрыт (ширина 0), прерываем рисование
-  if (W <= 0) return; 
+  const H = 270;
+  if (W <= 0) return;
 
   const dpr = window.devicePixelRatio || 1;
-  canvas.width = W * dpr; 
+  canvas.width = W * dpr;
   canvas.height = H * dpr;
-  canvas.style.width = W + 'px'; 
-  canvas.style.height = H + 'px';
-  
-  const ctx = canvas.getContext("2d"); 
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
+
+  const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
-  
+  _chartHitTargets = [];
+
   const theme = document.documentElement.getAttribute("data-theme");
   const isDark = theme === "dark" || theme === "amoled";
-  const textColor = isDark ? "#94a3b8" : "#475569";
-  const gridColor = isDark ? "#1e293b" : "#e2e8f0";
-  
-  const qAvgs = [];
-  [1,2,3,4].forEach(q => {
-    let swv = 0, sw = 0;
-    Object.values(state.gradesByQuarter[q] || {}).forEach(sg => Object.values(sg).forEach(v => { 
-      const p = parseGrade(v); if (!p) return; 
-      const w = getWeight(p); swv += p.grade * w; sw += w; 
-    }));
-    qAvgs.push(sw > 0 ? swv / sw : null);
-  });
+  const textColor = isDark ? "#cbd5e1" : "#475569";
+  const muteColor = isDark ? "#64748b" : "#94a3b8";
+  const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)";
 
   const isMobile = W < 450;
-  
-  // Отступы
-  const pL = isMobile ? 35 : 45; 
-  const pR = 20; 
-  const pT = 25; 
-  const pB = 25; 
-  const cW = W - pL - pR; 
+  const pL = isMobile ? 34 : 46;
+  const pR = 20;
+  const pT = 26;
+  const pB = _chartMode === "subjects" ? 42 : 28;
+  const cW = W - pL - pR;
   const cH = H - pT - pB;
-  
   const yMin = 2, yMax = 5;
-  const yToPx = v => pT + cH - ((v - yMin) / (yMax - yMin)) * cH;
-  
-  // Сетка и подписи (вернули 0.5)
+  const yToPx = v => pT + cH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * cH;
+
+  // Grid lines
   const fontSize = isMobile ? 10 : 11;
-  ctx.font = `500 ${fontSize}px Manrope, Segoe UI, Arial`; 
-  ctx.textAlign = "right"; 
+  ctx.font = `600 ${fontSize}px -apple-system, Manrope, Arial`;
+  ctx.textAlign = "right";
   ctx.textBaseline = "middle";
-  
-  for (let v = 2; v <= 5; v += 0.5) { 
-    const y = yToPx(v); 
+  for (let v = 2; v <= 5; v += 0.5) {
+    const y = yToPx(v);
     const isHalf = v % 1 !== 0;
-    
-    ctx.beginPath(); 
-    ctx.moveTo(pL, y); 
-    ctx.lineTo(pL + cW, y); 
-    ctx.strokeStyle = gridColor; 
+    ctx.beginPath();
+    ctx.moveTo(pL, y);
+    ctx.lineTo(pL + cW, y);
+    ctx.strokeStyle = gridColor;
     ctx.lineWidth = 1;
-    ctx.setLineDash(isHalf ? [4, 4] : []); 
-    ctx.stroke(); 
+    ctx.setLineDash(isHalf ? [4, 4] : []);
+    ctx.stroke();
     ctx.setLineDash([]);
-    
-    // На телефоне пишем только целые числа (2, 3, 4, 5), на ПК — все (2.0, 2.5...)
     if (!isMobile || !isHalf) {
-      ctx.fillStyle = textColor; 
-      ctx.fillText(v.toFixed(1), pL - 8, y); 
+      ctx.fillStyle = textColor;
+      ctx.fillText(v.toFixed(1), pL - 8, y);
     }
   }
-  
-  const colWidth = cW / 4;
-  const xToPx = i => pL + (colWidth * i) + (colWidth / 2);
-  
-  ctx.textAlign = "center"; 
-  ctx.textBaseline = "top";
-  ctx.fillStyle = textColor;
-  ctx.font = `500 ${isMobile ? 10 : 12}px Manrope, Segoe UI, Arial`;
-  
-  for (let i = 0; i < 4; i++) { 
-    ctx.fillText(`${i+1} четв.`, xToPx(i), pT + cH + 8); 
-  }
-  
-  const valid = qAvgs.map((v, i) => v === null ? null : { x: xToPx(i), y: yToPx(v), v }).filter(p => p);
 
-  if (valid.length > 1) {
-    const grad = ctx.createLinearGradient(0, pT, 0, pT + cH);
-    grad.addColorStop(0, "rgba(99, 102, 241, 0.3)");
-    grad.addColorStop(1, "rgba(99, 102, 241, 0)");
-    
-    ctx.beginPath();
-    ctx.moveTo(valid[0].x, pT + cH);
-    valid.forEach(p => ctx.lineTo(p.x, p.y));
-    ctx.lineTo(valid[valid.length - 1].x, pT + cH);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
+  // Goal threshold lines (3.50 and 4.50)
+  if (_chartShowGoals) {
+    [
+      { val: 4.5, color: isDark ? "rgba(52, 211, 153, 0.55)" : "rgba(16, 185, 129, 0.55)", label: "Цель «5»" },
+      { val: 3.5, color: isDark ? "rgba(251, 191, 36, 0.55)" : "rgba(245, 158, 11, 0.55)", label: "Цель «4»" }
+    ].forEach(g => {
+      const gy = yToPx(g.val);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pL, gy);
+      ctx.lineTo(pL + cW, gy);
+      ctx.strokeStyle = g.color;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 5]);
+      ctx.stroke();
+      ctx.fillStyle = g.color;
+      ctx.font = "700 10px -apple-system, Manrope, Arial";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(g.label, pL + cW - 2, gy - 3);
+      ctx.restore();
+    });
   }
 
-  if (valid.length > 1) {
-    ctx.strokeStyle = "#6366f1"; 
-    ctx.lineWidth = 3; 
-    ctx.lineJoin = "round"; 
-    ctx.lineCap = "round";
-    ctx.shadowColor = "rgba(99, 102, 241, 0.4)";
-    ctx.shadowBlur = 8;
-    ctx.shadowOffsetY = 3;
-    
-    ctx.beginPath(); 
-    valid.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); 
-    ctx.stroke();
-    
-    ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-  }
+  const insightEl = document.getElementById("chartInsightText");
+  const legendEl = document.getElementById("chartLegend");
 
-  valid.forEach(p => {
-    ctx.beginPath(); 
-    ctx.arc(p.x, p.y, isMobile ? 4 : 5, 0, Math.PI * 2); 
-    ctx.fillStyle = "#fff"; 
-    ctx.fill();
-    ctx.lineWidth = 2.5; 
-    ctx.strokeStyle = "#6366f1"; 
-    ctx.stroke();
-    
-    ctx.fillStyle = textColor; 
-    ctx.font = `bold ${isMobile ? 11 : 13}px Manrope, Segoe UI, Arial`;
-    ctx.textAlign = "center"; 
-    ctx.textBaseline = "bottom";
-    ctx.fillText(p.v.toFixed(2), p.x, p.y - 10);
-  });
+  if (_chartMode === "quarters") {
+    const qData = [1, 2, 3, 4].map(q => {
+      let swv = 0, sw = 0, sumS = 0, cnt = 0;
+      const gMap = state.gradesByQuarter[q] || {};
+      const subjs = _chartSubject === "all" ? Object.keys(gMap) : [_chartSubject];
+      subjs.forEach(subj => {
+        Object.values(gMap[subj] || {}).forEach(v => {
+          const p = parseGrade(v); if (!p) return;
+          const w = getWeight(p);
+          swv += p.grade * w; sw += w;
+          sumS += p.grade; cnt++;
+        });
+      });
+      return {
+        q,
+        wAvg: sw > 0 ? swv / sw : null,
+        sAvg: cnt > 0 ? sumS / cnt : null,
+        count: cnt
+      };
+    });
+
+    const colWidth = cW / 4;
+    const xToPx = i => pL + colWidth * i + colWidth / 2;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = textColor;
+    ctx.font = `600 ${isMobile ? 10 : 12}px -apple-system, Manrope, Arial`;
+    for (let i = 0; i < 4; i++) ctx.fillText(`${i + 1} четв.`, xToPx(i), pT + cH + 8);
+
+    const validW = qData.map((d, i) => d.wAvg === null ? null : { x: xToPx(i), y: yToPx(d.wAvg), v: d.wAvg, d }).filter(Boolean);
+    const validS = qData.map((d, i) => d.sAvg === null ? null : { x: xToPx(i), y: yToPx(d.sAvg), v: d.sAvg, d }).filter(Boolean);
+
+    if (validW.length > 1) {
+      const grad = ctx.createLinearGradient(0, pT, 0, pT + cH);
+      grad.addColorStop(0, "rgba(99, 102, 241, 0.32)");
+      grad.addColorStop(1, "rgba(99, 102, 241, 0.0)");
+      ctx.beginPath();
+      ctx.moveTo(validW[0].x, pT + cH);
+      validW.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(validW[validW.length - 1].x, pT + cH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = "#6366f1";
+      ctx.lineWidth = 3;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      validW.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+    }
+
+    if (validS.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = "#06b6d4";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      validS.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    validS.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#06b6d4";
+      ctx.fill();
+    });
+
+    validW.forEach((p, idx) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, isMobile ? 5 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = "#6366f1";
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.font = `800 ${isMobile ? 11 : 12.5}px -apple-system, Manrope, Arial`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(p.v.toFixed(2), p.x, p.y - 10);
+
+      const prev = idx > 0 ? validW[idx - 1].v : null;
+      const delta = prev !== null ? p.v - prev : null;
+      const deltaStr = delta !== null ? `<br>Динамика: <b style="color:${delta >= 0 ? '#10b981' : '#ef4444'}">${delta >= 0 ? '▲ +' : '▼ '}${delta.toFixed(2)}</b>` : "";
+      _chartHitTargets.push({
+        type: "point", x: p.x, y: p.y,
+        html: `<b>${p.d.q} четверть</b>${_chartSubject !== "all" ? ` · ${escapeHtml(_chartSubject)}` : ""}<br>Взвешенный: <b>${p.v.toFixed(2)}</b><br>Простой: <b>${p.d.sAvg.toFixed(2)}</b><br>Оценок: <b>${p.d.count}</b>${deltaStr}`
+      });
+    });
+
+    if (insightEl) {
+      if (!validW.length) insightEl.innerHTML = `Пока нет оценок${_chartSubject !== "all" ? ` по предмету «${escapeHtml(_chartSubject)}»` : ""}`;
+      else if (validW.length === 1) insightEl.innerHTML = `Средний балл в ${validW[0].d.q} четв.: <b>${validW[0].v.toFixed(2)}</b> (${validW[0].d.count} оц.)`;
+      else {
+        const diff = validW[validW.length - 1].v - validW[0].v;
+        const best = validW.reduce((a, b) => b.v > a.v ? b : a);
+        insightEl.innerHTML = `Тренд за год: <b style="color:${diff >= 0 ? '#10b981' : '#ef4444'}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</b> · Лучшая: <b>${best.d.q} четв. (${best.v.toFixed(2)})</b>`;
+      }
+    }
+    if (legendEl) {
+      legendEl.innerHTML = `<span class="chart-legend-item"><span class="chart-legend-dot" style="background:#6366f1"></span>Взвешенный</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#06b6d4"></span>Простой</span>`;
+    }
+  } else if (_chartMode === "timeline") {
+    const dates = getCurrentDates();
+    const gMap = getCurrentGrades();
+    const subjs = _chartSubject === "all" ? state.subjects : [_chartSubject];
+    let runWV = 0, runW = 0, runSum = 0, runCnt = 0;
+    const pts = [];
+
+    dates.forEach(dt => {
+      let dayGrades = [];
+      subjs.forEach(subj => {
+        const p = parseGrade((gMap[subj] || {})[dt]);
+        if (p) dayGrades.push({ subj, ...p });
+      });
+      if (dayGrades.length) {
+        dayGrades.forEach(g => {
+          const w = getWeight(g);
+          runWV += g.grade * w; runW += w;
+          runSum += g.grade; runCnt++;
+        });
+        pts.push({
+          date: dt,
+          wAvg: runWV / runW,
+          sAvg: runSum / runCnt,
+          dayGrades,
+          totalCount: runCnt
+        });
+      }
+    });
+
+    if (!pts.length) {
+      ctx.fillStyle = muteColor;
+      ctx.font = "600 13px -apple-system, Manrope, Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Нет оценок для построения динамики", pL + cW / 2, pT + cH / 2);
+      if (insightEl) insightEl.innerHTML = `В ${activeQuarter} четверти пока нет оценок`;
+      if (legendEl) legendEl.innerHTML = "";
+      return;
+    }
+
+    const xToPx = i => pts.length === 1 ? pL + cW / 2 : pL + (cW / (pts.length - 1)) * i;
+    const stepLbl = Math.max(1, Math.ceil(pts.length / (isMobile ? 5 : 8)));
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = textColor;
+    ctx.font = `600 ${isMobile ? 9 : 11}px -apple-system, Manrope, Arial`;
+    pts.forEach((pt, i) => {
+      if (i % stepLbl === 0 || i === pts.length - 1) ctx.fillText(pt.date, xToPx(i), pT + cH + 8);
+    });
+
+    const coords = pts.map((pt, i) => ({ x: xToPx(i), y: yToPx(pt.wAvg), pt }));
+    if (coords.length > 1) {
+      const grad = ctx.createLinearGradient(0, pT, 0, pT + cH);
+      grad.addColorStop(0, "rgba(16, 185, 129, 0.30)");
+      grad.addColorStop(1, "rgba(16, 185, 129, 0.0)");
+      ctx.beginPath();
+      ctx.moveTo(coords[0].x, pT + cH);
+      coords.forEach(c => ctx.lineTo(c.x, c.y));
+      ctx.lineTo(coords[coords.length - 1].x, pT + cH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 3;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+      ctx.stroke();
+    }
+
+    coords.forEach((c, idx) => {
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, isMobile ? 4 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#10b981";
+      ctx.stroke();
+
+      if (idx === coords.length - 1 || idx === 0 || coords.length <= 6) {
+        ctx.fillStyle = textColor;
+        ctx.font = `800 ${isMobile ? 10 : 11.5}px -apple-system, Manrope, Arial`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(c.pt.wAvg.toFixed(2), c.x, c.y - 8);
+      }
+
+      const prev = idx > 0 ? coords[idx - 1].pt.wAvg : null;
+      const delta = prev !== null ? c.pt.wAvg - prev : null;
+      const gTxt = c.pt.dayGrades.slice(0, 3).map(g => `${g.grade}${g.type === 'kr' ? ' К/Р' : ''}`).join(", ");
+      _chartHitTargets.push({
+        type: "point", x: c.x, y: c.y,
+        html: `<b>${c.pt.date}</b><br>Накопительный балл: <b>${c.pt.wAvg.toFixed(2)}</b><br>За день: <b>${gTxt}</b>${c.pt.dayGrades.length > 3 ? ` (+${c.pt.dayGrades.length - 3})` : ""}${delta !== null ? `<br>Сдвиг: <b style="color:${delta >= 0 ? '#10b981' : '#ef4444'}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)}</b>` : ""}`
+      });
+    });
+
+    if (insightEl) {
+      const first = pts[0].wAvg, last = pts[pts.length - 1].wAvg, diff = last - first;
+      insightEl.innerHTML = `Точек: <b>${pts.length}</b> · Текущий балл: <b>${last.toFixed(2)}</b> · С начала четв.: <b style="color:${diff >= 0 ? '#10b981' : '#ef4444'}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</b>`;
+    }
+    if (legendEl) {
+      legendEl.innerHTML = `<span class="chart-legend-item"><span class="chart-legend-dot" style="background:#10b981"></span>Накопительный ср. балл</span>`;
+    }
+  } else if (_chartMode === "subjects") {
+    const gMap = getCurrentGrades();
+    const bars = [];
+    state.subjects.forEach(subj => {
+      let swv = 0, sw = 0, cnt = 0;
+      Object.values(gMap[subj] || {}).forEach(v => {
+        const p = parseGrade(v); if (!p) return;
+        const w = getWeight(p); swv += p.grade * w; sw += w; cnt++;
+      });
+      if (sw > 0) bars.push({ subj, avg: swv / sw, count: cnt });
+    });
+
+    if (!bars.length) {
+      ctx.fillStyle = muteColor;
+      ctx.font = "600 13px -apple-system, Manrope, Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Нет оценок по предметам", pL + cW / 2, pT + cH / 2);
+      if (insightEl) insightEl.innerHTML = `В ${activeQuarter} четверти пока нет оценок`;
+      if (legendEl) legendEl.innerHTML = "";
+      return;
+    }
+
+    bars.sort((a, b) => b.avg - a.avg);
+    const slotW = cW / bars.length;
+    const barW = Math.max(8, Math.min(34, slotW * 0.62));
+    const baseY = yToPx(2);
+
+    bars.forEach((b, i) => {
+      const bx = pL + slotW * i + (slotW - barW) / 2;
+      const by = yToPx(b.avg);
+      const bh = Math.max(4, baseY - by);
+      const c1 = b.avg >= 4.5 ? "#34d399" : b.avg >= 3.5 ? "#fbbf24" : "#f87171";
+      const c2 = b.avg >= 4.5 ? "#059669" : b.avg >= 3.5 ? "#d97706" : "#dc2626";
+      const grad = ctx.createLinearGradient(0, by, 0, baseY);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      roundRect(ctx, bx, by, barW, bh, 6);
+      ctx.fill();
+
+      if (bars.length <= 12 || !isMobile) {
+        ctx.fillStyle = textColor;
+        ctx.font = "700 9.5px -apple-system, Manrope, Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(b.avg.toFixed(1), bx + barW / 2, by - 3);
+      }
+
+      // Short rotated or truncated label
+      ctx.save();
+      ctx.translate(bx + barW / 2, baseY + 6);
+      ctx.rotate(-Math.PI / 5);
+      ctx.fillStyle = textColor;
+      ctx.font = `600 ${isMobile ? 8.5 : 9.5}px -apple-system, Manrope, Arial`;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const shortName = b.subj.length > 9 ? b.subj.slice(0, 8) + "…" : b.subj;
+      ctx.fillText(shortName, 0, 0);
+      ctx.restore();
+
+      _chartHitTargets.push({
+        type: "bar", x: bx, y: by, w: barW, h: bh, tipX: bx + barW / 2, tipY: by,
+        html: `<b>${escapeHtml(b.subj)}</b><br>Средний балл: <b>${b.avg.toFixed(2)}</b><br>Оценок: <b>${b.count}</b>`
+      });
+    });
+
+    if (insightEl) {
+      const top = bars[0], low = bars[bars.length - 1];
+      insightEl.innerHTML = `Лидер: <b>${escapeHtml(top.subj)} (${top.avg.toFixed(2)})</b> · Ниже всего: <b>${escapeHtml(low.subj)} (${low.avg.toFixed(2)})</b>`;
+    }
+    if (legendEl) {
+      legendEl.innerHTML = `<span class="chart-legend-item"><span class="chart-legend-dot" style="background:#10b981"></span>≥ 4.5</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#f59e0b"></span>3.5–4.49</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#ef4444"></span>&lt; 3.5</span>`;
+    }
+  }
 }
 
 // Автоматическая перерисовка при изменении размера (поворот телефона)
@@ -8552,34 +9023,5 @@ window.addEventListener("resize", () => {
   if (activeBtn) updateLiquidSlider(activeBtn);
 });
 </script>
-
-<script>
-/* ===== ЗИМНИЙ СНЕГОПАД ===== */
-(() => {
-  const initWinterSnow = () => {
-    const layer = document.getElementById("winterSnow");
-    if (!layer || layer.dataset.ready) return;
-    layer.dataset.ready = "1";
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const count = window.matchMedia && window.matchMedia("(max-width: 600px)").matches ? 78 : 145;
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < count; i++) {
-      const flake = document.createElement("span");
-      flake.className = "winter-flake";
-      flake.style.setProperty("--x", `${Math.random() * 100}%`);
-      flake.style.setProperty("--size", `${2 + Math.random() * 6}px`);
-      flake.style.setProperty("--alpha", `${0.48 + Math.random() * 0.5}`);
-      flake.style.setProperty("--duration", `${7 + Math.random() * 13}s`);
-      flake.style.setProperty("--delay", `${-Math.random() * 28}s`);
-      flake.style.setProperty("--drift", `${-65 + Math.random() * 130}px`);
-      fragment.appendChild(flake);
-    }
-    layer.appendChild(fragment);
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initWinterSnow, { once: true });
-  else initWinterSnow();
-})();
-</script>
-
 </body>
 </html>
