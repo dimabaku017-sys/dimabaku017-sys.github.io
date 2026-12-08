@@ -2069,6 +2069,422 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+
+  /* ===== СРАВНЕНИЕ СРЕДНЕГО БАЛЛА ===== */
+  .compare-avg-btn {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  [data-theme="dark"] .compare-avg-btn,
+  [data-theme="amoled"] .compare-avg-btn {
+    background: #1e293b !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  .compare-q-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 8px;
+  }
+  .compare-q-chip {
+    padding: 14px 8px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .2s var(--ease-bounce);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .compare-q-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .compare-q-chip.selected {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .compare-q-chip span {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: .75;
+  }
+  .compare-btn-main:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  table.compare-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+  table.compare-table th,
+  table.compare-table td {
+    border-right: 1px solid var(--glass-border-soft);
+    border-bottom: 1px solid var(--glass-border-soft);
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  table.compare-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--text-soft);
+    padding: 12px 8px;
+  }
+  table.compare-table th.subject-col,
+  table.compare-table td.subject-col {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-align: left;
+    padding-left: 14px;
+    min-width: 145px;
+    font-weight: 700;
+    font-size: 13px;
+    border-right: 2px solid var(--glass-border-soft);
+    white-space: normal;
+  }
+  table.compare-table thead th.subject-col {
+    z-index: 50;
+  }
+  table.compare-table td.cmp-val-cell {
+    font-weight: 800;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    min-width: 72px;
+  }
+  table.compare-table th.cmp-diff-col,
+  table.compare-table td.cmp-diff-cell {
+    background: color-mix(in srgb, var(--primary-soft) 55%, transparent);
+    font-weight: 800;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    min-width: 78px;
+  }
+  .cmp-diff-pos { color: #16a34a; }
+  .cmp-diff-neg { color: #dc2626; }
+  .cmp-diff-zero { color: #64748b; }
+  [data-theme="dark"] .cmp-diff-pos, [data-theme="amoled"] .cmp-diff-pos { color: #4ade80; }
+  [data-theme="dark"] .cmp-diff-neg, [data-theme="amoled"] .cmp-diff-neg { color: #f87171; }
+  [data-theme="dark"] .cmp-diff-zero, [data-theme="amoled"] .cmp-diff-zero { color: #94a3b8; }
+
+  /* =========================================================
+     МОБИЛЬНАЯ АДАПТАЦИЯ: ПРОБЛЕМНЫЕ ПРЕДМЕТЫ И РАСПИСАНИЕ
+     ========================================================= */
+  .risk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .risk-head .risk-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .risk-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    flex-shrink: 0;
+  }
+  .risk-toggle-btn {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    background: var(--glass-bg-strong);
+    color: var(--orange);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .2s var(--ease), background .2s;
+  }
+  .risk-toggle-btn:active { transform: scale(0.95); }
+  .risk-chevron {
+    display: inline-block;
+    transition: transform .25s var(--ease);
+    font-size: 12px;
+    line-height: 1;
+  }
+  .risk-bar.collapsed .risk-chevron {
+    transform: rotate(-90deg);
+  }
+
+  /* Ограничение высоты длинного Д/З в расписании */
+  .hw-text-wrap {
+    margin-top: 4px;
+    max-width: 100%;
+  }
+  .hw-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 100%;
+  }
+  .hw-text.expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  .hw-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--orange) 35%, transparent);
+    background: color-mix(in srgb, var(--orange-soft) 85%, var(--panel));
+    color: var(--orange);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hw-more-link:hover {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  /* Мобильная полоса выбора дня недели (скрыта на ПК) */
+  .mobile-day-strip {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    /* 1. Компактная горизонтальная карусель для "Внимание: проблемные предметы" */
+    .risk-bar {
+      padding: 10px 12px !important;
+      gap: 8px !important;
+      border-radius: 18px !important;
+    }
+    .risk-head {
+      cursor: pointer;
+    }
+    .risk-bar .risk-title {
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+      gap: 6px;
+    }
+    .risk-bar .risk-title::after {
+      display: none;
+    }
+    .risk-toggle-btn {
+      display: inline-flex;
+    }
+    .risk-items-grid {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      gap: 8px !important;
+      padding-bottom: 2px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .risk-items-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .risk-bar.collapsed .risk-items-grid {
+      display: none !important;
+    }
+    .risk-card {
+      flex: 0 0 185px !important;
+      min-width: 185px !important;
+      max-width: 205px !important;
+      padding: 8px 10px !important;
+      gap: 5px !important;
+      border-radius: 14px !important;
+      scroll-snap-align: start;
+    }
+    .risk-card .rc-subj {
+      font-size: 12px;
+    }
+    .risk-card .rc-avg {
+      font-size: 13px;
+      padding: 1px 6px;
+      border-radius: 7px;
+    }
+    .risk-card .rc-progress {
+      height: 4px;
+    }
+    .risk-card .rc-hint {
+      font-size: 10.5px;
+    }
+    .risk-card .rc-need {
+      min-width: 18px;
+      height: 18px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    /* 2. Мобильный дневной вид расписания: 1 день на экран без растягивания */
+    .mobile-day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-day-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .m-day-pill {
+      flex: 1 0 54px;
+      min-width: 54px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-soft);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: all .2s var(--ease);
+    }
+    .m-day-pill .mdp-dow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .m-day-pill .mdp-num {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .m-day-pill .mdp-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 1px;
+    }
+    .m-day-pill.today:not(.active) {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--text);
+    }
+    .m-day-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .m-day-pill.active .mdp-dot {
+      background: #fff;
+    }
+    .schedule-wrap.mobile-day-mode {
+      overflow-x: visible !important;
+      padding: 8px !important;
+    }
+    .schedule-table.mobile-day-mode {
+      min-width: 100% !important;
+      width: 100% !important;
+      table-layout: fixed;
+    }
+    .schedule-table.mobile-day-mode th.num-col,
+    .schedule-table.mobile-day-mode td.num-col {
+      width: 30px !important;
+      min-width: 30px !important;
+      font-size: 12px;
+      padding: 6px 2px;
+    }
+    .schedule-table.mobile-day-mode th.time-col,
+    .schedule-table.mobile-day-mode td.time-col {
+      width: 68px !important;
+      min-width: 68px !important;
+      font-size: 10px;
+      white-space: normal;
+      line-height: 1.25;
+      padding: 6px 4px;
+    }
+    .schedule-table.mobile-day-mode th.m-hidden-day,
+    .schedule-table.mobile-day-mode td.m-hidden-day {
+      display: none !important;
+    }
+    .schedule-table.mobile-day-mode td:not(.num-col):not(.time-col) {
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 8px 10px !important;
+      font-size: 12px;
+    }
+    .schedule-table.mobile-day-mode td .subj {
+      font-size: 13.5px;
+      line-height: 1.3;
+    }
+    .schedule-table.mobile-day-mode td .room,
+    .schedule-table.mobile-day-mode td .teacher {
+      font-size: 11px;
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 2px;
+    }
+    .schedule-table.mobile-day-mode .hw-text {
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      -webkit-line-clamp: 2;
+      max-height: 3.1em;
+    }
+    .schedule-table.mobile-day-mode .hw-text.expanded {
+      -webkit-line-clamp: unset;
+      max-height: none;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2228,7 +2644,13 @@
   </div>
 
   <div class="risk-bar" id="riskBar">
-    <div class="risk-title">Внимание: проблемные предметы</div>
+    <div class="risk-head" onclick="toggleRiskBarMobile()">
+      <div class="risk-title">Внимание: проблемные предметы <span class="risk-count-badge" id="riskCountBadge">0</span></div>
+      <button type="button" class="risk-toggle-btn" id="riskToggleBtn" aria-label="Свернуть или развернуть">
+        <span id="riskToggleLabel">Свернуть</span>
+        <span class="risk-chevron">▾</span>
+      </button>
+    </div>
     <div class="risk-items-grid" id="riskItems"></div>
   </div>
 
@@ -2302,6 +2724,12 @@
   <button class="btn forecast" onclick="openForecast()">🎯 Прогноз</button>
   <button class="btn attest" onclick="openAttestation()">🏆 Аттестация</button>
   <button class="btn" onclick="openQuartersStats()" style="background: linear-gradient(135deg, #10b981, #047857);">📅 Четверти</button>
+  <button class="btn compare-avg-btn" onclick="openCompareModal()" title="Сравнение среднего балла" aria-label="Сравнение среднего балла" style="padding: 10px 12px; display: inline-flex; align-items: center; justify-content: center;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <path d="M4 9H19M19 9L14.5 4.5M19 9L14.5 13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 15H5M5 15L9.5 10.5M5 15L9.5 19.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 </div>
     <div class="stats-grid" id="statsCards"></div>
     <div class="stats-panel"><div class="sp-title">📊 Распределение оценок</div><div id="statsDist"></div></div>
@@ -3170,6 +3598,50 @@
 
     <div style="padding: 0 24px 24px;">
       <button class="action-btn done full" style="width: 100%; padding: 16px; border-radius: 16px; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; color: #fff; box-shadow: 0 4px 15px color-mix(in srgb, var(--primary) 30%, transparent); cursor: pointer; transition: 0.2s;" onclick="closeQuartersStats()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка выбора четвертей для сравнения среднего балла -->
+<div class="modal-bg" id="compareSelectModalBg">
+  <div class="modal" style="max-width: 440px;">
+    <h3>⇄ Сравнение среднего балла</h3>
+    <div class="sub">Выберите от 2 до 4 четвертей для сравнения</div>
+    <div class="compare-q-grid" id="compareQGrid">
+      <button type="button" class="compare-q-chip" data-q="1" onclick="toggleCompareQuarter(1)">1 четв.<span>Выбрать</span></button>
+      <button type="button" class="compare-q-chip" data-q="2" onclick="toggleCompareQuarter(2)">2 четв.<span>Выбрать</span></button>
+      <button type="button" class="compare-q-chip" data-q="3" onclick="toggleCompareQuarter(3)">3 четв.<span>Выбрать</span></button>
+      <button type="button" class="compare-q-chip" data-q="4" onclick="toggleCompareQuarter(4)">4 четв.<span>Выбрать</span></button>
+    </div>
+    <div id="compareSelectHint" style="font-size: 12px; color: var(--text-soft); margin-top: 8px; min-height: 18px;">Выберите минимум 2 четверти</div>
+    <div class="actions">
+      <button type="button" class="action-btn done compare-btn-main" id="runCompareBtn" onclick="runCompareAvg()" disabled>Сравнить</button>
+      <button type="button" class="action-btn cancel" onclick="closeCompareModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка результата сравнения среднего балла -->
+<div class="modal-bg" id="compareResultModalBg">
+  <div class="modal" style="max-width: 760px; text-align: left; padding: 0; overflow: hidden; border-radius: 28px; background: var(--bg);">
+    <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+      <div>
+        <h3 style="color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 2px;">Сравнение среднего балла</h3>
+        <div id="compareResultSub" style="color: rgba(255,255,255,0.88); font-size: 13px; font-weight: 500;"></div>
+      </div>
+      <button type="button" onclick="closeCompareResultModal()" style="background: rgba(255,255,255,0.2); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">✕</button>
+    </div>
+    <div style="padding: 16px;">
+      <div class="table-wrap" style="max-height: 62vh; margin: 0;">
+        <table class="compare-table" id="compareResultTable">
+          <thead id="compareResultHead"></thead>
+          <tbody id="compareResultBody"></tbody>
+        </table>
+      </div>
+      <div class="actions" style="margin-top: 14px;">
+        <button type="button" class="action-btn back" onclick="backToCompareSelect()">← Выбрать другие четверти</button>
+        <button type="button" class="action-btn done" onclick="closeCompareResultModal()">Закрыть</button>
+      </div>
     </div>
   </div>
 </div>
@@ -4594,9 +5066,27 @@ function updateToday() {
   document.getElementById("today").textContent = formatDate(d);
   document.getElementById("todayWeekday").textContent = DAY_NAMES[(d.getDay() + 6) % 7];
 }
+let riskBarCollapsed = localStorage.getItem("diary_risk_collapsed") === "1";
+
+function applyRiskBarCollapseUI() {
+  const bar = document.getElementById("riskBar");
+  const lbl = document.getElementById("riskToggleLabel");
+  if (!bar) return;
+  bar.classList.toggle("collapsed", riskBarCollapsed);
+  if (lbl) lbl.textContent = riskBarCollapsed ? "Показать" : "Свернуть";
+}
+
+function toggleRiskBarMobile() {
+  if (window.innerWidth > 768) return;
+  riskBarCollapsed = !riskBarCollapsed;
+  try { localStorage.setItem("diary_risk_collapsed", riskBarCollapsed ? "1" : "0"); } catch (e) {}
+  applyRiskBarCollapseUI();
+}
+
 function renderRiskBar() {
   const bar = document.getElementById("riskBar");
   const wrap = document.getElementById("riskItems");
+  const badge = document.getElementById("riskCountBadge");
   if (!bar || !wrap) return;
   if (!getProfile().showGrades) { bar.classList.remove("active"); wrap.innerHTML = ""; return; }
   const grades = getCurrentGrades(); const items = [];
@@ -4613,7 +5103,9 @@ function renderRiskBar() {
   items.sort((a, b) => a.current - b.current);
   const top5 = items.slice(0, 5);
   if (!top5.length) { bar.classList.remove("active"); wrap.innerHTML = ""; return; }
+  if (badge) badge.textContent = items.length;
   bar.classList.add("active");
+  applyRiskBarCollapseUI();
   wrap.innerHTML = top5.map((it, i) => {
     const pct = Math.min(100, Math.round((it.current / 5) * 100));
     const cls = it.current < 3 ? "low" : it.current < 4 ? "mid" : "high";
@@ -4750,25 +5242,86 @@ function getWeekNumber(d) {
   const w1 = new Date(date.getFullYear(), 0, 4);
   return 1 + Math.round(((date - w1) / 86400000 - 3 + (w1.getDay() + 6) % 7) / 7);
 }
+let mobileSelectedDay = null;
+const expandedHWSet = new Set();
+const DAY_SHORT_NAMES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+function selectMobileScheduleDay(dayIdx) {
+  mobileSelectedDay = dayIdx;
+  renderSchedule();
+}
+
+function toggleHWExpand(ev, hwKey) {
+  if (ev) ev.stopPropagation();
+  if (expandedHWSet.has(hwKey)) expandedHWSet.delete(hwKey);
+  else expandedHWSet.add(hwKey);
+  renderSchedule();
+}
+
 function renderSchedule() {
   if (!state || !state.subjects) return;
   if (!currentWeekStart) currentWeekStart = getMondayOfDate(new Date());
   const dates = getWeekDates(currentWeekStart);
   const header = document.getElementById("scheduleHeader");
   const body = document.getElementById("scheduleBody");
+  const tableEl = document.getElementById("scheduleTable");
+  const wrapEl = tableEl ? tableEl.closest(".schedule-wrap") : null;
   if (!header || !body) return;
   const today = new Date(); today.setHours(0,0,0,0);
   const schedule = getSchedule(), showHW = getProfile().showHW;
   const todayIdx = dates.findIndex(d => isSameDay(d, today));
   const curSlot = todayIdx >= 0 ? getCurrentLessonSlotIndex() : -1;
   const bells = getBells();
+  const isMobile = window.innerWidth <= 768;
+  const maxDays = state.showWeekends ? 7 : 5;
+
+  if (mobileSelectedDay === null || mobileSelectedDay < 0 || mobileSelectedDay >= maxDays) {
+    mobileSelectedDay = (todayIdx >= 0 && todayIdx < maxDays) ? todayIdx : 0;
+  }
+
+  if (tableEl) tableEl.classList.toggle("mobile-day-mode", isMobile);
+  if (wrapEl) {
+    wrapEl.classList.toggle("mobile-day-mode", isMobile);
+    let strip = document.getElementById("mobileDayStrip");
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.id = "mobileDayStrip";
+      strip.className = "mobile-day-strip";
+      wrapEl.insertBefore(strip, tableEl);
+    }
+    let stripHtml = "";
+    for (let dIdx = 0; dIdx < maxDays; dIdx++) {
+      const dObj = dates[dIdx];
+      const isT = isSameDay(dObj, today);
+      const isAct = dIdx === mobileSelectedDay;
+      const dk = isoKey(dObj);
+      let hasAnyHW = false;
+      if (showHW) {
+        for (let s = 0; s < bells.length; s++) {
+          const hk = `${dk}|${dIdx}|${s}`;
+          if ((state.homework[hk] && !state.hwDone[hk]) || (state.hwPhotos[hk] && state.hwPhotos[hk].length)) {
+            hasAnyHW = true;
+            break;
+          }
+        }
+      }
+      stripHtml += `<button type="button" class="m-day-pill ${isAct ? "active" : ""} ${isT ? "today" : ""}" onclick="selectMobileScheduleDay(${dIdx})">
+        <span class="mdp-dow">${DAY_SHORT_NAMES[dIdx]}</span>
+        <span class="mdp-num">${dObj.getDate()}</span>
+        ${hasAnyHW ? '<span class="mdp-dot"></span>' : ''}
+      </button>`;
+    }
+    strip.innerHTML = stripHtml;
+  }
+
   let head = '<th class="num-col">№</th><th class="time-col">Время</th>';
   dates.forEach((d, i) => {
     const isT = isSameDay(d, today);
     const ds = `${d.getDate()} ${MONTH_GEN[d.getMonth()]}`;
     const dt = getDayType(d);
     const extra = dt.short ? `<span class="short-note">🎉 Сокращённые</span>` : "";
-    head += `<th><span class="day-name">${DAY_NAMES[i]}</span><span class="day-date ${isT?"today":""}">${ds}</span>${extra}</th>`;
+    const hideCls = (isMobile && i !== mobileSelectedDay) ? ' class="m-hidden-day"' : '';
+    head += `<th${hideCls}><span class="day-name">${DAY_NAMES[i]}</span><span class="day-date ${isT?"today":""}">${ds}</span>${extra}</th>`;
   });
   header.innerHTML = head;
   body.innerHTML = "";
@@ -4778,11 +5331,18 @@ function renderSchedule() {
     tr.innerHTML = `<td class="num-col">${slot + 1}</td><td class="time-col">${bells[slot].start} – ${bells[slot].end}</td>`;
     for (let day = 0; day < 7; day++) {
       const td = document.createElement("td");
+      const hiddenOnMobile = isMobile && day !== mobileSelectedDay;
       const date = dates[day]; const dt = getDayType(date);
       if (dt.type !== "school") {
-        if (slot === 0) { td.className = "day-off " + dt.type; td.rowSpan = bells.length; td.textContent = dt.label; tr.appendChild(td); }
+        if (slot === 0) {
+          td.className = "day-off " + dt.type + (hiddenOnMobile ? " m-hidden-day" : "");
+          td.rowSpan = bells.length;
+          td.textContent = dt.label;
+          tr.appendChild(td);
+        }
         continue;
       }
+      if (hiddenOnMobile) td.classList.add("m-hidden-day");
       const lessons = schedule[day] || [];
       const lesson = lessons[slot];
       if (lesson && lesson.subject) {
@@ -4797,7 +5357,11 @@ function renderSchedule() {
           const done = state.hwDone[hwKey] || false;
           const pb = hwPhotos.length ? `<span class="photo-badge">📷${hwPhotos.length}</span>` : "";
           html += `<div class="hw-row"><button class="hw-btn ${hwText||hwPhotos.length?"has-hw":""}" onclick="openHW(${day},${slot},'${dk}')">📝 ${hwText||hwPhotos.length?"Д/З":"Задать"}${pb}</button></div>`;
-          if (hwText) html += `<div class="hw-text ${done?"done":""}" onclick="toggleHWDone(${JSON.stringify(hwKey)})" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>`;
+          if (hwText) {
+            const isLong = hwText.length > 55 || hwText.includes("\n");
+            const isExp = expandedHWSet.has(hwKey);
+            html += `<div class="hw-text-wrap"><div class="hw-text ${done?"done":""} ${isExp?"expanded":""}" onclick="toggleHWDone(${JSON.stringify(hwKey)})" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>${isLong ? `<button type="button" class="hw-more-link" onclick="toggleHWExpand(event, ${JSON.stringify(hwKey)})">${isExp ? "Свернуть ▲" : "Показать полностью ▼"}</button>` : ""}</div>`;
+          }
           if (hwPhotos.length) {
             html += `<div>`;
             if (hwPhotos.length === 1) html += `<img class="hw-photo-thumb" src="${hwPhotos[0]}" onclick="viewHWPhoto('${hwKey}',0)" alt="фото">`;
@@ -4818,6 +5382,16 @@ function renderSchedule() {
   applyWeekendVisibility(); applyRooms(); applyTeachers();
   renderTomorrowHW();
 }
+
+let _lastIsMobileViewport = window.innerWidth <= 768;
+window.addEventListener("resize", () => {
+  const nowMobile = window.innerWidth <= 768;
+  if (nowMobile !== _lastIsMobileViewport) {
+    _lastIsMobileViewport = nowMobile;
+    if (typeof renderSchedule === "function") renderSchedule();
+  }
+});
+
 function prevWeek() { currentWeekStart = addDays(currentWeekStart, -7); renderSchedule(); }
 function nextWeek() { currentWeekStart = addDays(currentWeekStart, 7); renderSchedule(); }
 function goToToday() { calMonth = new Date(); openCal(); }
@@ -6347,6 +6921,139 @@ function closeQuartersStats() {
 
 document.getElementById("quartersStatsModalBg").addEventListener("click", e => {
   if (e.target.id === "quartersStatsModalBg") closeQuartersStats();
+});
+
+// ==================== СРАВНЕНИЕ СРЕДНЕГО БАЛЛА ПО ЧЕТВЕРТЯМ ====================
+let selectedCompareQuarters = [];
+
+function openCompareModal() {
+  selectedCompareQuarters = [];
+  updateCompareSelectUI();
+  document.getElementById("compareSelectModalBg").classList.add("active");
+}
+
+function closeCompareModal() {
+  document.getElementById("compareSelectModalBg").classList.remove("active");
+}
+
+function closeCompareResultModal() {
+  document.getElementById("compareResultModalBg").classList.remove("active");
+}
+
+function backToCompareSelect() {
+  closeCompareResultModal();
+  document.getElementById("compareSelectModalBg").classList.add("active");
+}
+
+function toggleCompareQuarter(q) {
+  const idx = selectedCompareQuarters.indexOf(q);
+  if (idx >= 0) {
+    selectedCompareQuarters.splice(idx, 1);
+  } else {
+    selectedCompareQuarters.push(q);
+  }
+  selectedCompareQuarters.sort((a, b) => a - b);
+  updateCompareSelectUI();
+}
+
+function updateCompareSelectUI() {
+  document.querySelectorAll("#compareQGrid .compare-q-chip").forEach(btn => {
+    const q = Number(btn.dataset.q);
+    const active = selectedCompareQuarters.includes(q);
+    btn.classList.toggle("selected", active);
+    const span = btn.querySelector("span");
+    if (span) span.textContent = active ? "Выбрано" : "Выбрать";
+  });
+  const count = selectedCompareQuarters.length;
+  const runBtn = document.getElementById("runCompareBtn");
+  const hint = document.getElementById("compareSelectHint");
+  const valid = count >= 2 && count <= 4;
+  if (runBtn) runBtn.disabled = !valid;
+  if (hint) {
+    if (count === 0) hint.textContent = "Выберите от 2 до 4 четвертей";
+    else if (count === 1) hint.textContent = "Одну четверть выбрать нельзя — выберите ещё хотя бы одну";
+    else hint.textContent = "Выбраны четверти: " + selectedCompareQuarters.map(q => q + " четв.").join(", ");
+  }
+}
+
+function formatCommaNum(num, withSign = false) {
+  const fixed = Math.abs(num).toFixed(2).replace(".", ",");
+  if (!withSign) return (num < 0 ? "-" : "") + fixed;
+  if (num > 0.0001) return "+ " + fixed;
+  if (num < -0.0001) return "- " + fixed;
+  return "+0,00";
+}
+
+function runCompareAvg() {
+  if (selectedCompareQuarters.length < 2) return;
+  const qs = [...selectedCompareQuarters].sort((a, b) => a - b);
+  closeCompareModal();
+
+  document.getElementById("compareResultSub").textContent =
+    "Сравнение: " + qs.map(q => q + " четверть").join(" → ");
+
+  const thead = document.getElementById("compareResultHead");
+  const tbody = document.getElementById("compareResultBody");
+
+  let headHtml = '<tr><th class="subject-col">Предмет</th>';
+  qs.forEach((q, idx) => {
+    headHtml += `<th>${q} четв.</th>`;
+    if (idx < qs.length - 1) {
+      headHtml += `<th class="cmp-diff-col">Разница</th>`;
+    }
+  });
+  headHtml += '</tr>';
+  thead.innerHTML = headHtml;
+
+  let bodyHtml = '';
+  (state.subjects || []).forEach(subj => {
+    bodyHtml += `<tr><td class="subject-col">${escapeHtml(subj)}</td>`;
+    const avgs = qs.map(q => {
+      const sg = (state.gradesByQuarter && state.gradesByQuarter[q] && state.gradesByQuarter[q][subj]) || {};
+      return calcWeightedAvg(sg);
+    });
+
+    avgs.forEach((avg, idx) => {
+      if (avg !== null) {
+        const valStr = avg.toFixed(2).replace(".", ",");
+        const color = avg < 2.5 ? "#e53935" : avg < 3.5 ? "#fb8c00" : "#2e7d32";
+        bodyHtml += `<td class="cmp-val-cell" style="color:${color};">${valStr}</td>`;
+      } else {
+        bodyHtml += `<td class="cmp-val-cell" style="color:var(--text-mute);">—</td>`;
+      }
+
+      if (idx < avgs.length - 1) {
+        const nextAvg = avgs[idx + 1];
+        if (avg !== null && nextAvg !== null) {
+          const diff = Number(nextAvg.toFixed(2)) - Number(avg.toFixed(2));
+          let cls = "cmp-diff-zero";
+          let diffText = "+0,00";
+          if (diff > 0.0001) {
+            cls = "cmp-diff-pos";
+            diffText = "+ " + diff.toFixed(2).replace(".", ",");
+          } else if (diff < -0.0001) {
+            cls = "cmp-diff-neg";
+            diffText = "- " + Math.abs(diff).toFixed(2).replace(".", ",");
+          }
+          bodyHtml += `<td class="cmp-diff-cell"><span class="${cls}">${diffText}</span></td>`;
+        } else {
+          bodyHtml += `<td class="cmp-diff-cell"><span class="cmp-diff-zero">—</span></td>`;
+        }
+      }
+    });
+
+    bodyHtml += '</tr>';
+  });
+
+  tbody.innerHTML = bodyHtml;
+  document.getElementById("compareResultModalBg").classList.add("active");
+}
+
+document.getElementById("compareSelectModalBg").addEventListener("click", e => {
+  if (e.target.id === "compareSelectModalBg") closeCompareModal();
+});
+document.getElementById("compareResultModalBg").addEventListener("click", e => {
+  if (e.target.id === "compareResultModalBg") closeCompareResultModal();
 });
 
 function renderQuarterStats(period) {
