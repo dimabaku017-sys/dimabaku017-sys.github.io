@@ -440,8 +440,9 @@
   body.hide-bad-grades td.grade-cell .grade-badge.g1,
   body.hide-bad-grades td.grade-cell .grade-badge.g2,
   body.hide-bad-grades td.grade-cell .grade-badge.g3,
+  body.hide-bad-grades td.grade-cell .has-bad .grade-badge.dual,
   body.hide-bad-grades td.quarter-cell-main.bad-grade { display: none; }
-  body.hide-bad-grades td.grade-cell .hidden-placeholder { display: inline-flex; }
+  body.hide-bad-grades td.grade-cell .has-bad .hidden-placeholder { display: inline-flex; }
   .hidden-placeholder { display: none; width: 34px; height: 34px; border-radius: 9px; align-items: center; justify-content: center; color: var(--text-mute); font-size: 18px; font-weight: bold; background: color-mix(in srgb, var(--panel) 60%, transparent); border: 1px dashed var(--border); }
   body.hide-bad-grades td.quarter-cell-main.bad-grade::before { content: "•"; color: var(--text-mute); }
   .grade-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; }
@@ -2444,12 +2445,13 @@
     }
     .schedule-table.mobile-day-mode th.time-col,
     .schedule-table.mobile-day-mode td.time-col {
-      width: 68px !important;
-      min-width: 68px !important;
-      font-size: 10px;
-      white-space: normal;
+      width: 86px !important;
+      min-width: 86px !important;
+      font-size: 10.5px;
+      white-space: nowrap !important;
       line-height: 1.25;
-      padding: 6px 4px;
+      padding: 6px 5px;
+      font-variant-numeric: tabular-nums;
     }
     .schedule-table.mobile-day-mode th.m-hidden-day,
     .schedule-table.mobile-day-mode td.m-hidden-day {
@@ -2483,6 +2485,137 @@
       -webkit-line-clamp: unset;
       max-height: none;
     }
+  }
+
+
+  /* ===== ДВОЙНАЯ ОЦЕНКА (4/3) И ВИД К/Р (РУССКИЙ / ЛИТЕРАТУРА) ===== */
+  .grade-badge.dual {
+    width: auto;
+    min-width: 44px;
+    padding: 0 7px;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    gap: 1px;
+  }
+  .grade-badge.dual .gb-slash {
+    opacity: 0.85;
+    font-weight: 700;
+    margin: 0 1px;
+  }
+  @media (max-width: 768px) {
+    .grade-badge.dual {
+      min-width: 34px;
+      padding: 0 5px;
+      font-size: 11px;
+    }
+  }
+  .kr-subtype-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .kr-subtype-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 9px 12px;
+    border: 2px solid var(--border);
+    background: var(--panel);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    transition: .2s var(--ease);
+    font-family: inherit;
+  }
+  .kr-subtype-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .kr-subtype-btn.selected {
+    border-color: #c62828;
+    background: #ffebee;
+    color: #c62828;
+    box-shadow: 0 2px 8px rgba(198, 40, 40, .18);
+  }
+  [data-theme="dark"] .kr-subtype-btn.selected,
+  [data-theme="amoled"] .kr-subtype-btn.selected {
+    background: #2e1414;
+    color: #ff8a80;
+  }
+  .dual-grade-row {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .dual-grade-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text-soft);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s var(--ease-bounce);
+  }
+  .dual-grade-btn.g1, .dual-grade-btn.g2, .dual-grade-btn.g3, .dual-grade-btn.g4, .dual-grade-btn.g5 {
+    color: #fff;
+    border-color: transparent;
+  }
+  .dual-grade-btn.selected {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+    transform: scale(1.07);
+  }
+  .dual-preview-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .mobile-day-banner {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .mobile-day-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 14px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mobile-day-banner .mdb-today-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      color: #fff;
+    }
+  }
+  .hw-text.done {
+    text-decoration: line-through !important;
+    text-decoration-thickness: 1.5px;
   }
 
 </style>
@@ -2811,12 +2944,28 @@
     <div class="sub" id="modalSub"></div>
     <div class="section-label">1. Выберите оценку</div>
     <div class="grade-btns" id="modalBtns"></div>
+    <div id="dualGradeBlock" style="display:none;">
+      <div class="section-label">Вторая оценка (через /, для К/Р)</div>
+      <div class="dual-grade-row" id="modalBtns2"></div>
+      <div class="dual-preview-wrap" id="dualPreviewWrap" style="display:none;">
+        <span>В клетке будет:</span>
+        <span id="dualPreviewBadge"></span>
+      </div>
+    </div>
     <div class="section-label">2. Тип работы и вес</div>
     <div class="type-btns">
       <button class="type-btn" data-type="ur" onclick="selectType('ur')">УР <span class="hint">Урок · вес 1</span></button>
       <button class="type-btn" data-type="kr" onclick="selectType('kr')">К/Р <span class="hint">Контрольная</span></button>
     </div>
-    <div class="section-label" id="weightLabel" style="display:none;">3. Вес оценки (например: 1.5, 1.25)</div>
+    <div id="krSubtypeBlock" style="display:none;">
+      <div class="section-label">Вид контрольной работы</div>
+      <div class="kr-subtype-btns" id="krSubtypeBtns">
+        <button type="button" class="kr-subtype-btn" data-subtype="Диктант" onclick="selectKrSubtype('Диктант')">Диктант</button>
+        <button type="button" class="kr-subtype-btn" data-subtype="Изложение" onclick="selectKrSubtype('Изложение')">Изложение</button>
+        <button type="button" class="kr-subtype-btn" data-subtype="Сочинение" onclick="selectKrSubtype('Сочинение')">Сочинение</button>
+      </div>
+    </div>
+    <div class="section-label" id="weightLabel" style="display:none;">Вес оценки (например: 1.5, 1.25)</div>
     <input type="number" id="gradeWeightInput" step="0.05" min="1" max="10" value="2" style="width:100%; padding:10px; border:2px solid var(--border); border-radius:10px; font-size:16px; font-family:inherit; margin-bottom:16px; display:none; background:var(--panel); color:var(--text);">
     <div class="section-label">3. Комментарий (необязательно)</div>
     <textarea class="grade-comment-textarea" id="gradeComment" placeholder="Например: у доски, не выучил стих..." maxlength="200"></textarea>
@@ -4535,12 +4684,50 @@ async function saveStateNow() {
   if (!ok) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
 }
 
-// ИСПРАВЛЕНО: parseGrade теперь забирает вес (weight)
+// ИСПРАВЛЕНО: parseGrade теперь забирает вес (weight), вторую оценку (grade2) и вид К/Р (krSubtype)
 function parseGrade(v) {
   if (v === null || v === undefined) return null;
-  if (typeof v === "number") return { grade: v, type: "ur", weight: 1, comment: "" };
-  if (typeof v === "object" && v.grade) return { grade: v.grade, type: v.type || "ur", weight: v.weight || (v.type === "kr" ? 2 : 1), comment: v.comment || "" };
+  if (typeof v === "number") return { grade: v, grade2: null, type: "ur", krSubtype: "", weight: 1, comment: "" };
+  if (typeof v === "object" && v.grade) {
+    return {
+      grade: v.grade,
+      grade2: v.grade2 ? Number(v.grade2) : null,
+      type: v.type || "ur",
+      krSubtype: v.krSubtype || "",
+      weight: v.weight || (v.type === "kr" ? 2 : 1),
+      comment: v.comment || ""
+    };
+  }
   return null;
+}
+function isRusOrLit(subj) {
+  return subj === "Русский язык" || subj === "Литература";
+}
+function getGradeValues(p) {
+  if (!p) return [];
+  return p.grade2 ? [p.grade, p.grade2] : [p.grade];
+}
+function getGradeColorPair(g) {
+  if (g >= 4) return ["#66bb6a", "#2e7d32"];
+  if (g === 3) return ["#ffa726", "#ef6c00"];
+  return ["#ef5350", "#c62828"];
+}
+function getDualBadgeStyle(g1, g2) {
+  const c1 = getGradeColorPair(g1);
+  const c2 = getGradeColorPair(g2);
+  return `background: linear-gradient(135deg, ${c1[0]} 0%, ${c1[1]} 46%, ${c2[0]} 54%, ${c2[1]} 100%);`;
+}
+function getShortKrSubtype(sub) {
+  if (sub === "Диктант") return "Дикт.";
+  if (sub === "Изложение") return "Излож.";
+  if (sub === "Сочинение") return "Сочин.";
+  return "К/Р";
+}
+function renderGradeBadgeHtml(parsed, extraInner = "") {
+  if (parsed.grade2) {
+    return `<span class="grade-badge dual" style="${getDualBadgeStyle(parsed.grade, parsed.grade2)}"><span class="gb-num">${parsed.grade}</span><span class="gb-slash">/</span><span class="gb-num">${parsed.grade2}</span>${extraInner}</span>`;
+  }
+  return `<span class="grade-badge g${parsed.grade}">${parsed.grade}${extraInner}</span>`;
 }
 
 // ИСПРАВЛЕНО: getWeight теперь принимает весь объект оценки
@@ -4817,7 +5004,16 @@ function switchTab(name, btn) {
   if (content) content.classList.add("active");
   if (btn) btn.classList.add("active");
   if (name === "quarters") renderQuarters();
-  if (name === "schedule") renderSchedule();
+  if (name === "schedule") {
+    const nowD = new Date();
+    const todayIso = isoKey(nowD);
+    if (window._lastScheduleTodayIso !== todayIso) {
+      window._lastScheduleTodayIso = todayIso;
+      currentWeekStart = getMondayOfDate(nowD);
+      mobileSelectedDay = (nowD.getDay() + 6) % 7;
+    }
+    renderSchedule();
+  }
   if (name === "grades") render();
   if (name === "stats") renderStats();
 }
@@ -4874,7 +5070,9 @@ function openGradeModal(subj, date) {
   const existing = parseGrade((getCurrentGrades()[subj] || {})[date]);
   gradeModal.subj = subj; gradeModal.date = date;
   gradeModal.grade = existing ? existing.grade : null;
+  gradeModal.grade2 = existing ? existing.grade2 : null;
   gradeModal.type = existing ? existing.type : "ur";
+  gradeModal.krSubtype = existing ? (existing.krSubtype || "") : "";
   gradeModal.customWeight = existing ? existing.weight : null;
   
   document.getElementById("modalTitle").textContent = subj;
@@ -4891,22 +5089,78 @@ function openGradeModal(subj, date) {
       gradeModal.grade = n;
       document.querySelectorAll("#modalBtns .grade-btn").forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
+      updateDualGradePreview();
     };
     wrap.appendChild(btn);
   });
+
+  const wrap2 = document.getElementById("modalBtns2");
+  if (wrap2) {
+    wrap2.innerHTML = "";
+    const noneBtn = document.createElement("button");
+    noneBtn.type = "button";
+    noneBtn.className = "dual-grade-btn" + (!gradeModal.grade2 ? " selected" : "");
+    noneBtn.textContent = "Нет";
+    noneBtn.onclick = () => {
+      gradeModal.grade2 = null;
+      document.querySelectorAll("#modalBtns2 .dual-grade-btn").forEach(b => b.classList.remove("selected"));
+      noneBtn.classList.add("selected");
+      updateDualGradePreview();
+    };
+    wrap2.appendChild(noneBtn);
+    [1,2,3,4,5].forEach(n => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dual-grade-btn g" + n + (gradeModal.grade2 === n ? " selected" : "");
+      btn.textContent = n;
+      btn.onclick = () => {
+        gradeModal.grade2 = n;
+        document.querySelectorAll("#modalBtns2 .dual-grade-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        updateDualGradePreview();
+      };
+      wrap2.appendChild(btn);
+    });
+  }
   
   // Синхронизируем UI типа работы и поля веса
-  selectType(gradeModal.type); 
+  selectType(gradeModal.type);
+  updateKrSubtypeUI();
+  updateDualGradePreview();
   document.getElementById("modalBg").classList.add("active");
 }
 function updateTypeButtons() { document.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("selected", b.dataset.type === gradeModal.type)); }
+function selectKrSubtype(sub) {
+  gradeModal.krSubtype = sub;
+  updateKrSubtypeUI();
+}
+function updateKrSubtypeUI() {
+  document.querySelectorAll("#krSubtypeBtns .kr-subtype-btn").forEach(b => {
+    b.classList.toggle("selected", b.dataset.subtype === gradeModal.krSubtype);
+  });
+}
+function updateDualGradePreview() {
+  const wrap = document.getElementById("dualPreviewWrap");
+  const badge = document.getElementById("dualPreviewBadge");
+  if (!wrap || !badge) return;
+  if (isRusOrLit(gradeModal.subj) && gradeModal.type === "kr" && gradeModal.grade && gradeModal.grade2) {
+    wrap.style.display = "flex";
+    badge.innerHTML = renderGradeBadgeHtml({ grade: gradeModal.grade, grade2: gradeModal.grade2 });
+  } else {
+    wrap.style.display = "none";
+    badge.innerHTML = "";
+  }
+}
 
-// ИСПРАВЛЕНО: Показ/скрытие поля веса
+// ИСПРАВЛЕНО: Показ/скрытие поля веса, вида К/Р и второй оценки
 function selectType(type) { 
   gradeModal.type = type; 
   updateTypeButtons(); 
   const weightInput = document.getElementById("gradeWeightInput");
   const weightLabel = document.getElementById("weightLabel");
+  const krSubBlock = document.getElementById("krSubtypeBlock");
+  const dualBlock = document.getElementById("dualGradeBlock");
+  const rusLitKr = type === "kr" && isRusOrLit(gradeModal.subj);
   if (type === "kr") {
     weightInput.style.display = "block";
     weightLabel.style.display = "block";
@@ -4914,7 +5168,13 @@ function selectType(type) {
   } else {
     weightInput.style.display = "none";
     weightLabel.style.display = "none";
+    gradeModal.grade2 = null;
+    gradeModal.krSubtype = "";
   }
+  if (krSubBlock) krSubBlock.style.display = rusLitKr ? "block" : "none";
+  if (dualBlock) dualBlock.style.display = rusLitKr ? "block" : "none";
+  updateKrSubtypeUI();
+  updateDualGradePreview();
 }
 
 function closeModal() { document.getElementById("modalBg").classList.remove("active"); }
@@ -4989,7 +5249,11 @@ function getQuarterTitles(q) {
 }
 function saveGrade() {
   if (!gradeModal.grade) { alert("Выберите оценку!"); return; }
-  const { subj, date, grade, type } = gradeModal;
+  const { subj, date, grade, grade2, type, krSubtype } = gradeModal;
+  if (type === "kr" && isRusOrLit(subj) && !krSubtype) {
+    alert("Выберите вид работы: Диктант, Изложение или Сочинение!");
+    return;
+  }
   const comment = (document.getElementById("gradeComment").value || "").trim();
   
   let weight = 1;
@@ -5001,10 +5265,15 @@ function saveGrade() {
   const grades = state.gradesByQuarter[activeQuarter];
   if (!grades[subj]) grades[subj] = {};
   const rec = { grade, type, weight }; 
+  if (type === "kr" && isRusOrLit(subj)) {
+    if (grade2) rec.grade2 = grade2;
+    if (krSubtype) rec.krSubtype = krSubtype;
+  }
   
   if (comment) rec.comment = comment;
   grades[subj][date] = rec;
-    addXP(grade, type);
+  addXP(grade, type);
+  if (rec.grade2) addXP(rec.grade2, type);
   
   saveState(); closeModal(); render();
 }
@@ -5017,9 +5286,8 @@ function clearGrade() {
     const oldRec = parseGrade(grades[subj][date]);
     
     if (oldRec) {
-      // ХИТРОСТЬ: Мы передаем оценку с МИНУСОМ (например, -5). 
-      // В функции addXP логика сработает наоборот, и XP отнимется!
       addXP(-oldRec.grade, oldRec.type); 
+      if (oldRec.grade2) addXP(-oldRec.grade2, oldRec.type);
     }
     
     // Само удаление
@@ -5034,12 +5302,19 @@ function clearGrade() {
 
 function calcWeightedAvg(subjGrades) {
   let swv = 0, sw = 0;
-  Object.values(subjGrades).forEach(v => { const p = parseGrade(v); if (!p) return; const w = getWeight(p); swv += p.grade * w; sw += w; });
+  Object.values(subjGrades).forEach(v => {
+    const p = parseGrade(v); if (!p) return;
+    const w = getWeight(p);
+    getGradeValues(p).forEach(g => { swv += g * w; sw += w; });
+  });
   return sw === 0 ? null : swv / sw;
 }
 function calcSimpleAvg(subjGrades) {
   const vals = [];
-  Object.values(subjGrades).forEach(v => { const p = parseGrade(v); if (p) vals.push(p.grade); });
+  Object.values(subjGrades).forEach(v => {
+    const p = parseGrade(v); if (!p) return;
+    getGradeValues(p).forEach(g => vals.push(g));
+  });
   return vals.length ? vals.reduce((a,b)=>a+b,0) / vals.length : null;
 }
 function updateQuarterLabel() {
@@ -5093,7 +5368,7 @@ function renderRiskBar() {
   state.subjects.forEach(subj => {
     const sg = grades[subj]; if (!sg) return;
     let swv = 0, sw = 0;
-    Object.values(sg).forEach(v => { const p = parseGrade(v); if (!p) return; const w = getWeight(p); swv += p.grade * w; sw += w; });
+    Object.values(sg).forEach(v => { const p = parseGrade(v); if (!p) return; const w = getWeight(p); getGradeValues(p).forEach(g => { swv += g * w; sw += w; }); });
     if (sw === 0) return;
     const cur = swv / sw;
     if (cur >= TARGET_AVG) return;
@@ -5118,7 +5393,8 @@ function updateAvg() {
   let swv = 0, sw = 0, cnt = 0; const all = [];
   Object.values(grades).forEach(sg => Object.values(sg).forEach(v => {
     const p = parseGrade(v); if (!p) return;
-    const w = getWeight(p); swv += p.grade * w; sw += w; cnt++; all.push(p.grade);
+    const w = getWeight(p);
+    getGradeValues(p).forEach(g => { swv += g * w; sw += w; cnt++; all.push(g); });
   }));
   const eW = document.getElementById("avgWeighted");
   const eS = document.getElementById("avgSimple");
@@ -5162,7 +5438,10 @@ function render() {
       const parsed = parseGrade(subjGrades[d]);
       if (parsed) {
         const ci = parsed.comment ? `<span class="grade-comment-icon" title="${escapeHtml(parsed.comment)}">💬</span>` : "";
-        td.innerHTML = `<div class="grade-wrap"><span class="grade-badge g${parsed.grade}">${parsed.grade}${ci}</span><span class="type-label ${parsed.type}">${parsed.type === "kr" ? "К/Р" : "УР"}</span><span class="hidden-placeholder">•</span></div>`;
+        const subTitle = parsed.krSubtype ? ` title="К/Р: ${escapeHtml(parsed.krSubtype)}"` : "";
+        const typeText = parsed.type === "kr" ? (parsed.krSubtype ? getShortKrSubtype(parsed.krSubtype) : "К/Р") : "УР";
+        const isBad = parsed.grade <= 3 || (parsed.grade2 && parsed.grade2 <= 3);
+        td.innerHTML = `<div class="grade-wrap${isBad ? " has-bad" : ""}">${renderGradeBadgeHtml(parsed, ci)}<span class="type-label ${parsed.type}"${subTitle}>${typeText}</span><span class="hidden-placeholder">•</span></div>`;
       }
       td.onclick = () => openGradeModal(subj, d);
       tr.appendChild(td);
@@ -5273,7 +5552,8 @@ function renderSchedule() {
   const curSlot = todayIdx >= 0 ? getCurrentLessonSlotIndex() : -1;
   const bells = getBells();
   const isMobile = window.innerWidth <= 768;
-  const maxDays = state.showWeekends ? 7 : 5;
+  const baseMaxDays = state.showWeekends ? 7 : 5;
+  const maxDays = (todayIdx >= 0 && todayIdx >= baseMaxDays) ? (todayIdx + 1) : baseMaxDays;
 
   if (mobileSelectedDay === null || mobileSelectedDay < 0 || mobileSelectedDay >= maxDays) {
     mobileSelectedDay = (todayIdx >= 0 && todayIdx < maxDays) ? todayIdx : 0;
@@ -5312,6 +5592,17 @@ function renderSchedule() {
       </button>`;
     }
     strip.innerHTML = stripHtml;
+
+    let dayBanner = document.getElementById("mobileDayBanner");
+    if (!dayBanner) {
+      dayBanner = document.createElement("div");
+      dayBanner.id = "mobileDayBanner";
+      dayBanner.className = "mobile-day-banner";
+      wrapEl.insertBefore(dayBanner, tableEl);
+    }
+    const selDate = dates[mobileSelectedDay] || today;
+    const isSelToday = isSameDay(selDate, today);
+    dayBanner.innerHTML = `<span>📅 ${selDate.getDate()} ${MONTH_GEN[selDate.getMonth()]} · ${DAY_NAMES[mobileSelectedDay]}</span>${isSelToday ? '<span class="mdb-today-tag">Сегодня</span>' : ''}`;
   }
 
   let head = '<th class="num-col">№</th><th class="time-col">Время</th>';
@@ -5358,9 +5649,9 @@ function renderSchedule() {
           const pb = hwPhotos.length ? `<span class="photo-badge">📷${hwPhotos.length}</span>` : "";
           html += `<div class="hw-row"><button class="hw-btn ${hwText||hwPhotos.length?"has-hw":""}" onclick="openHW(${day},${slot},'${dk}')">📝 ${hwText||hwPhotos.length?"Д/З":"Задать"}${pb}</button></div>`;
           if (hwText) {
-            const isLong = hwText.length > 55 || hwText.includes("\n");
+            const isLong = hwText.length > 35 || hwText.includes("\n");
             const isExp = expandedHWSet.has(hwKey);
-            html += `<div class="hw-text-wrap"><div class="hw-text ${done?"done":""} ${isExp?"expanded":""}" onclick="toggleHWDone(${JSON.stringify(hwKey)})" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>${isLong ? `<button type="button" class="hw-more-link" onclick="toggleHWExpand(event, ${JSON.stringify(hwKey)})">${isExp ? "Свернуть ▲" : "Показать полностью ▼"}</button>` : ""}</div>`;
+            html += `<div class="hw-text-wrap"><div class="hw-text ${done?"done":""} ${isExp?"expanded":""}" onclick="toggleHWDone('${hwKey}')" title="Клик — отметить выполненным">${escapeHtml(hwText)}</div>${isLong ? `<button type="button" class="hw-more-link" onclick="toggleHWExpand(event, '${hwKey}')">${isExp ? "Свернуть ▲" : "Показать полностью ▼"}</button>` : ""}</div>`;
           }
           if (hwPhotos.length) {
             html += `<div>`;
@@ -6046,11 +6337,13 @@ function renderStats() {
     Object.values(sg).forEach(v => {
       const p = parseGrade(v); if (!p) return;
       const w = getWeight(p);
-      sswv += p.grade * w; ssw += w; 
-      tswv += p.grade * w; tsw += w; tcnt++;
       if (p.type === "kr") krc++;
-      if (p.grade === 5) fives++;
-      if (byGrade[p.grade] !== undefined) byGrade[p.grade]++;
+      getGradeValues(p).forEach(g => {
+        sswv += g * w; ssw += w; 
+        tswv += g * w; tsw += w; tcnt++;
+        if (g === 5) fives++;
+        if (byGrade[g] !== undefined) byGrade[g]++;
+      });
     });
     
     if (ssw > 0) subjAvgs.push({ subj, avg: sswv / ssw });
@@ -7271,8 +7564,9 @@ function generateShareImage() {
     const grades = []; let swv = 0, sw = 0;
     getCurrentDates().forEach(d => {
       const p = parseGrade(sg[d]); if (!p) return;
-      grades.push({ grade: p.grade, type: p.type });
-      const w = getWeight(p); swv += p.grade * w; sw += w;
+      grades.push({ grade: p.grade, grade2: p.grade2, type: p.type });
+      const w = getWeight(p);
+      getGradeValues(p).forEach(g => { swv += g * w; sw += w; });
     });
     if (grades.length) items.push({ subj, grades, avg: sw > 0 ? swv / sw : 0, qGrade: (state.quarters[subj] || {})[activeQuarter] || "—" });
   });
@@ -7333,9 +7627,9 @@ function generateShareImage() {
       ctx.fillStyle = grd; roundRect(ctx, bx, by, bs, bs, 6); ctx.fill(); // Скругление оставили 6
       
       ctx.fillStyle = "#fff"; 
-      ctx.font = "bold 16px 'Manrope', Arial"; // Вернули шрифт 16px
+      ctx.font = g.grade2 ? "bold 11px 'Manrope', Arial" : "bold 16px 'Manrope', Arial";
       ctx.textAlign = "center";
-      ctx.fillText(String(g.grade), bx + bs / 2, by + bs / 2 + 1);
+      ctx.fillText(g.grade2 ? `${g.grade}/${g.grade2}` : String(g.grade), bx + bs / 2, by + bs / 2 + 1);
     }
 
     // Средний балл
@@ -9412,19 +9706,22 @@ function openKRDetails() {
       const w = getWeight(p);
       const avgBefore = curWeight > 0 ? curSum / curWeight : 0;
       
+      const vals = getGradeValues(p);
       if (p.type === "kr") {
-        const newSum = curSum + (p.grade * w);
-        const newWeight = curWeight + w;
+        let newSum = curSum;
+        let newWeight = curWeight;
+        vals.forEach(g => { newSum += g * w; newWeight += w; });
         const avgAfter = newSum / newWeight;
         
         list.push({
-          subj, date, grade: p.grade, weight: w,
+          subj, date, grade: p.grade, grade2: p.grade2, krSubtype: p.krSubtype, weight: w,
           impact: avgBefore > 0 ? (avgAfter - avgBefore) : 0
         });
       }
-      // Добавляем оценку в общий котел для следующих расчетов
-      curSum += p.grade * w;
-      curWeight += w;
+      vals.forEach(g => {
+        curSum += g * w;
+        curWeight += w;
+      });
     });
   });
 
@@ -9463,16 +9760,15 @@ function openKRDetails() {
             
             <!-- НОВАЯ ОЦЕНКА С ВЕСОМ -->
             <div class="kr-grade-wrap">
-              <div class="kr-grade-box" style="background: linear-gradient(135deg, ${gColor}, color-mix(in srgb, ${gColor} 75%, #000));">
-                ${it.grade}
+              <div class="kr-grade-box" style="${it.grade2 ? getDualBadgeStyle(it.grade, it.grade2) + 'font-size:16px;' : `background: linear-gradient(135deg, ${gColor}, color-mix(in srgb, ${gColor} 75%, #000));`}">
+                ${it.grade2 ? `${it.grade}/${it.grade2}` : it.grade}
               </div>
               <div class="kr-weight-badge">${it.weight}</div>
             </div>
             
             <div>
               <div style="font-weight: 800; font-size: 15px; color: var(--text); margin-bottom: 2px;">${it.subj}</div>
-              <!-- Оставляем только дату, вес убрали отсюда -->
-              <div style="font-size: 12px; color: var(--text-soft); font-weight: 500;">${it.date}</div>
+              <div style="font-size: 12px; color: var(--text-soft); font-weight: 500;">${it.date}${it.krSubtype ? ' · ' + escapeHtml(it.krSubtype) : ''}</div>
             </div>
           </div>
           <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
