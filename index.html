@@ -2618,255 +2618,6 @@
     text-decoration-thickness: 1.5px;
   }
 
-
-  /* ===== APPLE iOS 26/27 LIQUID GLASS + PERFORMANCE + LIVE LESSON TIMER ===== */
-  :root {
-    --ios-blue: #007AFF;
-    --ios-glass-light: rgba(255, 255, 255, 0.72);
-    --ios-glass-border-light: rgba(255, 255, 255, 0.68);
-    --ios-glass-dark: rgba(28, 32, 44, 0.72);
-    --ios-glass-border-dark: rgba(255, 255, 255, 0.14);
-  }
-  .weighted, .simple, .score-val, .quarter-cell-main, .live-lesson-timer, .time-col, .num-col {
-    font-variant-numeric: tabular-nums;
-  }
-  .score-bar, .week-info, .tomorrow-hw, .risk-bar, .table-wrap, .schedule-wrap {
-    background: var(--ios-glass-light);
-    backdrop-filter: blur(26px) saturate(185%);
-    -webkit-backdrop-filter: blur(26px) saturate(185%);
-    border: 1px solid var(--ios-glass-border-light);
-    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    border-radius: 24px;
-  }
-  [data-theme="dark"] .score-bar, [data-theme="dark"] .week-info, [data-theme="dark"] .tomorrow-hw,
-  [data-theme="dark"] .risk-bar, [data-theme="dark"] .table-wrap, [data-theme="dark"] .schedule-wrap,
-  [data-theme="amoled"] .score-bar, [data-theme="amoled"] .week-info, [data-theme="amoled"] .tomorrow-hw,
-  [data-theme="amoled"] .risk-bar, [data-theme="amoled"] .table-wrap, [data-theme="amoled"] .schedule-wrap {
-    background: var(--ios-glass-dark);
-    border-color: var(--ios-glass-border-dark);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  }
-  .liquid-tabs {
-    background: rgba(255, 255, 255, 0.68) !important;
-    backdrop-filter: blur(32px) saturate(210%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(210%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.75) !important;
-    box-shadow: 0 16px 44px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-  }
-  [data-theme="dark"] .liquid-tabs, [data-theme="amoled"] .liquid-tabs {
-    background: rgba(28, 34, 48, 0.74) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  }
-  .liquid-slider {
-    background: linear-gradient(135deg, rgba(0, 122, 255, 0.92), rgba(10, 132, 255, 0.82)) !important;
-    box-shadow: 0 6px 18px rgba(0, 122, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  }
-  /* Live Lesson Banner */
-  .live-lesson-banner {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, rgba(0, 122, 255, 0.14), rgba(52, 199, 89, 0.12));
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border: 1px solid rgba(0, 122, 255, 0.28);
-    box-shadow: 0 8px 24px rgba(0, 122, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    color: var(--text);
-  }
-  .live-lesson-banner.is-break {
-    background: linear-gradient(135deg, rgba(255, 149, 0, 0.14), rgba(255, 204, 0, 0.10));
-    border-color: rgba(255, 149, 0, 0.30);
-  }
-  .live-lesson-banner.is-idle {
-    background: var(--ios-glass-light);
-    border-color: var(--ios-glass-border-light);
-  }
-  [data-theme="dark"] .live-lesson-banner.is-idle, [data-theme="amoled"] .live-lesson-banner.is-idle {
-    background: var(--ios-glass-dark);
-    border-color: var(--ios-glass-border-dark);
-  }
-  .llb-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .llb-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .llb-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #34c759;
-    box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.22);
-    flex-shrink: 0;
-    animation: llbPulse 1.8s ease-in-out infinite;
-  }
-  .live-lesson-banner.is-break .llb-dot {
-    background: #ff9500;
-    box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.22);
-  }
-  .live-lesson-banner.is-idle .llb-dot {
-    background: #8e8e93;
-    box-shadow: none;
-    animation: none;
-  }
-  @keyframes llbPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.22); opacity: 0.78; }
-  }
-  .llb-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .llb-sub {
-    font-size: 12px;
-    color: var(--text-soft);
-    font-weight: 600;
-  }
-  .live-lesson-timer {
-    font-size: 12.5px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(0, 122, 255, 0.14);
-    color: var(--ios-blue);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .live-lesson-banner.is-break .live-lesson-timer {
-    background: rgba(255, 149, 0, 0.16);
-    color: #d97706;
-  }
-  .llb-progress {
-    width: 100%;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.22);
-    overflow: hidden;
-  }
-  .llb-progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #007AFF, #34C759);
-    transition: width 0.5s ease;
-  }
-  .live-lesson-banner.is-break .llb-progress-fill {
-    background: linear-gradient(90deg, #ff9500, #ffcc00);
-  }
-  .live-cell-progress {
-    display: block;
-    width: 100%;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(0, 122, 255, 0.15);
-    margin-top: 6px;
-    overflow: hidden;
-  }
-  .live-cell-progress-fill {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #007AFF, #34C759);
-    transition: width 0.5s ease;
-  }
-
-  /* More Actions Dropdown for Mobile Controls */
-  .more-actions-wrap {
-    position: relative;
-    display: none;
-  }
-  .more-actions-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 195px;
-    padding: 8px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 120;
-  }
-  [data-theme="dark"] .more-actions-menu, [data-theme="amoled"] .more-actions-menu {
-    background: rgba(28, 34, 48, 0.90);
-    border-color: rgba(255, 255, 255, 0.16);
-  }
-  .more-actions-menu.open { display: flex; }
-  .more-actions-menu .btn {
-    width: 100%;
-    justify-content: flex-start;
-    border-radius: 14px;
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  /* Mobile Performance + iOS Bottom Sheet + Input Zoom Fix */
-  @media (max-width: 768px) {
-    .mesh-blob {
-      animation: none !important;
-      filter: blur(44px) !important;
-      opacity: 0.42 !important;
-    }
-    .table-wrap, .schedule-wrap {
-      -webkit-overflow-scrolling: touch;
-      contain: layout style;
-    }
-    input, select, textarea {
-      font-size: 16px !important;
-    }
-    .desktop-secondary-action {
-      display: none !important;
-    }
-    .more-actions-wrap {
-      display: inline-flex;
-    }
-    .modal-bg {
-      align-items: flex-end !important;
-      padding: 0 !important;
-    }
-    .modal {
-      max-width: 100% !important;
-      width: 100% !important;
-      border-radius: 28px 28px 0 0 !important;
-      padding: 14px 18px calc(20px + env(safe-area-inset-bottom)) !important;
-      max-height: 90vh !important;
-      animation: sheetSlideUp .32s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      border-bottom: none !important;
-    }
-    .modal::before {
-      content: "";
-      display: block;
-      width: 40px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.48);
-      margin: 0 auto 14px;
-    }
-    @keyframes sheetSlideUp {
-      from { transform: translateY(100%); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-  }
-
 </style>
 </head>
 <body>
@@ -3048,25 +2799,16 @@
 
   <div class="tab-content active" id="tab-grades">
     <div class="controls">
-      <button class="btn green desktop-secondary-action" onclick="downloadDiary()">💾 Скачать</button>
-      <button class="btn gray desktop-secondary-action" onclick="document.getElementById('fileInput').click()">📂 Загрузить</button>
+      <button class="btn green" onclick="downloadDiary()">💾 Скачать</button>
+      <button class="btn gray" onclick="document.getElementById('fileInput').click()">📂 Загрузить</button>
       <input type="file" id="fileInput" accept=".json" onchange="uploadDiary(event)" style="display:none;">
-      <button class="btn purple desktop-secondary-action" id="btnEditSubjects" onclick="openSubjectsEditor()" style="display:none;">✏️ Предметы</button>
+      <button class="btn purple" id="btnEditSubjects" onclick="openSubjectsEditor()" style="display:none;">✏️ Предметы</button>
       <div class="quarter-switcher">
         <button class="arrow" id="qPrev" onclick="changeQuarter(-1)">‹</button>
         <span class="quarter-label" id="qLabel">1 четверть</span>
         <button class="arrow" id="qNext" onclick="changeQuarter(1)">›</button>
       </div>
-      <button class="btn share desktop-secondary-action" onclick="openShare()" title="Поделиться дневником" aria-label="Поделиться"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M15 3h6v6"/><path d="M21 3l-9 9"/></svg></button>
-      <div class="more-actions-wrap" id="moreActionsWrap">
-        <button type="button" class="btn gray" onclick="toggleMoreActionsMenu(event)">⋯ Ещё</button>
-        <div class="more-actions-menu" id="moreActionsMenu">
-          <button type="button" class="btn green" onclick="closeMoreActionsMenu(); downloadDiary()">💾 Скачать</button>
-          <button type="button" class="btn gray" onclick="closeMoreActionsMenu(); document.getElementById('fileInput').click()">📂 Загрузить</button>
-          <button type="button" class="btn purple" id="btnEditSubjectsMobile" onclick="closeMoreActionsMenu(); openSubjectsEditor()" style="display:none;">✏️ Предметы</button>
-          <button type="button" class="btn share" onclick="closeMoreActionsMenu(); openShare()">🔗 Поделиться</button>
-        </div>
-      </div>
+      <button class="btn share" onclick="openShare()" title="Поделиться дневником" aria-label="Поделиться"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M15 3h6v6"/><path d="M21 3l-9 9"/></svg></button>
     </div>
     <div class="table-wrap">
       <table class="grades-table" id="diaryTable"><thead><tr id="headerRow"></tr></thead><tbody id="tbody"></tbody></table>
@@ -3083,7 +2825,6 @@
         <button class="btn purple" id="btnEditSchedule" onclick="openScheduleEditor()" style="display:none;">✏️ Редактировать уроки</button>
       </div>
     </div>
-    <div id="liveLessonBanner" class="live-lesson-banner" style="display:none;"></div>
     <div class="schedule-wrap">
       <table class="schedule-table" id="scheduleTable"><thead><tr id="scheduleHeader"></tr></thead><tbody id="scheduleBody"></tbody></table>
     </div>
@@ -5275,8 +5016,6 @@ function switchTab(name, btn) {
   }
   if (name === "grades") render();
   if (name === "stats") renderStats();
-  if (name === "schedule" && typeof startLiveLessonTimer === "function") startLiveLessonTimer();
-  else if (typeof stopLiveLessonTimer === "function") stopLiveLessonTimer();
 }
 
 function plural5(n) {
@@ -5536,7 +5275,7 @@ function saveGrade() {
   addXP(grade, type);
   if (rec.grade2) addXP(rec.grade2, type);
   
-  saveState(); closeModal(); render(true);
+  saveState(); closeModal(); render();
 }
 function clearGrade() {
   const { subj, date } = gradeModal;
@@ -5558,7 +5297,7 @@ function clearGrade() {
   
   saveState(); 
   closeModal(); 
-  render(true);
+  render();
 }
 
 function calcWeightedAvg(subjGrades) {
@@ -5670,23 +5409,22 @@ function updateAvg() {
   eS.textContent = sA.toFixed(2); eS.className = sA < 2.5 ? "avg-red" : sA < 3.5 ? "avg-orange" : "avg-green";
   cE.textContent = `${cnt} оценок`; qE.textContent = `${activeQuarter} четверть`;
 }
-function render(skipRowAnim) {
+function render() {
   if (!state || !state.subjects) return;
   if (!getProfile().showGrades) return;
   const dates = getCurrentDates(), grades = getCurrentGrades();
   const headerRow = document.getElementById("headerRow"), tbody = document.getElementById("tbody");
   if (!headerRow || !tbody) return;
-  let html = '<th class="subject-col" style="z-index: 50 !important; background: var(--panel);">Предмет</th>';
+    let html = '<th class="subject-col" style="z-index: 50 !important; background: var(--panel);">Предмет</th>';
   dates.forEach(d => { html += `<th style="z-index: 10; background: var(--panel);">${d}</th>`; });
   html += '<th class="avg-col">Средний</th>';
   html += `<th class="quarter-col"><span class="q-name">Четвертная</span><span class="q-sub">${activeQuarter} четв.</span></th>`;
   headerRow.innerHTML = html;
-  const frag = document.createDocumentFragment();
-  const useRowAnim = !skipRowAnim && window.innerWidth > 768;
+  tbody.innerHTML = "";
   state.subjects.forEach((subj, idx) => {
     const subjGrades = grades[subj] || {};
     const tr = document.createElement("tr");
-    if (useRowAnim) tr.style.animation = `fadeIn .35s var(--ease) ${idx * .015}s backwards`;
+    tr.style.animation = `fadeIn .35s var(--ease) ${idx * .015}s backwards`;
         const tdName = document.createElement("td");
     tdName.className = "subject-col"; 
     tdName.style.zIndex = "20"; 
@@ -5722,10 +5460,8 @@ function render(skipRowAnim) {
     else { tdQ.textContent = "—"; tdQ.style.color = "var(--text-mute)"; }
     tdQ.onclick = () => openQuarterModal(subj, activeQuarter);
     tr.appendChild(tdQ);
-    frag.appendChild(tr);
+    tbody.appendChild(tr);
   });
-  tbody.innerHTML = "";
-  tbody.appendChild(frag);
   updateAvg(); updateToday(); updateQuarterLabel(); renderRiskBar(); applyHideBadGrades();
 }
 
@@ -5924,7 +5660,7 @@ function renderSchedule() {
             html += `</div>`;
           }
         }
-        if (day === todayIdx && slot === curSlot) { td.classList.add("current-lesson"); html = `<span class="live-badge" id="liveCellBadge">Сейчас</span>` + html + `<span class="live-cell-progress"><span class="live-cell-progress-fill" id="liveCellFill" style="width:0%"></span></span>`; }
+        if (day === todayIdx && slot === curSlot) { td.classList.add("current-lesson"); html = `<span class="live-badge">Сейчас</span>` + html; }
         td.innerHTML = html;
       }
       tr.appendChild(td);
@@ -5936,7 +5672,6 @@ function renderSchedule() {
   document.getElementById("weekDates").textContent = `${formatFull(mon)} — ${formatFull(sun)} ${sun.getFullYear()}`;
   applyWeekendVisibility(); applyRooms(); applyTeachers();
   renderTomorrowHW();
-  if (typeof updateLiveLessonBanner === "function") updateLiveLessonBanner();
 }
 
 let _lastIsMobileViewport = window.innerWidth <= 768;
@@ -10290,136 +10025,6 @@ window.addEventListener("resize", () => {
   const activeBtn = document.querySelector(".liquid-tabs .tab-btn.active");
   if (activeBtn) updateLiquidSlider(activeBtn);
 });
-
-function toggleMoreActionsMenu(ev) {
-  if (ev) ev.stopPropagation();
-  const menu = document.getElementById("moreActionsMenu");
-  if (!menu) return;
-  const deskBtn = document.getElementById("btnEditSubjects");
-  const mobBtn = document.getElementById("btnEditSubjectsMobile");
-  if (deskBtn && mobBtn) mobBtn.style.display = deskBtn.style.display;
-  menu.classList.toggle("open");
-}
-function closeMoreActionsMenu() {
-  const menu = document.getElementById("moreActionsMenu");
-  if (menu) menu.classList.remove("open");
-}
-document.addEventListener("click", (e) => {
-  const wrap = document.getElementById("moreActionsWrap");
-  if (wrap && !wrap.contains(e.target)) closeMoreActionsMenu();
-});
-
-let _liveLessonTimerId = null;
-let _lastKnownLiveSlot = null;
-
-function formatCountdownMMSS(totalSec) {
-  const s = Math.max(0, Math.floor(totalSec));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  if (h > 0) return `${h} ч ${String(m).padStart(2, "0")} м`;
-  return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-}
-
-function updateLiveLessonBanner() {
-  const banner = document.getElementById("liveLessonBanner");
-  if (!banner || !state) return;
-  const now = new Date();
-  const jsDay = now.getDay();
-  const dayIdx = (jsDay + 6) % 7;
-  const dt = getDayType(now);
-  const bells = getBellsForDate(now);
-  const schedule = getSchedule();
-  const dayLessons = schedule[dayIdx] || [];
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-
-  if (dt.type !== "school" || jsDay === 0 || (jsDay === 6 && !state.showWeekends)) {
-    banner.style.display = "flex";
-    banner.className = "live-lesson-banner is-idle";
-    banner.innerHTML = `<div class="llb-top"><div class="llb-left"><span class="llb-dot"></span><div><div class="llb-title">${escapeHtml(dt.label || "Выходной день")}</div><div class="llb-sub">Сегодня уроков по расписанию нет</div></div></div><span class="live-lesson-timer">Отдых</span></div>`;
-    return;
-  }
-
-  let activeIdx = -1;
-  for (let i = 0; i < bells.length; i++) {
-    const s = timeToMin(bells[i].start) * 60;
-    const e = timeToMin(bells[i].end) * 60;
-    if (nowSec >= s && nowSec < e) { activeIdx = i; break; }
-  }
-
-  if (_lastKnownLiveSlot !== null && _lastKnownLiveSlot !== activeIdx) {
-    _lastKnownLiveSlot = activeIdx;
-    if (document.getElementById("tab-schedule")?.classList.contains("active")) {
-      renderSchedule();
-      return;
-    }
-  }
-  _lastKnownLiveSlot = activeIdx;
-
-  if (activeIdx >= 0) {
-    const lesson = dayLessons[activeIdx];
-    const subj = (lesson && lesson.subject) ? lesson.subject : `Урок ${activeIdx + 1}`;
-    const room = (lesson && lesson.room) ? ` · каб. ${lesson.room}` : "";
-    const s = timeToMin(bells[activeIdx].start) * 60;
-    const e = timeToMin(bells[activeIdx].end) * 60;
-    const pct = Math.min(100, Math.max(0, ((nowSec - s) / (e - s)) * 100));
-    const remSec = e - nowSec;
-    const remMin = Math.ceil(remSec / 60);
-
-    banner.style.display = "flex";
-    banner.className = "live-lesson-banner";
-    banner.innerHTML = `<div class="llb-top"><div class="llb-left"><span class="llb-dot"></span><div><div class="llb-title">Сейчас идёт: ${escapeHtml(subj)}${escapeHtml(room)}</div><div class="llb-sub">${bells[activeIdx].start} – ${bells[activeIdx].end} · Урок ${activeIdx + 1}</div></div></div><span class="live-lesson-timer">До звонка ${formatCountdownMMSS(remSec)}</span></div><div class="llb-progress"><div class="llb-progress-fill" style="width:${pct.toFixed(1)}%"></div></div>`;
-
-    const cellFill = document.getElementById("liveCellFill");
-    if (cellFill) cellFill.style.width = `${pct.toFixed(1)}%`;
-    const cellBadge = document.getElementById("liveCellBadge");
-    if (cellBadge) cellBadge.textContent = `Сейчас · ${remMin}м`;
-    return;
-  }
-
-  // Check break or before first lesson
-  let nextIdx = -1;
-  for (let i = 0; i < bells.length; i++) {
-    const s = timeToMin(bells[i].start) * 60;
-    if (nowSec < s) { nextIdx = i; break; }
-  }
-
-  if (nextIdx >= 0) {
-    const nextLesson = dayLessons[nextIdx];
-    const nextSubj = (nextLesson && nextLesson.subject) ? nextLesson.subject : `Урок ${nextIdx + 1}`;
-    const nextRoom = (nextLesson && nextLesson.room) ? ` (каб. ${nextLesson.room})` : "";
-    const nextStart = timeToMin(bells[nextIdx].start) * 60;
-    const prevEnd = nextIdx > 0 ? timeToMin(bells[nextIdx - 1].end) * 60 : nextStart - 1800;
-    const pct = nextIdx > 0 ? Math.min(100, Math.max(0, ((nowSec - prevEnd) / Math.max(1, nextStart - prevEnd)) * 100)) : 0;
-    const remSec = nextStart - nowSec;
-    const isBreak = nextIdx > 0;
-
-    banner.style.display = "flex";
-    banner.className = isBreak ? "live-lesson-banner is-break" : "live-lesson-banner is-idle";
-    banner.innerHTML = `<div class="llb-top"><div class="llb-left"><span class="llb-dot"></span><div><div class="llb-title">${isBreak ? "Перемена" : "Скоро уроки"} · следующий: ${escapeHtml(nextSubj)}${escapeHtml(nextRoom)}</div><div class="llb-sub">Начало в ${bells[nextIdx].start}</div></div></div><span class="live-lesson-timer">До урока ${formatCountdownMMSS(remSec)}</span></div>${isBreak ? `<div class="llb-progress"><div class="llb-progress-fill" style="width:${pct.toFixed(1)}%"></div></div>` : ""}`;
-    return;
-  }
-
-  banner.style.display = "flex";
-  banner.className = "live-lesson-banner is-idle";
-  banner.innerHTML = `<div class="llb-top"><div class="llb-left"><span class="llb-dot"></span><div><div class="llb-title">Уроки на сегодня закончились</div><div class="llb-sub">Можно отметить выполненное ДЗ ниже</div></div></div><span class="live-lesson-timer">Готово</span></div>`;
-}
-
-function startLiveLessonTimer() {
-  stopLiveLessonTimer();
-  updateLiveLessonBanner();
-  _liveLessonTimerId = setInterval(() => {
-    if (document.getElementById("tab-schedule")?.classList.contains("active")) {
-      updateLiveLessonBanner();
-    } else {
-      stopLiveLessonTimer();
-    }
-  }, 1000);
-}
-function stopLiveLessonTimer() {
-  if (_liveLessonTimerId) { clearInterval(_liveLessonTimerId); _liveLessonTimerId = null; }
-}
-
 </script>
 </body>
 </html>
