@@ -727,6 +727,36 @@
   .schedule-table.eva td.current-lesson .live-badge { background: linear-gradient(135deg, #ec407a, #ad1457); }
   .schedule-table tr.current-lesson-row td.num-col, .schedule-table tr.current-lesson-row td.time-col { background: linear-gradient(135deg, #43a047, #2e7d32) !important; color: #fff !important; font-weight: 700; }
   .schedule-table.eva tr.current-lesson-row td.num-col, .schedule-table.eva tr.current-lesson-row td.time-col { background: linear-gradient(135deg, #ec407a, #ad1457) !important; }
+  .live-lesson-banner { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid #43a047; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.05); transition: all .25s var(--ease); }
+  .live-lesson-banner.is-break { border-left-color: #fb8c00; }
+  .live-lesson-banner.is-before { border-left-color: var(--primary); }
+  .live-lesson-banner.is-off { border-left-color: var(--text-mute); }
+  .live-lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .live-lesson-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .live-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; padding: 3px 8px; border-radius: 999px; background: rgba(67,160,71,.15); color: #2e7d32; white-space: nowrap; }
+  .live-lesson-banner.is-break .live-pill { background: rgba(251,140,0,.15); color: #ef6c00; }
+  .live-lesson-banner.is-before .live-pill { background: var(--primary-soft); color: var(--primary); }
+  .live-lesson-banner.is-off .live-pill { background: rgba(128,128,128,.14); color: var(--text-soft); }
+  .live-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: liveDot 1.5s ease-in-out infinite; }
+  .live-lesson-banner.is-off .live-pill-dot { animation: none; }
+  .live-lesson-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .live-lesson-countdown { font-size: 13px; font-weight: 700; color: #2e7d32; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .live-lesson-banner.is-break .live-lesson-countdown { color: #ef6c00; }
+  .live-lesson-banner.is-before .live-lesson-countdown { color: var(--primary); }
+  .live-lesson-banner.is-off .live-lesson-countdown { color: var(--text-soft); }
+  .live-progress-track { margin-top: 8px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .live-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #43a047, #66bb6a); transition: width .6s linear; }
+  .live-lesson-banner.is-break .live-progress-fill { background: linear-gradient(90deg, #fb8c00, #ffb74d); }
+  .live-lesson-banner.is-before .live-progress-fill { background: linear-gradient(90deg, var(--primary), var(--primary-2, var(--primary))); }
+  .live-lesson-sub { margin-top: 5px; font-size: 12px; color: var(--text-soft); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .live-cell-progress { margin-top: 6px; height: 4px; border-radius: 999px; background: rgba(67,160,71,.22); overflow: hidden; }
+  .live-cell-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #43a047; transition: width .6s linear; }
+  .schedule-table.eva .live-cell-progress { background: rgba(236,64,122,.22); }
+  .schedule-table.eva .live-cell-progress-fill { background: #ec407a; }
+  [data-theme="dark"] .live-pill, [data-theme="amoled"] .live-pill { color: #81c784; }
+  [data-theme="dark"] .live-lesson-banner.is-break .live-pill, [data-theme="amoled"] .live-lesson-banner.is-break .live-pill { color: #ffb74d; }
+  [data-theme="dark"] .live-lesson-countdown, [data-theme="amoled"] .live-lesson-countdown { color: #81c784; }
+  [data-theme="dark"] .live-lesson-banner.is-break .live-lesson-countdown, [data-theme="amoled"] .live-lesson-banner.is-break .live-lesson-countdown { color: #ffb74d; }
   td.day-off { background: color-mix(in srgb, var(--panel) 85%, var(--bg)) !important; text-align: center !important; vertical-align: middle !important; color: var(--text-mute); font-style: italic; font-size: 12px; font-weight: 600; }
   td.day-off.holiday { background: var(--orange-soft) !important; color: #e65100; }
   td.day-off.weekend { background: color-mix(in srgb, var(--panel) 85%, var(--bg)) !important; color: var(--text-soft); }
@@ -2618,6 +2648,156 @@
     text-decoration-thickness: 1.5px;
   }
 
+
+  /* Метки важных работ (КР / СР / Диктант) */
+  .schedule-table td .subj { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .hw-work-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 22px; padding: 0 5px;
+    border-radius: 5px; background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 800; line-height: 1; letter-spacing: 0.2px;
+    box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35); flex-shrink: 0;
+  }
+  .hw-worktype-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .hw-worktype-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  .hw-worktype-btn:hover { border-color: #ef4444; background: rgba(239,68,68,0.06); }
+  .hw-worktype-btn.has-type { border-color: #ef4444; background: rgba(239,68,68,0.12); color: #dc2626; }
+  .worktype-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .worktype-choice {
+    padding: 12px 10px; border-radius: 10px; border: 2px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 14px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+  }
+  .worktype-choice:hover { border-color: #ef4444; background: rgba(239,68,68,0.08); }
+  .worktype-choice.selected { border-color: #ef4444; background: #ef4444; color: #fff; }
+  .worktype-choice.clear-choice { grid-column: span 2; font-weight: 600; font-size: 13px; border-style: dashed; }
+
+  /* Посещаемость / Пропуски */
+  .att-edit-btn {
+    width: 38px; height: 38px; min-width: 38px; padding: 0 !important; flex: 0 0 38px !important;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #facc15, #eab308); color: #422006;
+    box-shadow: 0 3px 10px rgba(234, 179, 8, 0.35); transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .att-edit-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(234, 179, 8, 0.45); }
+  .att-edit-btn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+  .att-done-btn {
+    padding: 7px 14px; border-radius: 9px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+    font-size: 13px; font-weight: 700; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .hw-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .att-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; min-width: 24px; border-radius: 6px;
+    background: #4e6b89; color: #fff; font-size: 12px; font-weight: 800;
+    box-shadow: 0 2px 5px rgba(78, 107, 137, 0.35); flex-shrink: 0;
+  }
+  .att-plus-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 26px; border-radius: 7px; border: 1.5px dashed #4e6b89;
+    background: rgba(78, 107, 137, 0.12); color: var(--text);
+    font-size: 16px; font-weight: 800; line-height: 1; cursor: pointer; transition: 0.15s;
+  }
+  .att-plus-btn:hover { background: #4e6b89; color: #fff; border-style: solid; }
+  .att-day-plus-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; margin-left: 5px; border-radius: 6px;
+    border: 1.5px solid #4e6b89; background: rgba(78, 107, 137, 0.15);
+    color: var(--text); font-size: 14px; font-weight: 800; line-height: 1;
+    cursor: pointer; vertical-align: middle; transition: 0.15s;
+  }
+  .att-day-plus-btn:hover { background: #4e6b89; color: #fff; }
+  .att-picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .att-choice-btn {
+    padding: 12px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.15s;
+  }
+  .att-choice-btn:hover { border-color: #4e6b89; background: rgba(78, 107, 137, 0.1); }
+  .att-choice-btn .att-code {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 7px;
+    background: #4e6b89; color: #fff; font-weight: 800; font-size: 14px;
+  }
+  .att-choice-btn .att-desc { font-size: 11px; color: var(--text-soft); text-align: center; line-height: 1.2; }
+  .att-choice-clear {
+    grid-column: span 2; padding: 9px; border-radius: 9px; border: 1.5px dashed var(--border);
+    background: transparent; color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .att-stats-btn { background: linear-gradient(135deg, #4e6b89, #334e68) !important; color: #fff !important; }
+  .att-stats-quarters { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .att-q-btn {
+    flex: 1; min-width: 68px; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .att-q-btn.active { background: #4e6b89; color: #fff; border-color: #4e6b89; }
+  .att-stats-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+  .att-stats-table th, .att-stats-table td { border: 1px solid var(--border); padding: 8px 6px; }
+  .att-stats-table th { background: var(--bg); font-weight: 700; font-size: 12px; }
+  .att-stats-table .att-total-col { font-weight: 800; background: rgba(78, 107, 137, 0.08); }
+  .att-stats-table .att-code-col { font-weight: 800; color: #fff; background: #4e6b89; width: 42px; }
+  .att-stats-table tr.att-sum-row td { font-weight: 800; background: var(--bg); }
+
+
+  .att-trash-btn {
+    width: 34px; height: 34px; min-width: 34px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s, outline 0.15s;
+  }
+  .att-trash-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(239, 68, 68, 0.45); }
+  .att-trash-btn.active { outline: 2.5px solid #fca5a5; transform: scale(1.06); }
+
+  .att-plus-glyph {
+    display: inline-block;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes attSpinToX {
+    0% { transform: rotate(0deg) scale(0.85); }
+    100% { transform: rotate(45deg) scale(1.1); }
+  }
+  @keyframes attSpinToPlus {
+    0% { transform: rotate(45deg) scale(1.1); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .att-plus-btn.delete-mode, .att-day-plus-btn.delete-mode {
+    border-color: #ef4444; background: rgba(239, 68, 68, 0.14); color: #ef4444; border-style: solid;
+  }
+  .att-plus-btn.delete-mode:hover, .att-day-plus-btn.delete-mode:hover {
+    background: #ef4444; color: #fff;
+  }
+  .att-plus-btn.delete-mode .att-plus-glyph, .att-day-plus-btn.delete-mode .att-plus-glyph {
+    transform: rotate(45deg) scale(1.1);
+    animation: attSpinToX 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .att-plus-btn.anim-back .att-plus-glyph, .att-day-plus-btn.anim-back .att-plus-glyph {
+    animation: attSpinToPlus 0.25s ease forwards;
+  }
+
+  .risk-card.work-alert-card {
+    border-left: 4px solid #ef4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(245, 158, 11, 0.06));
+  }
+  .risk-card.work-alert-card .rc-work-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 7px; border-radius: 6px; background: #ef4444; color: #fff;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  .risk-card.work-alert-card .rc-hint {
+    color: #dc2626; font-weight: 700;
+  }
+
 </style>
 </head>
 <body>
@@ -2817,14 +2997,24 @@
 
   <div class="tab-content" id="tab-schedule">
     <div class="week-info" id="weekInfo">
-      <div><div class="week-label" id="weekLabel">Неделя</div><div class="week-dates" id="weekDates">—</div></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="att-done-btn" id="attDoneBtn" onclick="handleAttendanceDone()" style="display:none;">✓ Готово</button>
+        <button type="button" class="att-trash-btn" id="attTrashBtn" onclick="toggleAttendanceDeleteMode()" style="display:none;" title="Удалить отметки" aria-label="Удалить отметки">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+        <div><div class="week-label" id="weekLabel">Неделя</div><div class="week-dates" id="weekDates">—</div></div>
+      </div>
       <div class="week-nav">
         <button class="btn" onclick="prevWeek()">← Предыдущая</button>
         <button class="btn today" id="btnToday" onclick="goToToday()">📅 Календарь</button>
         <button class="btn" onclick="nextWeek()">Следующая →</button>
+        <button type="button" class="att-edit-btn" id="btnAttendanceEdit" onclick="toggleAttendanceEditMode()" title="Отметить пропуски" aria-label="Отметить пропуски">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
         <button class="btn purple" id="btnEditSchedule" onclick="openScheduleEditor()" style="display:none;">✏️ Редактировать уроки</button>
       </div>
     </div>
+    <div class="live-lesson-banner" id="liveLessonBanner" style="display:none;"></div>
     <div class="schedule-wrap">
       <table class="schedule-table" id="scheduleTable"><thead><tr id="scheduleHeader"></tr></thead><tbody id="scheduleBody"></tbody></table>
     </div>
@@ -2857,6 +3047,7 @@
   <button class="btn forecast" onclick="openForecast()">🎯 Прогноз</button>
   <button class="btn attest" onclick="openAttestation()">🏆 Аттестация</button>
   <button class="btn" onclick="openQuartersStats()" style="background: linear-gradient(135deg, #10b981, #047857);">📅 Четверти</button>
+  <button class="btn att-stats-btn" onclick="openAttendanceStats()">📋 Пропуски</button>
   <button class="btn compare-avg-btn" onclick="openCompareModal()" title="Сравнение среднего балла" aria-label="Сравнение среднего балла" style="padding: 10px 12px; display: inline-flex; align-items: center; justify-content: center;">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
       <path d="M4 9H19M19 9L14.5 4.5M19 9L14.5 13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3048,6 +3239,9 @@
       <span id="ocrStatusText">Распознаём текст...</span>
       <span class="ocr-progress-text" id="ocrProgressText"></span>
     </div>
+    <div class="hw-worktype-row">
+      <button type="button" class="hw-worktype-btn" id="hwWorkTypeBtn" onclick="openHwWorkTypeModal()">🏷 Тип работы: <span id="hwWorkTypeLabel">Не выбрано</span></button>
+    </div>
     <div class="hw-templates">
       <span class="tpl-label">Шаблоны:</span>
       <button class="hw-tpl-btn" onclick="insertHwTemplate('§ ')">§ параграф</button>
@@ -3069,6 +3263,63 @@
       <button class="action-btn save" onclick="saveHW()"><span class="ab-emoji">💾</span> Сохранить</button>
       <button class="action-btn clear" onclick="clearHW()"><span class="ab-emoji">🗑</span> Убрать</button>
       <button class="action-btn cancel" onclick="closeHW()"><span class="ab-emoji">✕</span> Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="hwWorkTypeModalBg">
+  <div class="modal" style="max-width:340px;">
+    <h3>Тип работы</h3>
+    <div class="sub">Выберите пометку для предмета в расписании</div>
+    <div class="worktype-grid">
+      <button type="button" class="worktype-choice" data-wt="КР" onclick="selectHwWorkType('КР')">КР</button>
+      <button type="button" class="worktype-choice" data-wt="СР" onclick="selectHwWorkType('СР')">СР</button>
+      <button type="button" class="worktype-choice" data-wt="Диктант" onclick="selectHwWorkType('Диктант')">Диктант</button>
+      <button type="button" class="worktype-choice clear-choice" onclick="selectHwWorkType('')">Убрать пометку</button>
+    </div>
+    <div class="actions">
+      <button class="action-btn cancel" onclick="closeHwWorkTypeModal()"><span class="ab-emoji">✕</span> Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="attendancePickerModalBg">
+  <div class="modal" style="max-width:360px;">
+    <h3 id="attPickerTitle">Отметка посещаемости</h3>
+    <div class="sub" id="attPickerSub"></div>
+    <div class="att-picker-grid">
+      <button type="button" class="att-choice-btn" onclick="applyAttendanceChoice('Б')">
+        <span class="att-code">Б</span>
+        <span class="att-desc">По болезни</span>
+      </button>
+      <button type="button" class="att-choice-btn" onclick="applyAttendanceChoice('О')">
+        <span class="att-code">О</span>
+        <span class="att-desc">Опоздание</span>
+      </button>
+      <button type="button" class="att-choice-btn" onclick="applyAttendanceChoice('П')">
+        <span class="att-code">П</span>
+        <span class="att-desc">Уважительная причина</span>
+      </button>
+      <button type="button" class="att-choice-btn" onclick="applyAttendanceChoice('Н')">
+        <span class="att-code">Н</span>
+        <span class="att-desc">Без уважит. причины</span>
+      </button>
+      <button type="button" class="att-choice-clear" onclick="applyAttendanceChoice('')">Убрать отметку</button>
+    </div>
+    <div class="actions">
+      <button class="action-btn cancel" onclick="closeAttendancePicker()"><span class="ab-emoji">✕</span> Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="attendanceStatsModalBg">
+  <div class="modal" style="max-width:520px;">
+    <h3>📋 Пропуски и опоздания</h3>
+    <div class="sub">Статистика по дням недели за выбранную четверть</div>
+    <div class="att-stats-quarters" id="attStatsQuarters"></div>
+    <div style="overflow-x:auto;" id="attStatsTableWrap"></div>
+    <div class="actions" style="margin-top:12px;">
+      <button class="action-btn cancel" onclick="closeAttendanceStats()"><span class="ab-emoji">✕</span> Закрыть</button>
     </div>
   </div>
 </div>
@@ -4239,7 +4490,7 @@ async function enterDiary(user) {
     state.datesByQuarter = { 1: generateEmptyDates(15), 2: generateEmptyDates(15), 3: generateEmptyDates(15), 4: generateEmptyDates(15) };
     state.gradesByQuarter = { 1: {}, 2: {}, 3: {}, 4: {} };
     state.quarters = {};
-    state.homework = {}; state.hwPhotos = {}; state.hwDone = {};
+    state.homework = {}; state.hwPhotos = {}; state.hwDone = {}; state.hwWorkTypes = {};
     state.reminders = [];
     state.headerBgs = {}; state.avatarFrames = {}; state.customAvatars = {};
     state.showWeekends = !user.saturdayOff;
@@ -4601,7 +4852,7 @@ function defaultState() {
     subjects: [...SUBJECTS_DEFAULT],
     gradesByQuarter: { 1: {}, 2: {}, 3: {}, 4: {} },
     datesByQuarter: JSON.parse(JSON.stringify(DATES_BY_QUARTER_DEFAULT)),
-    homework: {}, hwDone: {}, hwPhotos: {}, quarters: {},
+    homework: {}, hwDone: {}, hwPhotos: {}, hwWorkTypes: {}, attendance: {}, quarters: {},
     reminders: [], theme: "light", user: "dima",
     headerBgs: {}, avatarFrames: {}, customAvatars: {}, userProfiles: {},
     bgMedia: null,
@@ -4644,6 +4895,8 @@ function normalizeState(s) {
   if (!result.homework || typeof result.homework !== "object") result.homework = {};
   if (!result.hwDone || typeof result.hwDone !== "object") result.hwDone = {};
   if (!result.hwPhotos || typeof result.hwPhotos !== "object") result.hwPhotos = {};
+  if (!result.hwWorkTypes || typeof result.hwWorkTypes !== "object") result.hwWorkTypes = {};
+  if (!result.attendance || typeof result.attendance !== "object") result.attendance = {};
   if (!result.quarters || typeof result.quarters !== "object") result.quarters = {};
   if (!Array.isArray(result.reminders)) result.reminders = [];
   if (!result.theme || !["light","dark","ocean","sakura","forest","amoled"].includes(result.theme)) result.theme = "light";
@@ -5013,6 +5266,9 @@ function switchTab(name, btn) {
       mobileSelectedDay = (nowD.getDay() + 6) % 7;
     }
     renderSchedule();
+    startLiveLessonTimer();
+  } else {
+    stopLiveLessonTimer();
   }
   if (name === "grades") render();
   if (name === "stats") renderStats();
@@ -5377,15 +5633,62 @@ function renderRiskBar() {
   });
   items.sort((a, b) => a.current - b.current);
   const top5 = items.slice(0, 5);
-  if (!top5.length) { bar.classList.remove("active"); wrap.innerHTML = ""; return; }
-  if (badge) badge.textContent = items.length;
+  const workAlerts = getUpcomingWorkAlerts();
+  if (!top5.length && !workAlerts.length) { bar.classList.remove("active"); wrap.innerHTML = ""; return; }
+  if (badge) badge.textContent = items.length + workAlerts.length;
   bar.classList.add("active");
   applyRiskBarCollapseUI();
-  wrap.innerHTML = top5.map((it, i) => {
+  const workHtml = workAlerts.map((wa, i) => {
+    return `<div class="risk-card work-alert-card" style="animation-delay:${i*.05}s; cursor: pointer;" onclick="switchTab('schedule', document.getElementById('tabBtnSchedule'))"><div class="rc-top"><div class="rc-subj"><span class="rc-subj-name">${escapeHtml(wa.subject)}</span></div><span class="rc-work-pill">${escapeHtml(wa.workType)}</span></div><div class="rc-hint">${escapeHtml(wa.message)}</div></div>`;
+  }).join("");
+  const gradesHtml = top5.map((it, i) => {
     const pct = Math.min(100, Math.round((it.current / 5) * 100));
     const cls = it.current < 3 ? "low" : it.current < 4 ? "mid" : "high";
-    return `<div class="risk-card" style="animation-delay:${i*.05}s; cursor: pointer;" onclick="openRiskCalculator('${it.subj}')"><div class="rc-top"><div class="rc-subj"><span class="rc-subj-name">${escapeHtml(it.subj)}</span></div><div class="rc-avg ${cls}">${it.current.toFixed(2)}</div></div><div class="rc-progress"><div class="rc-progress-bar" style="width:${pct}%"></div></div><div class="rc-hint">до 3.50 нужно <span class="rc-need">${it.need}</span>${plural5(it.need)}</div></div>`;
+    return `<div class="risk-card" style="animation-delay:${(i+workAlerts.length)*.05}s; cursor: pointer;" onclick="openRiskCalculator('${it.subj}')"><div class="rc-top"><div class="rc-subj"><span class="rc-subj-name">${escapeHtml(it.subj)}</span></div><div class="rc-avg ${cls}">${it.current.toFixed(2)}</div></div><div class="rc-progress"><div class="rc-progress-bar" style="width:${pct}%"></div></div><div class="rc-hint">до 3.50 нужно <span class="rc-need">${it.need}</span>${plural5(it.need)}</div></div>`;
   }).join("");
+  wrap.innerHTML = workHtml + gradesHtml;
+}
+
+function getUpcomingWorkAlerts() {
+  if (!state || !state.hwWorkTypes) return [];
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const schedule = getSchedule();
+  const bells = getBellsForDate(now);
+  const workNameMap = {
+    "СР": "самостоятельная работа",
+    "КР": "контрольная работа",
+    "Диктант": "диктант"
+  };
+  const alerts = [];
+  Object.keys(state.hwWorkTypes).forEach(k => {
+    const wt = state.hwWorkTypes[k];
+    if (!wt || !workNameMap[wt]) return;
+    const parts = k.split("|");
+    if (parts.length < 3) return;
+    const dateStr = parts[0];
+    const dayIdx = parseInt(parts[1], 10);
+    const slotIdx = parseInt(parts[2], 10);
+    const targetDate = new Date(dateStr + "T00:00:00");
+    if (isNaN(targetDate.getTime())) return;
+    const diffDays = Math.round((targetDate.getTime() - todayStart.getTime()) / 86400000);
+    if (diffDays < 0 || diffDays > 2) return;
+    if (diffDays === 0 && bells && bells[slotIdx]) {
+      const endMin = timeToMin(bells[slotIdx].end);
+      if (nowMin >= endMin) return;
+    }
+    const lesson = (schedule[dayIdx] && schedule[dayIdx][slotIdx]) || null;
+    const subject = (lesson && lesson.subject) ? lesson.subject : "Предмет";
+    let whenText = "";
+    if (diffDays === 2) whenText = "Через 2 дня";
+    else if (diffDays === 1) whenText = "Через 1 день";
+    else whenText = "Сегодня";
+    const message = `${whenText} ${workNameMap[wt]} по предмету ${subject}`;
+    alerts.push({ diffDays, slotIdx, subject, workType: wt, message });
+  });
+  alerts.sort((a, b) => a.diffDays - b.diffDays || a.slotIdx - b.slotIdx);
+  return alerts;
 }
 function updateAvg() {
   if (!getProfile().showGrades) return;
@@ -5602,7 +5905,10 @@ function renderSchedule() {
     }
     const selDate = dates[mobileSelectedDay] || today;
     const isSelToday = isSameDay(selDate, today);
-    dayBanner.innerHTML = `<span>📅 ${selDate.getDate()} ${MONTH_GEN[selDate.getMonth()]} · ${DAY_NAMES[mobileSelectedDay]}</span>${isSelToday ? '<span class="mdb-today-tag">Сегодня</span>' : ''}`;
+    const selDt = getDayType(selDate);
+    const delClsM = attendanceDeleteMode ? " delete-mode" : (_attAnimBack ? " anim-back" : "");
+    const dayPlusMobile = (attendanceEditMode && selDt.type === "school") ? `<button type="button" class="att-day-plus-btn${delClsM}" onclick="${attendanceDeleteMode ? `clearDayAttendance('${isoKey(selDate)}',${mobileSelectedDay})` : `openAttendancePicker('day','${isoKey(selDate)}',${mobileSelectedDay},-1)`}" title="${attendanceDeleteMode ? 'Удалить отметки за день' : 'Отметить весь день'}"><span class="att-plus-glyph">+</span></button>` : "";
+    dayBanner.innerHTML = `<span>📅 ${selDate.getDate()} ${MONTH_GEN[selDate.getMonth()]} · ${DAY_NAMES[mobileSelectedDay]}${dayPlusMobile}</span>${isSelToday ? '<span class="mdb-today-tag">Сегодня</span>' : ''}`;
   }
 
   let head = '<th class="num-col">№</th><th class="time-col">Время</th>';
@@ -5612,7 +5918,9 @@ function renderSchedule() {
     const dt = getDayType(d);
     const extra = dt.short ? `<span class="short-note">🎉 Сокращённые</span>` : "";
     const hideCls = (isMobile && i !== mobileSelectedDay) ? ' class="m-hidden-day"' : '';
-    head += `<th${hideCls}><span class="day-name">${DAY_NAMES[i]}</span><span class="day-date ${isT?"today":""}">${ds}</span>${extra}</th>`;
+    const delClsH = attendanceDeleteMode ? " delete-mode" : (_attAnimBack ? " anim-back" : "");
+    const dayPlus = (attendanceEditMode && dt.type === "school") ? `<button type="button" class="att-day-plus-btn${delClsH}" onclick="${attendanceDeleteMode ? `clearDayAttendance('${isoKey(d)}',${i})` : `openAttendancePicker('day','${isoKey(d)}',${i},-1)`}" title="${attendanceDeleteMode ? 'Удалить отметки за день' : 'Отметить весь день'}"><span class="att-plus-glyph">+</span></button>` : "";
+    head += `<th${hideCls}><span class="day-name">${DAY_NAMES[i]}${dayPlus}</span><span class="day-date ${isT?"today":""}">${ds}</span>${extra}</th>`;
   });
   header.innerHTML = head;
   body.innerHTML = "";
@@ -5637,17 +5945,36 @@ function renderSchedule() {
       const lessons = schedule[day] || [];
       const lesson = lessons[slot];
       if (lesson && lesson.subject) {
-        let html = `<div class="subj">${escapeHtml(lesson.subject)}</div>`;
+        const dk = isoKey(date);
+        const hwKey = `${dk}|${day}|${slot}`;
+        const wt = (state.hwWorkTypes && state.hwWorkTypes[hwKey]) || "";
+        const att = (state.attendance && state.attendance[hwKey]) || "";
+        const wtBadge = wt ? `<span class="hw-work-badge">${escapeHtml(wt)}</span>` : "";
+        let html = `<div class="subj">${wtBadge}<span>${escapeHtml(lesson.subject)}</span></div>`;
         if (lesson.room) html += `<div class="room">каб. ${escapeHtml(lesson.room)}</div>`;
         if (lesson.teacher) html += `<div class="teacher">${escapeHtml(lesson.teacher)}</div>`;
-        if (showHW && hasHomework(lesson.subject)) {
-          const dk = isoKey(date);
-          const hwKey = `${dk}|${day}|${slot}`;
+        const canHW = showHW && hasHomework(lesson.subject);
+        if (attendanceEditMode) {
+          const attBadgeHtml = att ? `<span class="att-badge" title="${ATTENDANCE_LABELS[att] || att}">${att}</span>` : "";
+          const delClsL = attendanceDeleteMode ? " delete-mode" : (_attAnimBack ? " anim-back" : "");
+          const clickFn = attendanceDeleteMode ? `clearLessonAttendance('${dk}',${day},${slot})` : `openAttendancePicker('lesson','${dk}',${day},${slot})`;
+          const titleTxt = attendanceDeleteMode ? "Удалить отметку" : "Отметить посещаемость";
+          html += `<div class="hw-row">${attBadgeHtml}<button type="button" class="att-plus-btn${delClsL}" onclick="${clickFn}" title="${titleTxt}"><span class="att-plus-glyph">+</span></button></div>`;
+        } else if (canHW || att) {
+          const attBadgeHtml = att ? `<span class="att-badge" title="${ATTENDANCE_LABELS[att] || att}">${att}</span>` : "";
+          let hwBtnHtml = "";
+          if (canHW) {
+            const hwText = state.homework[hwKey] || "";
+            const hwPhotos = state.hwPhotos[hwKey] || [];
+            const pb = hwPhotos.length ? `<span class="photo-badge">📷${hwPhotos.length}</span>` : "";
+            hwBtnHtml = `<button class="hw-btn ${hwText||hwPhotos.length?"has-hw":""}" onclick="openHW(${day},${slot},'${dk}')">📝 ${hwText||hwPhotos.length?"Д/З":"Задать"}${pb}</button>`;
+          }
+          html += `<div class="hw-row">${attBadgeHtml}${hwBtnHtml}</div>`;
+        }
+        if (canHW) {
           const hwText = state.homework[hwKey] || "";
           const hwPhotos = state.hwPhotos[hwKey] || [];
           const done = state.hwDone[hwKey] || false;
-          const pb = hwPhotos.length ? `<span class="photo-badge">📷${hwPhotos.length}</span>` : "";
-          html += `<div class="hw-row"><button class="hw-btn ${hwText||hwPhotos.length?"has-hw":""}" onclick="openHW(${day},${slot},'${dk}')">📝 ${hwText||hwPhotos.length?"Д/З":"Задать"}${pb}</button></div>`;
           if (hwText) {
             const isLong = hwText.length > 35 || hwText.includes("\n");
             const isExp = expandedHWSet.has(hwKey);
@@ -5660,7 +5987,7 @@ function renderSchedule() {
             html += `</div>`;
           }
         }
-        if (day === todayIdx && slot === curSlot) { td.classList.add("current-lesson"); html = `<span class="live-badge">Сейчас</span>` + html; }
+        if (day === todayIdx && slot === curSlot) { td.classList.add("current-lesson"); html = `<span class="live-badge" id="liveCellBadge">Сейчас</span>` + html + `<div class="live-cell-progress"><div class="live-cell-progress-fill" id="liveCellFill"></div></div>`; }
         td.innerHTML = html;
       }
       tr.appendChild(td);
@@ -5670,8 +5997,134 @@ function renderSchedule() {
   const mon = dates[0], sun = dates[6];
   document.getElementById("weekLabel").textContent = `Неделя ${getWeekNumber(mon)}`;
   document.getElementById("weekDates").textContent = `${formatFull(mon)} — ${formatFull(sun)} ${sun.getFullYear()}`;
+  window._lastRenderedCurSlot = curSlot;
+  const doneBtn = document.getElementById("attDoneBtn");
+  const trashBtn = document.getElementById("attTrashBtn");
+  const editAttBtn = document.getElementById("btnAttendanceEdit");
+  if (doneBtn) doneBtn.style.display = attendanceEditMode ? "inline-flex" : "none";
+  if (trashBtn) {
+    trashBtn.style.display = attendanceEditMode ? "inline-flex" : "none";
+    trashBtn.classList.toggle("active", attendanceDeleteMode);
+  }
+  if (editAttBtn) editAttBtn.classList.toggle("active", attendanceEditMode);
+  _attAnimBack = false;
   applyWeekendVisibility(); applyRooms(); applyTeachers();
   renderTomorrowHW();
+  updateLiveLessonBanner();
+}
+
+let _liveLessonTimerId = null;
+function formatTimerDuration(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return `${h} ч ${m} мин`;
+  if (m > 0) return `${m} мин`;
+  return `${sec} сек`;
+}
+function formatTimerMMSS(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const pad = n => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+}
+function updateLiveLessonBanner() {
+  const banner = document.getElementById("liveLessonBanner");
+  if (!banner) return;
+  const now = new Date();
+  const dt = getDayType(now);
+  const dow = now.getDay();
+  const bells = (window._customBells && window._customBells.length > 0) ? window._customBells : getBellsForDate(now);
+  const schedule = getSchedule();
+  const dayIdx = (dow + 6) % 7;
+  const dayLessons = schedule[dayIdx] || [];
+  const activeSlots = [];
+  for (let i = 0; i < bells.length; i++) {
+    if (dayLessons[i] && dayLessons[i].subject) {
+      activeSlots.push({ idx: i, subject: dayLessons[i].subject, room: dayLessons[i].room || "", startMin: timeToMin(bells[i].start), endMin: timeToMin(bells[i].end), startStr: bells[i].start, endStr: bells[i].end });
+    }
+  }
+  const curSlotNow = getCurrentLessonSlotIndex();
+  if (typeof window._lastRenderedCurSlot !== "undefined" && window._lastRenderedCurSlot !== curSlotNow) {
+    const tabSched = document.getElementById("tab-schedule");
+    if (tabSched && tabSched.classList.contains("active")) {
+      renderSchedule();
+      return;
+    }
+  }
+
+  banner.style.display = "block";
+  banner.className = "live-lesson-banner";
+  if (dt.type !== "school" || !activeSlots.length) {
+    banner.classList.add("is-off");
+    const reason = dt.type !== "school" ? (dt.name || "Выходной") : "Уроков нет";
+    banner.innerHTML = `<div class="live-lesson-top"><div class="live-lesson-left"><span class="live-pill"><span class="live-pill-dot"></span>Расписание</span><span class="live-lesson-title">${escapeHtml(reason)}</span></div><span class="live-lesson-countdown">Отдых</span></div>`;
+    return;
+  }
+
+  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const first = activeSlots[0];
+  const last = activeSlots[activeSlots.length - 1];
+
+  // 1. До начала первого урока
+  if (nowSec < first.startMin * 60) {
+    const remSec = first.startMin * 60 - nowSec;
+    banner.classList.add("is-before");
+    banner.innerHTML = `<div class="live-lesson-top"><div class="live-lesson-left"><span class="live-pill"><span class="live-pill-dot"></span>Скоро начало</span><span class="live-lesson-title">До 1-го урока (${escapeHtml(first.subject)}) ${formatTimerDuration(remSec)}</span></div><span class="live-lesson-countdown">через ${formatTimerMMSS(remSec)}</span></div><div class="live-lesson-sub"><span>Начало в ${first.startStr}${first.room ? " · каб. " + escapeHtml(first.room) : ""}</span><span>Уроков сегодня: ${activeSlots.length}</span></div>`;
+    return;
+  }
+
+  // 2. Идёт урок
+  const current = activeSlots.find(s => nowSec >= s.startMin * 60 && nowSec < s.endMin * 60);
+  if (current) {
+    const startSec = current.startMin * 60;
+    const endSec = current.endMin * 60;
+    const remSec = endSec - nowSec;
+    const pct = Math.min(100, Math.max(0, ((nowSec - startSec) / (endSec - startSec)) * 100));
+    const remMinText = Math.max(1, Math.ceil(remSec / 60)) + " мин";
+    banner.innerHTML = `<div class="live-lesson-top"><div class="live-lesson-left"><span class="live-pill"><span class="live-pill-dot"></span>Сейчас идёт</span><span class="live-lesson-title">Идёт ${escapeHtml(current.subject)} · до звонка ${remSec < 60 ? remSec + " сек" : remMinText}</span></div><span class="live-lesson-countdown">${formatTimerMMSS(remSec)}</span></div><div class="live-progress-track"><div class="live-progress-fill" style="width:${pct.toFixed(1)}%"></div></div><div class="live-lesson-sub"><span>${current.startStr} – ${current.endStr}${current.room ? " · каб. " + escapeHtml(current.room) : ""}</span><span>Прошло ${Math.round(pct)}%</span></div>`;
+    const cellFill = document.getElementById("liveCellFill");
+    if (cellFill) cellFill.style.width = pct.toFixed(1) + "%";
+    const cellBadge = document.getElementById("liveCellBadge");
+    if (cellBadge) cellBadge.textContent = `Сейчас · ${remSec < 60 ? remSec + "с" : remMinText}`;
+    return;
+  }
+
+  // 3. Перемена между уроками
+  for (let i = 0; i < activeSlots.length - 1; i++) {
+    const prev = activeSlots[i];
+    const next = activeSlots[i + 1];
+    if (nowSec >= prev.endMin * 60 && nowSec < next.startMin * 60) {
+      const startSec = prev.endMin * 60;
+      const endSec = next.startMin * 60;
+      const remSec = endSec - nowSec;
+      const pct = Math.min(100, Math.max(0, ((nowSec - startSec) / (endSec - startSec)) * 100));
+      const remMinText = Math.max(1, Math.ceil(remSec / 60)) + " мин";
+      banner.classList.add("is-break");
+      banner.innerHTML = `<div class="live-lesson-top"><div class="live-lesson-left"><span class="live-pill"><span class="live-pill-dot"></span>Перемена</span><span class="live-lesson-title">До урока «${escapeHtml(next.subject)}» ${remSec < 60 ? remSec + " сек" : remMinText}</span></div><span class="live-lesson-countdown">${formatTimerMMSS(remSec)}</span></div><div class="live-progress-track"><div class="live-progress-fill" style="width:${pct.toFixed(1)}%"></div></div><div class="live-lesson-sub"><span>Перемена ${prev.endStr} – ${next.startStr}</span><span>Следующий: каб. ${next.room ? escapeHtml(next.room) : "—"}</span></div>`;
+      return;
+    }
+  }
+
+  // 4. Уроки закончились
+  if (nowSec >= last.endMin * 60) {
+    banner.classList.add("is-off");
+    banner.innerHTML = `<div class="live-lesson-top"><div class="live-lesson-left"><span class="live-pill"><span class="live-pill-dot"></span>Завершено</span><span class="live-lesson-title">Уроки на сегодня закончились</span></div><span class="live-lesson-countdown">Последний до ${last.endStr}</span></div>`;
+  }
+}
+function startLiveLessonTimer() {
+  stopLiveLessonTimer();
+  updateLiveLessonBanner();
+  _liveLessonTimerId = setInterval(updateLiveLessonBanner, 1000);
+}
+function stopLiveLessonTimer() {
+  if (_liveLessonTimerId) {
+    clearInterval(_liveLessonTimerId);
+    _liveLessonTimerId = null;
+  }
 }
 
 let _lastIsMobileViewport = window.innerWidth <= 768;
@@ -5687,6 +6140,196 @@ function prevWeek() { currentWeekStart = addDays(currentWeekStart, -7); renderSc
 function nextWeek() { currentWeekStart = addDays(currentWeekStart, 7); renderSchedule(); }
 function goToToday() { calMonth = new Date(); openCal(); }
 
+let hwWorkTypeTemp = "";
+let attendanceEditMode = false;
+let attendanceDeleteMode = false;
+let _attAnimBack = false;
+let currentAttendanceTarget = null;
+let attendanceStatsQuarter = 1;
+const ATTENDANCE_CODES = ["О", "П", "Н", "Б"];
+const ATTENDANCE_LABELS = {
+  "Б": "По болезни",
+  "О": "Опоздание",
+  "П": "Пропуск по уважительной причине",
+  "Н": "Пропуск без уважительной причины"
+};
+
+function updateHwWorkTypeUI() {
+  const btn = document.getElementById("hwWorkTypeBtn");
+  const lbl = document.getElementById("hwWorkTypeLabel");
+  if (lbl) lbl.textContent = hwWorkTypeTemp || "Не выбрано";
+  if (btn) btn.classList.toggle("has-type", !!hwWorkTypeTemp);
+}
+function openHwWorkTypeModal() {
+  document.querySelectorAll("#hwWorkTypeModalBg .worktype-choice").forEach(b => {
+    const wt = b.getAttribute("data-wt");
+    b.classList.toggle("selected", wt !== null && wt === hwWorkTypeTemp);
+  });
+  document.getElementById("hwWorkTypeModalBg").classList.add("active");
+}
+function closeHwWorkTypeModal() {
+  document.getElementById("hwWorkTypeModalBg").classList.remove("active");
+}
+function selectHwWorkType(wt) {
+  hwWorkTypeTemp = wt || "";
+  updateHwWorkTypeUI();
+  closeHwWorkTypeModal();
+}
+
+function toggleAttendanceEditMode(force) {
+  attendanceEditMode = (typeof force === "boolean") ? force : !attendanceEditMode;
+  if (!attendanceEditMode) { attendanceDeleteMode = false; _attAnimBack = false; }
+  renderSchedule();
+}
+function toggleAttendanceDeleteMode() {
+  if (!attendanceEditMode) return;
+  attendanceDeleteMode = !attendanceDeleteMode;
+  if (!attendanceDeleteMode) _attAnimBack = true;
+  renderSchedule();
+}
+function handleAttendanceDone() {
+  if (attendanceDeleteMode) {
+    attendanceDeleteMode = false;
+    _attAnimBack = true;
+    renderSchedule();
+  } else {
+    attendanceEditMode = false;
+    attendanceDeleteMode = false;
+    _attAnimBack = false;
+    renderSchedule();
+  }
+}
+function clearLessonAttendance(dateKey, dayIdx, slotIdx) {
+  if (!state.attendance) return;
+  const k = `${dateKey}|${dayIdx}|${slotIdx}`;
+  if (state.attendance[k]) {
+    delete state.attendance[k];
+    saveState();
+    renderSchedule();
+  }
+}
+function clearDayAttendance(dateKey, dayIdx) {
+  if (!state.attendance) return;
+  let changed = false;
+  const prefix = `${dateKey}|${dayIdx}|`;
+  Object.keys(state.attendance).forEach(k => {
+    if (k.startsWith(prefix)) {
+      delete state.attendance[k];
+      changed = true;
+    }
+  });
+  if (changed) {
+    saveState();
+    renderSchedule();
+  }
+}
+function openAttendancePicker(mode, dateKey, dayIdx, slotIdx) {
+  currentAttendanceTarget = { mode, dateKey, dayIdx, slotIdx };
+  const title = document.getElementById("attPickerTitle");
+  const sub = document.getElementById("attPickerSub");
+  if (mode === "day") {
+    title.textContent = `Весь день: ${DAY_NAMES[dayIdx]}`;
+    sub.textContent = "Выбранная отметка применится ко всем урокам этого дня";
+  } else {
+    const schedule = getSchedule();
+    const lesson = (schedule[dayIdx] && schedule[dayIdx][slotIdx]) || {};
+    title.textContent = lesson.subject || "Урок";
+    sub.textContent = `${DAY_NAMES[dayIdx]} • Урок ${slotIdx + 1}`;
+  }
+  document.getElementById("attendancePickerModalBg").classList.add("active");
+}
+function closeAttendancePicker() {
+  document.getElementById("attendancePickerModalBg").classList.remove("active");
+  currentAttendanceTarget = null;
+}
+function applyAttendanceChoice(code) {
+  if (!currentAttendanceTarget) return;
+  if (!state.attendance) state.attendance = {};
+  const { mode, dateKey, dayIdx, slotIdx } = currentAttendanceTarget;
+  if (mode === "day") {
+    const schedule = getSchedule();
+    const dayLessons = schedule[dayIdx] || [];
+    dayLessons.forEach((l, s) => {
+      if (l && l.subject) {
+        const k = `${dateKey}|${dayIdx}|${s}`;
+        if (code) state.attendance[k] = code;
+        else delete state.attendance[k];
+      }
+    });
+  } else {
+    const k = `${dateKey}|${dayIdx}|${slotIdx}`;
+    if (code) state.attendance[k] = code;
+    else delete state.attendance[k];
+  }
+  saveState();
+  closeAttendancePicker();
+  renderSchedule();
+}
+
+function openAttendanceStats() {
+  attendanceStatsQuarter = activeQuarter || getCurrentQuarter();
+  renderAttendanceStats(attendanceStatsQuarter);
+  document.getElementById("attendanceStatsModalBg").classList.add("active");
+}
+function closeAttendanceStats() {
+  document.getElementById("attendanceStatsModalBg").classList.remove("active");
+}
+function renderAttendanceStats(q) {
+  attendanceStatsQuarter = q;
+  const qWrap = document.getElementById("attStatsQuarters");
+  qWrap.innerHTML = [1, 2, 3, 4].map(num =>
+    `<button type="button" class="att-q-btn ${num === q ? 'active' : ''}" onclick="renderAttendanceStats(${num})">${num} четв.</button>`
+  ).join("");
+
+  const dayCount = state.showWeekends ? 7 : 6;
+  const counts = {};
+  ATTENDANCE_CODES.forEach(c => { counts[c] = Array(dayCount).fill(0); });
+
+  const attMap = state.attendance || {};
+  Object.keys(attMap).forEach(k => {
+    const code = attMap[k];
+    if (!counts[code]) return;
+    const parts = k.split("|");
+    if (parts.length < 3) return;
+    const dateStr = parts[0];
+    const dayIdx = parseInt(parts[1], 10);
+    if (isNaN(dayIdx) || dayIdx < 0 || dayIdx >= dayCount) return;
+    const dt = new Date(dateStr + "T00:00:00");
+    if (isNaN(dt.getTime())) return;
+    if (getQuarterByDate(dt) !== q) return;
+    counts[code][dayIdx]++;
+  });
+
+  const dayCols = DAY_SHORT_NAMES.slice(0, dayCount);
+  let html = `<table class="att-stats-table"><thead><tr><th class="att-total-col">Всего</th>`;
+  dayCols.forEach(dn => { html += `<th>${dn}</th>`; });
+  html += `<th class="att-code-col">Тип</th></tr></thead><tbody>`;
+
+  const daySums = Array(dayCount).fill(0);
+  let grandTotal = 0;
+
+  ATTENDANCE_CODES.forEach(code => {
+    const rowSum = counts[code].reduce((a, b) => a + b, 0);
+    grandTotal += rowSum;
+    html += `<tr><td class="att-total-col">${rowSum}</td>`;
+    for (let d = 0; d < dayCount; d++) {
+      daySums[d] += counts[code][d];
+      html += `<td>${counts[code][d]}</td>`;
+    }
+    html += `<td class="att-code-col" title="${ATTENDANCE_LABELS[code]}">${code}</td></tr>`;
+  });
+
+  html += `<tr class="att-sum-row"><td class="att-total-col">${grandTotal}</td>`;
+  for (let d = 0; d < dayCount; d++) html += `<td>${daySums[d]}</td>`;
+  html += `<td class="att-code-col">Σ</td></tr></tbody></table>`;
+
+  document.getElementById("attStatsTableWrap").innerHTML = html;
+}
+
+document.getElementById("hwWorkTypeModalBg").addEventListener("click", e => { if (e.target.id === "hwWorkTypeModalBg") closeHwWorkTypeModal(); });
+document.getElementById("attendancePickerModalBg").addEventListener("click", e => { if (e.target.id === "attendancePickerModalBg") closeAttendancePicker(); });
+document.getElementById("attendanceStatsModalBg").addEventListener("click", e => { if (e.target.id === "attendanceStatsModalBg") closeAttendanceStats(); });
+
 function openHW(dayIdx, slotIdx, dateKey) {
   if (!getProfile().showHW) return;
   currentHW = { date: dateKey, dayIdx, slotIdx };
@@ -5696,6 +6339,8 @@ function openHW(dayIdx, slotIdx, dateKey) {
   document.getElementById("hwTitle").textContent = lesson.subject;
   document.getElementById("hwSub").textContent = `${DAY_NAMES[dayIdx]} • Урок ${slotIdx + 1} • ${bells[slotIdx].start}`;
   document.getElementById("hwText").value = state.homework[hwKey] || "";
+  hwWorkTypeTemp = (state.hwWorkTypes && state.hwWorkTypes[hwKey]) || "";
+  updateHwWorkTypeUI();
   hwPhotosTemp = [...(state.hwPhotos[hwKey] || [])];
   document.getElementById("ocrStatus").classList.remove("active");
   renderHWPhotos();
@@ -5771,14 +6416,17 @@ function saveHW() {
   const text = document.getElementById("hwText").value.trim();
   if (text) state.homework[hwKey] = text; else delete state.homework[hwKey];
   if (hwPhotosTemp.length) state.hwPhotos[hwKey] = [...hwPhotosTemp]; else delete state.hwPhotos[hwKey];
-  saveState(); closeHW(); renderSchedule();
+  if (!state.hwWorkTypes) state.hwWorkTypes = {};
+  if (hwWorkTypeTemp) state.hwWorkTypes[hwKey] = hwWorkTypeTemp; else delete state.hwWorkTypes[hwKey];
+  saveState(); closeHW(); renderSchedule(); renderRiskBar();
 }
 function clearHW() {
   if (!getProfile().showHW) return;
   const { date, dayIdx, slotIdx } = currentHW;
   const hwKey = `${date}|${dayIdx}|${slotIdx}`;
   delete state.homework[hwKey]; delete state.hwPhotos[hwKey]; delete state.hwDone[hwKey];
-  saveState(); closeHW(); renderSchedule();
+  if (state.hwWorkTypes) delete state.hwWorkTypes[hwKey];
+  saveState(); closeHW(); renderSchedule(); renderRiskBar();
 }
 function closeHW() { document.getElementById("hwModalBg").classList.remove("active"); hwPhotosTemp = []; document.getElementById("ocrStatus").classList.remove("active"); }
 function toggleHWDone(hwKey) { state.hwDone[hwKey] = !state.hwDone[hwKey]; if (!state.hwDone[hwKey]) delete state.hwDone[hwKey]; saveState(); renderSchedule(); }
@@ -5843,10 +6491,12 @@ function getQuarterGradeLimits(subj, q) {
   if (cnt < thr) return { min: null, max: null, avg: null, naOnly: true, count: cnt, threshold: thr };
   const avg = calcWeightedAvg(sg);
   if (avg === null) return { min: 1, max: 5, avg: null, naOnly: false, count: cnt, threshold: thr };
-  if (avg >= 4.5) return { min: 5, max: 5, avg, naOnly: false, count: cnt, threshold: thr };
-  if (avg >= 3.5) return { min: 4, max: 5, avg, naOnly: false, count: cnt, threshold: thr };
-  if (avg >= 2.5) return { min: 3, max: 5, avg, naOnly: false, count: cnt, threshold: thr };
-  return { min: 1, max: 5, avg, naOnly: false, count: cnt, threshold: thr };
+  const avg2 = Math.round(avg * 100) / 100;
+  if (avg2 >= 4.5) return { min: 5, max: 5, avg, naOnly: false, count: cnt, threshold: thr };
+  if (avg2 >= 3.5) return { min: 4, max: 4, avg, naOnly: false, count: cnt, threshold: thr };
+  if (avg2 >= 2.5) return { min: 3, max: 3, avg, naOnly: false, count: cnt, threshold: thr };
+  if (avg2 >= 1.5) return { min: 2, max: 2, avg, naOnly: false, count: cnt, threshold: thr };
+  return { min: 1, max: 1, avg, naOnly: false, count: cnt, threshold: thr };
 }
 function renderQuarters() {
   if (!state) return;
@@ -5886,11 +6536,7 @@ function openQuarterModal(subj, q) {
   const subEl = document.getElementById("qSub");
   if (lim.naOnly) subEl.textContent = `${q} четверть • НЕ аттестован (${lim.count}/${lim.threshold}) — только Н/А`;
   else if (lim.avg !== null) {
-    let hint = "";
-    if (lim.avg >= 4.5) hint = ` • средний ${lim.avg.toFixed(2)} — только 5`;
-    else if (lim.avg >= 3.5) hint = ` • средний ${lim.avg.toFixed(2)} — 4 и 5`;
-    else if (lim.avg >= 2.5) hint = ` • средний ${lim.avg.toFixed(2)} — 3, 4 и 5`;
-    else hint = ` • средний ${lim.avg.toFixed(2)} — любые`;
+    const hint = (lim.min !== null && lim.min === lim.max) ? ` • средний ${lim.avg.toFixed(2)} — только ${lim.min}` : ` • средний ${lim.avg.toFixed(2)}`;
     subEl.textContent = `${q} четверть${hint} • аттестован (${lim.count}/${lim.threshold})`;
   } else subEl.textContent = `${q} четверть`;
   if (lim.naOnly) {
@@ -8266,6 +8912,7 @@ async function init() {
     setInterval(() => {
       const st = document.getElementById("tab-schedule");
       if (st && st.classList.contains("active")) renderSchedule();
+      renderRiskBar();
     }, 60000);
   }
   updateNowBar(); checkReminders(); updateRemindBadge(); updateToday();
