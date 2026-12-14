@@ -2855,6 +2855,66 @@
     font-size: 12px;
   }
 
+
+  .cal-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .cal-head-actions { display: flex; align-items: center; gap: 8px; }
+  .cal-special-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--bg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 19px; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .cal-special-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+  .cal-special-btn.maple { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fb923c; }
+  .cal-special-btn.gift { background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #f472b6; }
+  .cal-gift-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 12px; border-radius: 10px; margin-bottom: 10px;
+    background: rgba(16, 185, 129, 0.12); border: 1.5px solid #10b981; font-size: 12px; font-weight: 700;
+  }
+  .cal-gift-banner.active { display: flex; }
+  .cal-cell { position: relative; }
+  .cal-check-badge {
+    position: absolute; top: 2px; right: 2px; width: 15px; height: 15px; border-radius: 50%;
+    background: #10b981; color: #fff; font-size: 10px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .cal-bell-dot {
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 6px; border-radius: 50%; background: #f97316;
+  }
+  .maple-fridays-list {
+    max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin: 12px 0;
+  }
+  .maple-friday-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--border);
+    background: var(--bg); cursor: pointer; font-size: 14px; font-weight: 700; color: var(--text);
+    transition: 0.15s;
+  }
+  .maple-friday-item:hover { border-color: #10b981; }
+  .maple-friday-item.selected { border-color: #10b981; background: rgba(16, 185, 129, 0.10); }
+  .maple-check {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: transparent; transition: 0.15s; flex-shrink: 0;
+  }
+  .maple-friday-item.selected .maple-check {
+    background: #10b981; border-color: #10b981; color: #fff;
+  }
+  .gift-sched-card {
+    padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--bg); cursor: pointer; text-align: left; width: 100%; margin-bottom: 8px;
+    transition: 0.15s; color: var(--text);
+  }
+  .gift-sched-card:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.06); }
+  .gift-sched-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .gift-sched-times { font-size: 11.5px; color: var(--text-soft); line-height: 1.4; }
+  .custom-bell-pill {
+    display: inline-block; font-size: 10px; font-weight: 700; color: #ea580c;
+    background: rgba(249, 115, 22, 0.12); padding: 1px 5px; border-radius: 5px; margin-bottom: 2px;
+  }
+
 </style>
 </head>
 <body>
@@ -3101,7 +3161,6 @@
 
   <div class="tab-content" id="tab-stats">
     <div class="controls" style="padding-right:14px;">
-  <button class="btn forecast" onclick="openForecast()">🎯 Прогноз</button>
   <button class="btn attest" onclick="openAttestation()">🏆 Аттестация</button>
   <button class="btn" onclick="openQuartersStats()" style="background: linear-gradient(135deg, #10b981, #047857);">📅 Четверти</button>
   <button class="btn att-stats-btn" onclick="openAttendanceStats()">📋 Пропуски</button>
@@ -3766,11 +3825,57 @@
 
 <div class="modal-bg" id="calModalBg">
   <div class="modal" style="max-width:500px;">
-    <h3>📅 Выбор недели</h3>
-    <div class="sub">Учебный год</div>
+    <div class="cal-head-row">
+      <div>
+        <h3 style="margin-bottom:2px;">📅 Выбор недели</h3>
+        <div class="sub" style="margin-bottom:0;">Учебный год</div>
+      </div>
+      <div class="cal-head-actions">
+        <button type="button" class="cal-special-btn maple" onclick="openMapleFridays()" title="Пятничное расписание (кленовый лист)">🍁</button>
+        <button type="button" class="cal-special-btn gift" onclick="openGiftScheduleModal()" title="Особое расписание звонков">🎁</button>
+      </div>
+    </div>
+    <div class="cal-gift-banner" id="calGiftBanner">
+      <span id="calGiftBannerText">Выберите дни на календаре</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn" style="padding:6px 12px;font-size:12px;background:#10b981;color:#fff;" onclick="applyGiftCalendarDays()">✓ Применить</button>
+        <button type="button" class="btn" style="padding:6px 10px;font-size:12px;background:#64748b;color:#fff;" onclick="cancelGiftCalendarPick()">Отмена</button>
+      </div>
+    </div>
     <div class="cal-nav"><button onclick="prevMonth()">←</button><div class="month-title" id="calMonthTitle">Сентябрь</div><button onclick="nextMonth()">→</button></div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="actions"><button class="action-btn cancel full" onclick="closeCal()"><span class="ab-emoji">✕</span> Закрыть</button></div>
+  </div>
+</div>
+
+
+<div class="modal-bg" id="mapleFridaysModalBg">
+  <div class="modal" style="max-width:420px;">
+    <h3>🍁 Пятничное расписание</h3>
+    <div class="sub">Выберите пятницы (08:30–14:00)</div>
+    <div class="maple-fridays-list" id="mapleFridaysList"></div>
+    <div class="actions">
+      <button class="action-btn save" onclick="applyMapleFridays()"><span class="ab-emoji">✓</span> Применить</button>
+      <button class="action-btn cancel" onclick="closeMapleFridays()"><span class="ab-emoji">✕</span> Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="giftScheduleModalBg">
+  <div class="modal" style="max-width:420px;">
+    <h3>🎁 Особое расписание звонков</h3>
+    <div class="sub">Выберите вариант и отметьте нужные дни в календаре</div>
+    <button type="button" class="gift-sched-card" onclick="startGiftCalendarPick('gift1')">
+      <div class="gift-sched-title">Вариант 1 (уроки по 20 мин)</div>
+      <div class="gift-sched-times">1. 08:30–08:50 · 2. 09:05–09:25 · 3. 09:40–10:00 · 4. 10:10–10:30 · 5. 10:40–11:00 · 6. 11:10–11:30 · 7. 11:40–12:00</div>
+    </button>
+    <button type="button" class="gift-sched-card" onclick="startGiftCalendarPick('gift2')">
+      <div class="gift-sched-title">Вариант 2 (уроки по 20 мин, перемены по 10 мин)</div>
+      <div class="gift-sched-times">1. 08:30–08:50 · 2. 09:00–09:20 · 3. 09:30–09:50 · 4. 10:00–10:20 · 5. 10:30–10:50 · 6. 11:00–11:20 · 7. 11:30–11:50</div>
+    </button>
+    <div class="actions">
+      <button class="action-btn cancel full" onclick="closeGiftScheduleModal()"><span class="ab-emoji">✕</span> Отмена</button>
+    </div>
   </div>
 </div>
 
@@ -4707,7 +4812,7 @@ const MAX_VIDEO_DURATION = 10;
 const ATTEST_RULES = {
   "Русский язык": 7, "Английский язык": 7, "Алгебра": 7, "Литература": 7, "Физика": 7,
   "Биология": 5, "Химия": 5, "Физкультура": 5, "История": 5, "Геометрия": 5,
-  "Технология": 3, "ОБЖ": 3, "Черчение": 3, "Вероятность и статистика": 3,
+  "Технология": 3, "ОБиЗР": 3, "Черчение": 3, "Вероятность и статистика": 3,
   "Информатика": 3, "Обществознание": 3, "География": 5, "Музыка": 3, "Изо": 3
 };
 function getAttestThreshold(subj) { return ATTEST_RULES[subj] !== undefined ? ATTEST_RULES[subj] : 3; }
@@ -4755,7 +4860,43 @@ function getDayType(date) {
   if (dow === 0 || dow === 6) return { type: "weekend", label: "Выходной день", name: "Выходной" };
   return { type: "school", label: "", name: "" };
 }
+const BELLS_MAPLE = [
+  { start: "08:30", end: "09:05" },
+  { start: "09:15", end: "09:50" },
+  { start: "10:00", end: "10:35" },
+  { start: "10:45", end: "11:20" },
+  { start: "11:30", end: "12:10" },
+  { start: "12:20", end: "13:00" },
+  { start: "13:20", end: "14:00" }
+];
+const BELLS_GIFT1 = [
+  { start: "08:30", end: "08:50" },
+  { start: "09:05", end: "09:25" },
+  { start: "09:40", end: "10:00" },
+  { start: "10:10", end: "10:30" },
+  { start: "10:40", end: "11:00" },
+  { start: "11:10", end: "11:30" },
+  { start: "11:40", end: "12:00" }
+];
+const BELLS_GIFT2 = [
+  { start: "08:30", end: "08:50" },
+  { start: "09:00", end: "09:20" },
+  { start: "09:30", end: "09:50" },
+  { start: "10:00", end: "10:20" },
+  { start: "10:30", end: "10:50" },
+  { start: "11:00", end: "11:20" },
+  { start: "11:30", end: "11:50" }
+];
+function getCustomBellTypeForDate(date) {
+  if (!state || !state.customDateBells || !date) return null;
+  const k = isoKey(date);
+  return state.customDateBells[k] || null;
+}
 function getBellsForDate(date) {
+  const cType = getCustomBellTypeForDate(date);
+  if (cType === "maple") return BELLS_MAPLE;
+  if (cType === "gift1") return BELLS_GIFT1;
+  if (cType === "gift2") return BELLS_GIFT2;
   const hol = getHoliday(date);
   if (hol && hol.short) return BELLS_HOLIDAY;
   return getProfile().bellType === "eva" ? BELLS_EVA : BELLS;
@@ -4783,7 +4924,7 @@ function getCurrentQuarter() {
   return 1;
 }
 
-const SUBJECTS_DEFAULT = ["Алгебра","Геометрия","Вероятность и статистика","Русский язык","Литература","Физика","Химия","История","Обществознание","Английский язык","Биология","География","Информатика","Физкультура","ОБЖ","Черчение","Технология"];
+const SUBJECTS_DEFAULT = ["Алгебра","Геометрия","Вероятность и статистика","Русский язык","Литература","Физика","Химия","История","Обществознание","Английский язык","Биология","География","Информатика","Физкультура","ОБиЗР","Черчение","Технология"];
 const DATES_BY_QUARTER_DEFAULT = {
   1: ["01.09","03.09","05.09","08.09","10.09","12.09","15.09","17.09","19.09","22.09","24.09","26.09","29.09","01.10","03.10"],
   2: ["06.11","10.11","12.11","14.11","17.11","19.11","21.11","24.11","26.11","28.11","01.12","03.12","05.12","08.12","10.12"],
@@ -4793,7 +4934,7 @@ const DATES_BY_QUARTER_DEFAULT = {
 const WEEK_SCHEDULE = [
   [{ subject: "Разговоры о важном", room: "16", teacher: "Уварова Ю.В." },{ subject: "Русский язык", room: "44", teacher: "Подоляк С.В." },{ subject: "Биология", room: "16", teacher: "Стожарова Е.В." },{ subject: "Обществознание", room: "32", teacher: "Якунина К.П." },{ subject: "Алгебра", room: "42", teacher: "Мещерякова О.А." },{ subject: "Литература", room: "44", teacher: "Подоляк С.В." },{ subject: "Литература", room: "44", teacher: "Подоляк С.В." }],
   [{ subject: "Физика", room: "17", teacher: "Милякова Т.М." },{ subject: "Физика", room: "17", teacher: "Милякова Т.М." },{ subject: "Английский язык", room: "28", teacher: "Подлесных Е.В." },{ subject: "Информатика", room: "19", teacher: "Уварова Ю.В." },{ subject: "Химия", room: "18", teacher: "Сбоева И.А." },{ subject: "Алгебра", room: "42", teacher: "Мещерякова О.А." },{ subject: "Физкультура", room: "", teacher: "Акимова Е.Н." }],
-  [{ subject: "География", room: "30", teacher: "Блаженов В.А." },{ subject: "Технология", room: "22", teacher: "Злобин А.И." },{ subject: "Алгебра", room: "42", teacher: "Мещерякова О.А." },{ subject: "Литература", room: "44", teacher: "Подоляк С.В." },{ subject: "Черчение", room: "42", teacher: "Мещерякова О.А." },{ subject: "ОБЖ", room: "41", teacher: "Миляков С.В." },{ subject: "", room: "", teacher: "" }],
+  [{ subject: "География", room: "30", teacher: "Блаженов В.А." },{ subject: "Технология", room: "22", teacher: "Злобин А.И." },{ subject: "Алгебра", room: "42", teacher: "Мещерякова О.А." },{ subject: "Литература", room: "44", teacher: "Подоляк С.В." },{ subject: "Черчение", room: "42", teacher: "Мещерякова О.А." },{ subject: "ОБиЗР", room: "41", teacher: "Миляков С.В." },{ subject: "", room: "", teacher: "" }],
   [{ subject: "Русский язык", room: "44", teacher: "Подоляк С.В." },{ subject: "Физкультура", room: "", teacher: "Акимова Е.Н." },{ subject: "Химия", room: "18", teacher: "Сбоева И.А." },{ subject: "Русский язык", room: "44", teacher: "Подоляк С.В." },{ subject: "Геометрия", room: "42", teacher: "Мещерякова О.А." },{ subject: "Геометрия", room: "42", teacher: "Мещерякова О.А." },{ subject: "Биология", room: "16", teacher: "Стожарова Е.В." }],
   [{ subject: "Физика", room: "17", teacher: "Милякова Т.М." },{ subject: "География", room: "30", teacher: "Блаженов В.А." },{ subject: "Английский язык", room: "28", teacher: "Подлесных Е.В." },{ subject: "Английский язык", room: "28", teacher: "Подлесных Е.В." },{ subject: "Вероятность и статистика", room: "42", teacher: "Мещерякова О.А." },{ subject: "История", room: "32", teacher: "Якунина К.П." },{ subject: "История", room: "32", teacher: "Якунина К.П." }],
   [], []
@@ -4914,7 +5055,7 @@ function defaultState() {
     subjects: [...SUBJECTS_DEFAULT],
     gradesByQuarter: { 1: {}, 2: {}, 3: {}, 4: {} },
     datesByQuarter: JSON.parse(JSON.stringify(DATES_BY_QUARTER_DEFAULT)),
-    homework: {}, hwDone: {}, hwPhotos: {}, hwWorkTypes: {}, attendance: {}, quarters: {},
+    homework: {}, hwDone: {}, hwPhotos: {}, hwWorkTypes: {}, attendance: {}, customDateBells: {}, quarters: {},
     reminders: [], theme: "light", user: "dima",
     headerBgs: {}, avatarFrames: {}, customAvatars: {}, userProfiles: {},
     bgMedia: null,
@@ -4959,6 +5100,20 @@ function normalizeState(s) {
   if (!result.hwPhotos || typeof result.hwPhotos !== "object") result.hwPhotos = {};
   if (!result.hwWorkTypes || typeof result.hwWorkTypes !== "object") result.hwWorkTypes = {};
   if (!result.attendance || typeof result.attendance !== "object") result.attendance = {};
+  if (!result.customDateBells || typeof result.customDateBells !== "object") result.customDateBells = {};
+  if (Array.isArray(result.subjects)) {
+    result.subjects = result.subjects.map(x => x === "ОБЖ" ? "ОБиЗР" : x);
+  }
+  [1,2,3,4].forEach(q => {
+    if (result.gradesByQuarter[q] && result.gradesByQuarter[q]["ОБЖ"]) {
+      if (!result.gradesByQuarter[q]["ОБиЗР"]) result.gradesByQuarter[q]["ОБиЗР"] = result.gradesByQuarter[q]["ОБЖ"];
+      delete result.gradesByQuarter[q]["ОБЖ"];
+    }
+  });
+  if (result.quarters && result.quarters["ОБЖ"]) {
+    if (!result.quarters["ОБиЗР"]) result.quarters["ОБиЗР"] = result.quarters["ОБЖ"];
+    delete result.quarters["ОБЖ"];
+  }
   if (!result.quarters || typeof result.quarters !== "object") result.quarters = {};
   if (!Array.isArray(result.reminders)) result.reminders = [];
   if (!result.theme || !["light","dark","ocean","sakura","forest","amoled"].includes(result.theme)) result.theme = "light";
@@ -5346,7 +5501,7 @@ function plural5(n) {
   if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return "пятёрки";
   return "пятёрок";
 }
-const SUBJECT_EMOJI = { "Алгебра":"📐","Геометрия":"📏","Вероятность и статистика":"🎲","Русский язык":"📖","Литература":"📚","Физика":"⚛️","Химия":"🧪","История":"🏛️","Обществознание":"🌍","Английский язык":"🇬🇧","Биология":"🧬","География":"🗺️","Информатика":"💻","Физкультура":"⚽","ОБЖ":"🚨","Черчение":"✏️","Технология":"🔧" };
+const SUBJECT_EMOJI = { "Алгебра":"📐","Геометрия":"📏","Вероятность и статистика":"🎲","Русский язык":"📖","Литература":"📚","Физика":"⚛️","Химия":"🧪","История":"🏛️","Обществознание":"🌍","Английский язык":"🇬🇧","Биология":"🧬","География":"🗺️","Информатика":"💻","Физкультура":"⚽","ОБиЗР":"🚨","Черчение":"✏️","Технология":"🔧" };
 function getSubjectEmoji(s) { return SUBJECT_EMOJI[s] || "📘"; }
 function getSubjectIconSVG(subj) {
   // Иконки для предметов (цвет берем из обводки)
@@ -5365,7 +5520,7 @@ function getSubjectIconSVG(subj) {
     "География": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     "Информатика": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
     "Физкультура": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20z"/><path d="M2 12h20"/></svg>`,
-    "ОБЖ": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    "ОБиЗР": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
     "Вероятность и статистика": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
   };
   
@@ -6029,7 +6184,9 @@ function renderSchedule() {
   for (let slot = 0; slot < bells.length; slot++) {
     const tr = document.createElement("tr");
     if (slot === curSlot && todayIdx >= 0) tr.classList.add("current-lesson-row");
-    tr.innerHTML = `<td class="num-col">${slot + 1}</td><td class="time-col">${bells[slot].start} – ${bells[slot].end}</td>`;
+    const mobDayBells = (isMobile && dates[mobileSelectedDay]) ? getBellsForDate(dates[mobileSelectedDay]) : bells;
+    const slotBell = mobDayBells[slot] || bells[slot];
+    tr.innerHTML = `<td class="num-col">${slot + 1}</td><td class="time-col">${slotBell.start} – ${slotBell.end}</td>`;
     for (let day = 0; day < 7; day++) {
       const td = document.createElement("td");
       const hiddenOnMobile = isMobile && day !== mobileSelectedDay;
@@ -6052,7 +6209,10 @@ function renderSchedule() {
         const wt = (state.hwWorkTypes && state.hwWorkTypes[hwKey]) || "";
         const att = (state.attendance && state.attendance[hwKey]) || "";
         const wtBadge = wt ? `<span class="hw-work-badge" title="${escapeHtml(wt)}">${escapeHtml(getShortHwWorkBadge(wt))}</span>` : "";
-        let html = `<div class="subj">${wtBadge}<span>${escapeHtml(lesson.subject)}</span></div>`;
+        const dayCustomBell = getCustomBellTypeForDate(date);
+        const dayBellsArr = dayCustomBell ? getBellsForDate(date) : null;
+        const customTimeTag = (!isMobile && dayBellsArr && dayBellsArr[slot]) ? `<div class="custom-bell-pill">⏰ ${dayBellsArr[slot].start}–${dayBellsArr[slot].end}</div>` : "";
+        let html = `${customTimeTag}<div class="subj">${wtBadge}<span>${escapeHtml(lesson.subject)}</span></div>`;
         if (lesson.room) html += `<div class="room">каб. ${escapeHtml(lesson.room)}</div>`;
         if (lesson.teacher) html += `<div class="teacher">${escapeHtml(lesson.teacher)}</div>`;
         const canHW = showHW && hasHomework(lesson.subject);
@@ -6139,7 +6299,7 @@ function updateLiveLessonBanner() {
   const now = new Date();
   const dt = getDayType(now);
   const dow = now.getDay();
-  const bells = (window._customBells && window._customBells.length > 0) ? window._customBells : getBellsForDate(now);
+  const bells = getCustomBellTypeForDate(now) ? getBellsForDate(now) : ((window._customBells && window._customBells.length > 0) ? window._customBells : getBellsForDate(now));
   const schedule = getSchedule();
   const dayIdx = (dow + 6) % 7;
   const dayLessons = schedule[dayIdx] || [];
@@ -6761,12 +6921,28 @@ function clearQuarter() {
 document.getElementById("qModalBg").addEventListener("click", e => { if (e.target.id === "qModalBg") closeQModal(); });
 
 // ==================== КАЛЕНДАРЬ ====================
+let calGiftPickType = null;
+let calGiftSelectedDates = new Set();
+let mapleSelectedFridays = new Set();
+
 function openCal() { if (!calMonth) calMonth = new Date(); renderCal(); document.getElementById("calModalBg").classList.add("active"); }
-function closeCal() { document.getElementById("calModalBg").classList.remove("active"); }
+function closeCal() {
+  calGiftPickType = null;
+  calGiftSelectedDates.clear();
+  document.getElementById("calModalBg").classList.remove("active");
+}
 function prevMonth() { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCal(); }
 function nextMonth() { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCal(); }
 function renderCal() {
   const grid = document.getElementById("calGrid"), title = document.getElementById("calMonthTitle");
+  const banner = document.getElementById("calGiftBanner");
+  const bannerTxt = document.getElementById("calGiftBannerText");
+  if (banner) {
+    banner.classList.toggle("active", !!calGiftPickType);
+    if (calGiftPickType && bannerTxt) {
+      bannerTxt.textContent = calGiftPickType === "gift1" ? "🎁 Вариант 1: выберите дни" : "🎁 Вариант 2: выберите дни";
+    }
+  }
   const y = calMonth.getFullYear(), m = calMonth.getMonth();
   title.textContent = `${MONTH_NAMES[m]} ${y}`;
   grid.innerHTML = "";
@@ -6776,15 +6952,123 @@ function renderCal() {
   for (let i = 0; i < sd; i++) { const el = document.createElement("div"); el.className = "cal-cell other-month"; el.textContent = ""; grid.appendChild(el); }
   for (let day = 1; day <= dim; day++) {
     const date = new Date(y, m, day);
-    const el = document.createElement("div"); el.className = "cal-cell"; el.textContent = day;
+    const dk = isoKey(date);
+    const el = document.createElement("div"); el.className = "cal-cell";
+    el.innerHTML = `<span>${day}</span>`;
     const info = getDayType(date);
     if (info.type === "holiday" || info.short) el.classList.add("holiday");
     if (info.type === "vacation") el.classList.add("vacation");
     if (date < today) el.classList.add("past");
-    el.onclick = () => { currentWeekStart = getMondayOfDate(date); closeCal(); switchTab("schedule", document.getElementById("tabBtnSchedule")); };
+
+    const existingCustom = state && state.customDateBells ? state.customDateBells[dk] : null;
+    if (calGiftPickType) {
+      if (calGiftSelectedDates.has(dk)) {
+        el.innerHTML += `<span class="cal-check-badge">✓</span>`;
+      }
+      el.onclick = () => {
+        if (calGiftSelectedDates.has(dk)) calGiftSelectedDates.delete(dk);
+        else calGiftSelectedDates.add(dk);
+        renderCal();
+      };
+    } else {
+      if (existingCustom) {
+        el.innerHTML += `<span class="cal-bell-dot" title="Особое расписание звонков"></span>`;
+      }
+      el.onclick = () => { currentWeekStart = getMondayOfDate(date); closeCal(); switchTab("schedule", document.getElementById("tabBtnSchedule")); };
+    }
     grid.appendChild(el);
   }
 }
+
+function getAllSchoolYearFridays() {
+  const fridays = [];
+  const start = new Date(2026, 8, 1); // 1 сен 2026
+  const end = new Date(2027, 4, 31);  // 31 мая 2027
+  const cur = new Date(start);
+  while (cur.getDay() !== 5) cur.setDate(cur.getDate() + 1);
+  while (cur <= end) {
+    fridays.push(new Date(cur));
+    cur.setDate(cur.getDate() + 7);
+  }
+  return fridays;
+}
+function openMapleFridays() {
+  mapleSelectedFridays = new Set();
+  const map = (state && state.customDateBells) || {};
+  Object.keys(map).forEach(k => { if (map[k] === "maple") mapleSelectedFridays.add(k); });
+  renderMapleFridaysList();
+  document.getElementById("mapleFridaysModalBg").classList.add("active");
+}
+function closeMapleFridays() {
+  document.getElementById("mapleFridaysModalBg").classList.remove("active");
+}
+function renderMapleFridaysList() {
+  const wrap = document.getElementById("mapleFridaysList");
+  if (!wrap) return;
+  const fridays = getAllSchoolYearFridays();
+  wrap.innerHTML = fridays.map(d => {
+    const dk = isoKey(d);
+    const sel = mapleSelectedFridays.has(dk);
+    const label = `Пятница, ${d.getDate()} ${MONTH_GEN[d.getMonth()]}`;
+    return `<div class="maple-friday-item ${sel ? 'selected' : ''}" onclick="toggleMapleFriday('${dk}')"><span>${label}</span><span class="maple-check">✓</span></div>`;
+  }).join("");
+}
+function toggleMapleFriday(dk) {
+  if (mapleSelectedFridays.has(dk)) mapleSelectedFridays.delete(dk);
+  else mapleSelectedFridays.add(dk);
+  renderMapleFridaysList();
+}
+function applyMapleFridays() {
+  if (!state.customDateBells) state.customDateBells = {};
+  Object.keys(state.customDateBells).forEach(k => {
+    if (state.customDateBells[k] === "maple") delete state.customDateBells[k];
+  });
+  mapleSelectedFridays.forEach(k => { state.customDateBells[k] = "maple"; });
+  saveState();
+  closeMapleFridays();
+  renderCal();
+  renderSchedule();
+  updateNowBar();
+  showToast("🍁 Расписание", `Пятниц выбрано: ${mapleSelectedFridays.size}`);
+}
+
+function openGiftScheduleModal() {
+  document.getElementById("giftScheduleModalBg").classList.add("active");
+}
+function closeGiftScheduleModal() {
+  document.getElementById("giftScheduleModalBg").classList.remove("active");
+}
+function startGiftCalendarPick(giftType) {
+  calGiftPickType = giftType;
+  calGiftSelectedDates = new Set();
+  const map = (state && state.customDateBells) || {};
+  Object.keys(map).forEach(k => { if (map[k] === giftType) calGiftSelectedDates.add(k); });
+  closeGiftScheduleModal();
+  renderCal();
+}
+function cancelGiftCalendarPick() {
+  calGiftPickType = null;
+  calGiftSelectedDates.clear();
+  renderCal();
+}
+function applyGiftCalendarDays() {
+  if (!calGiftPickType) return;
+  if (!state.customDateBells) state.customDateBells = {};
+  Object.keys(state.customDateBells).forEach(k => {
+    if (state.customDateBells[k] === calGiftPickType) delete state.customDateBells[k];
+  });
+  calGiftSelectedDates.forEach(k => { state.customDateBells[k] = calGiftPickType; });
+  const cnt = calGiftSelectedDates.size;
+  calGiftPickType = null;
+  calGiftSelectedDates.clear();
+  saveState();
+  renderCal();
+  renderSchedule();
+  updateNowBar();
+  showToast("🎁 Звонки", `Особое расписание применено на ${cnt} дн.`);
+}
+document.getElementById("mapleFridaysModalBg").addEventListener("click", e => { if (e.target.id === "mapleFridaysModalBg") closeMapleFridays(); });
+document.getElementById("giftScheduleModalBg").addEventListener("click", e => { if (e.target.id === "giftScheduleModalBg") closeGiftScheduleModal(); });
 document.getElementById("calModalBg").addEventListener("click", e => { if (e.target.id === "calModalBg") closeCal(); });
 
 // ==================== ПРОФИЛЬ ====================
