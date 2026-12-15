@@ -2910,6 +2910,7 @@
   .gift-sched-card:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.06); }
   .gift-sched-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
   .gift-sched-times { font-size: 11.5px; color: var(--text-soft); line-height: 1.4; }
+  .schedule-table.mobile-day-mode .custom-bell-pill { display: none !important; }
   .custom-bell-pill {
     display: inline-block; font-size: 10px; font-weight: 700; color: #ea580c;
     background: rgba(249, 115, 22, 0.12); padding: 1px 5px; border-radius: 5px; margin-bottom: 2px;
@@ -4899,6 +4900,7 @@ function getBellsForDate(date) {
   if (cType === "gift2") return BELLS_GIFT2;
   const hol = getHoliday(date);
   if (hol && hol.short) return BELLS_HOLIDAY;
+  if (window._customBells && window._customBells.length > 0) return window._customBells;
   return getProfile().bellType === "eva" ? BELLS_EVA : BELLS;
 }
 function getQuarterByDate(date) {
@@ -9531,6 +9533,17 @@ async function init() {
   }
   updateNowBar(); checkReminders(); updateRemindBadge(); updateToday();
   
+  if (!window._schedResizeBound) {
+    window._schedResizeBound = true;
+    let _lastMobFlag = window.innerWidth <= 768;
+    window.addEventListener("resize", () => {
+      const nowMob = window.innerWidth <= 768;
+      if (nowMob !== _lastMobFlag) {
+        _lastMobFlag = nowMob;
+        renderSchedule();
+      }
+    });
+  }
   document.addEventListener("click", askNotificationPermission, { once: true });
   setTimeout(() => { try { checkForUpdates(false); } catch (e) {} }, 1500);
 }
@@ -10387,41 +10400,7 @@ function openRiskCalculator(subj) {
 }
 
 function openSubjectMenu(subj) {
-  const isDesktop = window.innerWidth > 768;
-  
-  if (!isDesktop) {
-    // На телефоне — одно объединённое окно
-    openSubjectCombined(subj);
-    return;
-  }
-
-  // На ПК — меню выбора (как было)
-  let modal = document.getElementById("subjectMenuModal");
-  if (modal) modal.remove();
-
-  modal = document.createElement("div");
-  modal.id = "subjectMenuModal";
-  modal.className = "modal-bg";
-  modal.innerHTML = `
-    <div class="modal" style="max-width:400px; text-align:center;">
-      <h3 style="margin-bottom: 4px;">${subj}</h3>
-      <div class="sub" style="margin-bottom: 24px;">Что вы хотите посмотреть?</div>
-      
-      <div style="display:flex; flex-direction:column; gap:12px;">
-        <button class="action-btn done" style="padding:16px; font-size:16px;" onclick="document.getElementById('subjectMenuModal').classList.remove('active'); openExtendedStats('${subj}')">
-          <i data-lucide="bar-chart-2"></i> Подробная статистика
-        </button>
-        
-        <button class="action-btn save" style="padding:16px; font-size:16px;" onclick="document.getElementById('subjectMenuModal').classList.remove('active'); openAdvancedCalc('${subj}')">
-          <i data-lucide="calculator"></i> Калькулятор оценок
-        </button>
-      </div>
-      
-      <div class="actions"><button class="action-btn cancel full" onclick="document.getElementById('subjectMenuModal').classList.remove('active')">Отмена</button></div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-  modal.classList.add("active");
+  openSubjectCombined(subj);
 }
 
 // ==================== ОБЪЕДИНЁННОЕ ОКНО ПРЕДМЕТА (телефон) ====================
