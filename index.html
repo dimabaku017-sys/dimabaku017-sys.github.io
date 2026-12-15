@@ -2916,6 +2916,200 @@
     background: rgba(249, 115, 22, 0.12); padding: 1px 5px; border-radius: 5px; margin-bottom: 2px;
   }
 
+
+  /* ========== APPLE iOS 27 LIQUID GLASS (Profile, Settings & Progress) ========== */
+  @keyframes iosGlassIn {
+    0% { opacity: 0; transform: scale(0.92) translateY(14px); filter: blur(6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+  }
+  @keyframes xpShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes auroraDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(14px, -10px) scale(1.06); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  .modal-bg.active .modal,
+  #settingsModalBg.active .settings-modal,
+  #profileModalBg.active .profile-modal,
+  #extraSettingsModalBg.active .modal {
+    animation: iosGlassIn 0.36s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+  }
+
+  .modal, .settings-modal, .profile-modal {
+    background: color-mix(in srgb, var(--panel) 78%, transparent) !important;
+    backdrop-filter: blur(36px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 28px 70px rgba(15, 23, 42, 0.24) !important;
+  }
+  [data-theme="dark"] .modal, [data-theme="dark"] .settings-modal, [data-theme="dark"] .profile-modal,
+  [data-theme="amoled"] .modal, [data-theme="amoled"] .settings-modal, [data-theme="amoled"] .profile-modal {
+    background: color-mix(in srgb, var(--panel) 72%, rgba(15, 23, 42, 0.65)) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 28px 70px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  /* Profile Liquid Glass Hero */
+  .profile-modal {
+    max-width: 440px !important;
+    padding: 0 !important;
+    border-radius: 34px !important;
+    overflow: hidden !important;
+  }
+  .ios-profile-hero {
+    position: relative;
+    padding: 28px 22px 22px;
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.18), rgba(236, 72, 153, 0.14));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    text-align: center;
+    overflow: hidden;
+  }
+  .ios-profile-hero::before {
+    content: "";
+    position: absolute; top: -45px; right: -45px; width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.45), transparent 70%);
+    animation: auroraDrift 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .ios-profile-hero::after {
+    content: "";
+    position: absolute; bottom: -55px; left: -35px; width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.4), transparent 70%);
+    animation: auroraDrift 9s ease-in-out infinite reverse;
+    pointer-events: none;
+  }
+  .profile-settings-btn {
+    position: absolute !important; top: 16px !important; right: 16px !important; z-index: 4;
+    width: 40px !important; height: 40px !important; border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.35) !important;
+    backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12) !important;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s !important;
+  }
+  .profile-settings-btn:hover { transform: rotate(45deg) scale(1.08) !important; background: rgba(255, 255, 255, 0.55) !important; }
+  .ios-profile-body { padding: 18px 20px 22px; position: relative; z-index: 2; }
+  .ios-profile-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .ios-bento-card {
+    background: color-mix(in srgb, var(--panel) 65%, transparent);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 18px; padding: 12px 14px; text-align: left;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease;
+  }
+  .ios-bento-card:hover { transform: translateY(-2px); }
+  .ios-bento-lbl { font-size: 11px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .ios-bento-val { font-size: 14px; font-weight: 800; color: var(--text); word-break: break-word; }
+
+  .ios-profile-glass-list {
+    background: color-mix(in srgb, var(--panel) 65%, transparent);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 20px; padding: 4px 14px; margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+  .ios-profile-glass-list .profile-row {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent) !important;
+    padding: 11px 0 !important; margin: 0 !important; background: transparent !important;
+  }
+  .ios-profile-glass-list .profile-row:last-child { border-bottom: none !important; }
+
+  .ios-profile-xp-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 6px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-size: 12px; font-weight: 800; color: var(--text);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Settings Liquid Glass Groups & Rows */
+  .ios-settings-head {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 86%, transparent), color-mix(in srgb, var(--panel) 55%, transparent));
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 26px 24px 18px !important;
+    position: relative;
+  }
+  .ios-settings-close {
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(148, 163, 184, 0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35); color: var(--text);
+    font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .ios-settings-close:hover { transform: scale(1.08); background: rgba(148, 163, 184, 0.3); }
+  .ios-glass-group {
+    background: color-mix(in srgb, var(--panel) 66%, transparent) !important;
+    backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    border-radius: 24px !important; padding: 4px 16px !important; margin-bottom: 20px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  }
+  .settings-row-anim {
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s !important;
+  }
+  .settings-row-anim:hover { transform: translateX(3px); }
+  .settings-row-anim:active { transform: scale(0.985); }
+
+  /* Redesigned iOS 27 Progress Card */
+  .ios-progress-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.12)) !important;
+    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 26px !important; padding: 20px !important; margin-bottom: 22px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 32px rgba(59, 130, 246, 0.12) !important;
+  }
+  .ios-progress-card::before {
+    content: ""; position: absolute; top: -40px; right: -30px; width: 130px; height: 130px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.32), transparent 70%);
+    animation: auroraDrift 6s ease-in-out infinite; pointer-events: none;
+  }
+  .ios-lvl-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: #fff; font-size: 13px; font-weight: 900;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  }
+  .ios-xp-track {
+    width: 100%; height: 14px; border-radius: 999px; padding: 2px;
+    background: rgba(15, 23, 42, 0.10);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    overflow: hidden; margin-bottom: 14px;
+  }
+  .ios-xp-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+    background-size: 200% 100%;
+    animation: xpShimmer 3.5s linear infinite;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .ios-rewards-btn {
+    width: 100%; justify-content: center; padding: 12px 16px !important;
+    border-radius: 16px !important; border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    background: rgba(255, 255, 255, 0.36) !important;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    color: var(--text) !important; font-weight: 800 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07) !important;
+    transition: transform 0.2s, background 0.2s !important;
+  }
+  .ios-rewards-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.55) !important; }
+
 </style>
 </head>
 <body>
@@ -3053,7 +3247,6 @@
       <div>
         <h1 id="headerTitle">Дневник.ру</h1>
         <span class="header-sub" id="headerSub">Электронный дневник</span>
-        <span id="headerProBadge" class="pro-badge" style="display:none; margin-left:6px;">PRO</span>
       </div>
     </div>
     <div class="header-right">
@@ -3472,24 +3665,36 @@
     
     <!-- ===== НАЧАЛО ОБЕРТКИ ===== -->
     <div style="position: relative; z-index: 2;">
-      
-      <button class="profile-settings-btn" onclick="openSettings()" title="Настройки">⚙️</button>
-      <div class="avatar-frame-wrap" id="avatarFrameWrap" data-frame="none">
-        <div class="avatar-frame-ring"></div>
-        <div class="profile-avatar-big" id="profileAvatarBig"></div>
+      <div class="ios-profile-hero">
+        <button class="profile-settings-btn" onclick="openSettings()" title="Настройки">⚙️</button>
+        <div class="avatar-frame-wrap" id="avatarFrameWrap" data-frame="none">
+          <div class="avatar-frame-ring"></div>
+          <div class="profile-avatar-big" id="profileAvatarBig"></div>
+        </div>
+        <div class="profile-name" id="profileName" style="margin-top:8px;">Бакулин Дмитрий Алексеевич</div>
+        <div class="ios-profile-xp-pill" id="profileXpPill">✨ Уровень 1 · 0 XP</div>
       </div>
-      <div class="profile-name" id="profileName">Бакулин Дмитрий Алексеевич</div>
-      <div style="margin-bottom:12px;"><span class="pro-badge" id="profileProBadge" style="display:none;">PRO</span></div>
-      <div class="profile-row"><span class="pr-label">Класс</span><span class="pr-value" id="profileClass">9Б</span></div>
-      <div class="profile-row"><span class="pr-label">Школа</span><span class="pr-value" id="profileSchool">Гимназия №10, Воронеж</span></div>
-      <div class="profile-row"><span class="pr-label">Дата рождения</span><span class="pr-value" id="profileBirth">22.07.2011</span></div>
-      <div class="profile-row"><span class="pr-label">Телефон</span><span class="pr-value" id="profilePhone">+7 950 759-68-56</span></div>
-      <div class="profile-row" id="profileEmailRow"><span class="pr-label">Эл. почта</span><span class="pr-value" id="profileEmail"></span></div>
-      <div class="actions">
-        <button class="action-btn done full" onclick="closeProfile()"><span class="ab-emoji">✓</span> Закрыть</button>
-        <button class="logout-btn" onclick="doLogout()">🚪 Выйти из аккаунта</button>
+      <div class="ios-profile-body">
+        <div class="ios-profile-bento">
+          <div class="ios-bento-card">
+            <div class="ios-bento-lbl">Класс</div>
+            <div class="ios-bento-val" id="profileClass">9Б</div>
+          </div>
+          <div class="ios-bento-card">
+            <div class="ios-bento-lbl">Школа</div>
+            <div class="ios-bento-val" id="profileSchool">Гимназия №10, Воронеж</div>
+          </div>
+        </div>
+        <div class="ios-profile-glass-list">
+          <div class="profile-row"><span class="pr-label">Дата рождения</span><span class="pr-value" id="profileBirth">22.07.2011</span></div>
+          <div class="profile-row"><span class="pr-label">Телефон</span><span class="pr-value" id="profilePhone">+7 950 759-68-56</span></div>
+          <div class="profile-row" id="profileEmailRow"><span class="pr-label">Эл. почта</span><span class="pr-value" id="profileEmail"></span></div>
+        </div>
+        <div class="actions" style="margin-top:0;">
+          <button class="action-btn done full" onclick="closeProfile()"><span class="ab-emoji">✓</span> Закрыть</button>
+          <button class="logout-btn" onclick="doLogout()">🚪 Выйти из аккаунта</button>
+        </div>
       </div>
-      
     </div>
     <!-- ===== КОНЕЦ ОБЕРТКИ ===== -->
     
@@ -3523,16 +3728,16 @@
   <div class="modal settings-modal" style="max-width: 480px; background: var(--bg); padding: 0; overflow: hidden; border-radius: 32px; text-align: left;">
     
     <!-- Шапка -->
-    <div style="background: var(--panel); padding: 32px 24px 24px; position: relative;">
-      <button class="settings-close-btn" onclick="closeSettings()" style="position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.05); color: var(--text); border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
-      <h3 style="font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px;">Настройки</h3>
-      <div class="sub" style="color: var(--text-soft); font-size: 14px; font-weight: 500;">Сделай приложение удобнее для себя</div>
+    <div class="ios-settings-head">
+      <button class="ios-settings-close" onclick="closeSettings()">✕</button>
+      <h3 style="font-size: 28px; font-weight: 900; color: var(--text); margin-bottom: 4px; letter-spacing: -0.6px;">Настройки</h3>
+      <div class="sub" style="color: var(--text-soft); font-size: 14px; font-weight: 600; margin-bottom: 0;">Сделай приложение удобнее для себя</div>
     </div>
 
     <div style="padding: 24px; max-height: 70vh; overflow-y: auto;">
       
       <!-- Профиль -->
-      <div style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px;">
+      <div class="ios-glass-group">
         <div class="settings-row-anim" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; cursor: pointer;" onclick="openProfileFromSettings()">
           <div class="settings-avatar-mini" id="settingsAvatarMini" style="width: 56px; height: 56px; border-radius: 50%;"></div>
           <div style="flex: 1;">
@@ -3543,23 +3748,11 @@
         </div>
       </div>
 
-      <!-- PRO -->
-      <div id="proSettingsSection" style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px;">
-        <div class="settings-row-anim" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: pointer;" onclick="openProFromSettings()">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(245,158,11,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px;" id="proStatusEmoji">⭐</div>
-            <div>
-              <div style="font-weight: 700; font-size: 15px; color: var(--text);" id="proStatusTitle">Подписка PRO</div>
-              <div style="font-size: 12px; color: var(--text-soft);" id="proStatusSub">Больше возможностей</div>
-            </div>
-          </div>
-          <div style="color: var(--text-mute); font-size: 18px;">›</div>
-        </div>
-      </div>
+
 
       <!-- Персонализация -->
       <div style="font-size: 12px; font-weight: 800; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase; margin: 0 0 8px 16px;">Персонализация</div>
-      <div style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px;">
+      <div class="ios-glass-group">
         <div class="settings-row-anim" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer;" onclick="openEditProfileFromSettings()">
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(139,92,246,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px;">✏️</div>
@@ -3604,7 +3797,7 @@
 
       <!-- Приватность -->
       <div style="font-size: 12px; font-weight: 800; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase; margin: 0 0 8px 16px;">Приватность и данные</div>
-      <div style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px;">
+      <div class="ios-glass-group">
         <div class="settings-row-anim" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer;" onclick="openPasswordFromSettings()">
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(16,185,129,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px;">🔒</div>
@@ -3640,28 +3833,28 @@
       
       <!-- ИГРОВОЙ ПРОФИЛЬ -->
       <div style="font-size: 12px; font-weight: 800; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase; margin: 0 0 8px 16px;">Прогресс</div>
-      <div style="background: var(--panel); border-radius: 24px; padding: 20px; margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px;">
+      <div class="ios-progress-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: relative; z-index: 1;">
           <div>
-            <div style="font-size: 24px; font-weight: 900; color: var(--text); line-height: 1;">Уровень <span id="gameLevelText">1</span></div>
-            <div style="font-size: 12px; color: var(--text-soft); font-weight: 700; margin-top: 4px;" id="gameTitleText">Новичок</div>
+            <div class="ios-lvl-badge">✨ Уровень <span id="gameLevelText">1</span></div>
+            <div style="font-size: 13px; color: var(--text); font-weight: 800; margin-top: 6px;" id="gameTitleText">Новичок</div>
           </div>
           <div style="text-align: right;">
-            <div style="font-size: 16px; font-weight: 800; color: var(--primary);" id="gameXpText">0 XP</div>
-            <div style="font-size: 11px; color: var(--text-soft);">до след. уровня</div>
+            <div style="font-size: 20px; font-weight: 900; color: var(--primary);" id="gameXpText">0 XP</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-soft);" id="gameXpToNextText">0 / 40 до уровня</div>
           </div>
         </div>
-        <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 16px;">
-          <div id="gameXpBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 10px; transition: width 0.8s var(--ease-bounce);"></div>
+        <div class="ios-xp-track" style="position: relative; z-index: 1;">
+          <div id="gameXpBar" class="ios-xp-fill" style="width: 0%;"></div>
         </div>
-        <button class="btn" style="width: 100%; justify-content: center; background: var(--primary-soft); color: var(--primary); border: none;" onclick="openBattlePassModal()">
+        <button class="btn ios-rewards-btn" onclick="openBattlePassModal()">
           🏆 Посмотреть награды и правила
         </button>
       </div>
 
       <!-- Системные настройки -->
       <div style="font-size: 12px; font-weight: 800; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase; margin: 0 0 8px 16px;">Приложение</div>
-      <div style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px;">
+      <div class="ios-glass-group">
         <div class="settings-row-anim" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer;" onclick="openBackupsFromSettings()">
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(99,102,241,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px;">📂</div>
@@ -3685,7 +3878,7 @@
       </div>
 
       <!-- Опасная зона -->
-      <div style="background: var(--panel); border-radius: 24px; padding: 8px 16px; margin-bottom: 24px; border: 1px solid rgba(239,68,68,0.2);">
+      <div class="ios-glass-group" style="border-color: rgba(239,68,68,0.35) !important;">
         <div class="settings-row-anim" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: pointer;" onclick="openResetFromSettings()">
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(239,68,68,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px;">🗑</div>
@@ -6804,16 +6997,26 @@ function renderTomorrowHW() {
   if (getDayType(tom).type !== "school") return;
   const tomIdx = tdw - 1, schedule = getSchedule(), lessons = schedule[tomIdx] || [], dk = isoKey(tom);
   const items = [];
+  let totalTomorrowCount = 0;
   lessons.forEach((l, si) => {
     if (!l || !l.subject) return;
     if (!hasHomework(l.subject)) return;
     const hk = `${dk}|${tomIdx}|${si}`;
     const text = (state.homework[hk] || "").trim();
     const photos = state.hwPhotos[hk] || [];
-    if (text || photos.length) items.push({ lesson: l, slotIdx: si, text, photos });
+    if (text || photos.length) {
+      totalTomorrowCount++;
+      if (!state.hwDone[hk]) items.push({ lesson: l, slotIdx: si, text, photos });
+    }
   });
   title.textContent = `📝 Задано на завтра (${DAY_NAMES[tomIdx]}, ${formatFull(tom)})`;
-  if (!items.length) { list.innerHTML = `<div class="th-empty">Пока ничего не задано — или ты ещё не записал.</div>`; wrap.classList.add("active"); return; }
+  if (!items.length) {
+    list.innerHTML = totalTomorrowCount > 0
+      ? `<div class="th-empty">🎉 Все задания на завтра выполнены!</div>`
+      : `<div class="th-empty">Пока ничего не задано — или ты ещё не записал.</div>`;
+    wrap.classList.add("active");
+    return;
+  }
   items.forEach(it => {
     const div = document.createElement("div");
     div.className = "th-item";
@@ -9294,32 +9497,14 @@ function proStatusText() {
   return `до ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`;
 }
 function updateProUI() {
-  const isPolinaAcc = (currentUser === "polina");
-  const pro = isPro();
   const h = document.getElementById("headerProBadge");
   const p = document.getElementById("profileProBadge");
   const s = document.getElementById("settingsProBadge");
-  if (h) h.style.display = (pro && !isPolinaAcc) ? "inline-flex" : "none";
-  if (p) p.style.display = (pro && !isPolinaAcc) ? "inline-flex" : "none";
-  if (s) s.style.display = (pro && !isPolinaAcc) ? "inline-flex" : "none";
-  
-  const em = document.getElementById("proStatusEmoji");
-  const ti = document.getElementById("proStatusTitle");
-  const su = document.getElementById("proStatusSub");
-  const proSection = document.getElementById("proSettingsSection");
-  
-  if (isPolinaAcc) {
-    if (proSection) proSection.style.display = "none";
-  } else {
-    if (proSection) proSection.style.display = "block";
-    if (em && ti && su) {
-      if (pro) { em.textContent = "⭐"; ti.textContent = "PRO активна"; su.textContent = proStatusText(); }
-      else { em.textContent = "🔓"; ti.textContent = "Подписка PRO"; su.textContent = "Больше возможностей"; }
-    }
-  }
-  
+  if (h) h.style.display = "none";
+  if (p) p.style.display = "none";
+  if (s) s.style.display = "none";
   const btn = document.getElementById("headerAvatarBtn");
-  if (btn) { if (pro && !isPolinaAcc) btn.setAttribute("data-frame", "pro"); else if (btn.getAttribute("data-frame") === "pro") btn.removeAttribute("data-frame"); }
+  if (btn && btn.getAttribute("data-frame") === "pro") btn.removeAttribute("data-frame");
 }
 function openProModal() {
   if (currentUser === "polina") {
@@ -10842,10 +11027,14 @@ function updateGameUI() {
     
     const xpEl = document.getElementById("gameXpText");
     if (xpEl) xpEl.textContent = xp + " XP";
+    const toNextEl = document.getElementById("gameXpToNextText");
+    if (toNextEl) toNextEl.textContent = `${curLevelXp} / 40 до уровня`;
     
     const barEl = document.getElementById("gameXpBar");
-    if (barEl) barEl.style.width = curLevelXp + "%";
+    if (barEl) barEl.style.width = Math.round((curLevelXp / 40) * 100) + "%";
   }
+  const pXpPill = document.getElementById("profileXpPill");
+  if (pXpPill) pXpPill.textContent = `✨ Уровень ${lvl} · ${xp} XP`;
 
   // Профиль (титул под именем)
   const pName = document.getElementById("profileName");
