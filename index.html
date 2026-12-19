@@ -3110,6 +3110,238 @@
   }
   .ios-rewards-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.55) !important; }
 
+
+  /* ========== AI CHAT FAB (Samsung Galaxy AI / Gemini Sparkles) ========== */
+  @keyframes aiFabPulse {
+    0%, 100% { box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38), 0 0 0 0 rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255,255,255,0.65); }
+    50% { box-shadow: 0 12px 34px rgba(139, 92, 246, 0.48), 0 0 0 8px rgba(139, 92, 246, 0), inset 0 1px 0 rgba(255,255,255,0.75); }
+  }
+  @keyframes aiSparkleSpin {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.08) rotate(8deg); }
+  }
+  .ai-fab-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 22px;
+    z-index: 120;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb 0%, #6366f1 45%, #a855f7 80%, #ec4899 100%);
+    background-size: 200% 200%;
+    animation: aiFabPulse 3.4s ease-in-out infinite, xpShimmer 6s linear infinite;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 0;
+  }
+  .ai-fab-btn:hover { transform: scale(1.09) translateY(-2px); }
+  .ai-fab-btn:active { transform: scale(0.95); }
+  .ai-fab-btn svg { width: 28px; height: 28px; animation: aiSparkleSpin 4.5s ease-in-out infinite; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18)); }
+
+  body.auth-active .ai-fab-btn { display: none !important; }
+
+  @media (max-width: 768px) {
+    .ai-fab-btn {
+      bottom: calc(88px + env(safe-area-inset-bottom));
+      right: 16px;
+      width: 52px;
+      height: 52px;
+    }
+    .ai-fab-btn svg { width: 25px; height: 25px; }
+  }
+
+  /* ========== AI CHAT MODAL ========== */
+  .ai-chat-modal {
+    max-width: 500px !important;
+    width: calc(100% - 20px) !important;
+    height: min(84vh, 690px);
+    padding: 0 !important;
+    border-radius: 30px !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: left;
+  }
+  .ai-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.10));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    flex-shrink: 0;
+  }
+  .ai-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .ai-head-icon {
+    width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  }
+  .ai-head-title { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.15; }
+  .ai-head-sub { font-size: 11.5px; font-weight: 600; color: var(--text-soft); margin-top: 2px; }
+  .ai-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ai-icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.38);
+    background: rgba(148, 163, 184, 0.18); color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 14px; transition: transform 0.15s, background 0.15s;
+  }
+  .ai-icon-btn:hover { background: rgba(148, 163, 184, 0.32); transform: scale(1.06); }
+
+  .ai-key-panel {
+    display: none;
+    padding: 12px 16px;
+    background: color-mix(in srgb, var(--panel) 88%, rgba(99, 102, 241, 0.08));
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    font-size: 12.5px;
+  }
+  .ai-key-panel.active { display: block; }
+  .ai-key-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .ai-key-input, .ai-model-select {
+    flex: 1; min-width: 140px; padding: 9px 11px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 13px; outline: none;
+  }
+  .ai-key-input:focus, .ai-model-select:focus { border-color: #6366f1; }
+  .ai-key-save {
+    padding: 9px 14px; border-radius: 11px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff;
+    font-weight: 700; font-size: 13px;
+  }
+
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ai-msg {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    word-wrap: break-word;
+  }
+  .ai-msg.user {
+    align-self: flex-end;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #6366f1);
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+  .ai-msg.assistant {
+    align-self: flex-start;
+    color: var(--text);
+    background: color-mix(in srgb, var(--panel) 84%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  }
+  .ai-msg.assistant ul { margin: 6px 0 6px 18px; padding: 0; }
+  .ai-msg.assistant li { margin-bottom: 3px; }
+  .ai-msg.error {
+    align-self: flex-start;
+    color: #dc2626;
+    background: rgba(239, 68, 68, 0.10);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+  .ai-action-pill {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #059669;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  [data-theme="dark"] .ai-action-pill, [data-theme="amoled"] .ai-action-pill { color: #34d399; }
+
+  .ai-typing { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; }
+  .ai-typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: #6366f1;
+    animation: aiDotBounce 1.2s infinite ease-in-out;
+  }
+  .ai-typing span:nth-child(2) { animation-delay: 0.16s; }
+  .ai-typing span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes aiDotBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .ai-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px 4px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .ai-chips::-webkit-scrollbar { display: none; }
+  .ai-chip {
+    white-space: nowrap;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--panel) 78%, transparent);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .ai-chip:hover { border-color: #6366f1; transform: translateY(-1px); }
+
+  .ai-input-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px 14px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    flex-shrink: 0;
+  }
+  .ai-input {
+    flex: 1;
+    resize: none;
+    max-height: 92px;
+    min-height: 42px;
+    padding: 10px 13px;
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    outline: none;
+  }
+  .ai-input:focus { border-color: #6366f1; }
+  .ai-send-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: none; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .ai-send-btn:hover { transform: scale(1.06); }
+  .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
 </style>
 </head>
 <body>
@@ -11452,6 +11684,529 @@ window.addEventListener("resize", () => {
   const activeBtn = document.querySelector(".liquid-tabs .tab-btn.active");
   if (activeBtn) updateLiquidSlider(activeBtn);
 });
+
+// ==================== ИИ-ПОМОЩНИК (GEMINI API) ====================
+const AI_KEY_STORAGE = "diary_gemini_api_key";
+const AI_MODEL_STORAGE = "diary_gemini_model";
+let aiHistory = [];
+let aiBusy = false;
+
+function getAiApiKey() {
+  try { return localStorage.getItem(AI_KEY_STORAGE) || ""; } catch (e) { return ""; }
+}
+function getAiModel() {
+  try {
+    const saved = localStorage.getItem(AI_MODEL_STORAGE);
+    if (!saved || saved === "gemini-2.0-flash" || saved === "gemini-1.5-flash" || saved === "gemini-2.5-flash") {
+      return "gemini-3.8-flash";
+    }
+    return saved;
+  } catch (e) {
+    return "gemini-3.8-flash";
+  }
+}
+function updateAiHeaderLabel() {
+  const lbl = document.getElementById("aiModelLabel");
+  if (lbl) lbl.textContent = getAiApiKey() ? `Gemini (${getAiModel()}) · Готов` : "Gemini · Укажите API-ключ";
+}
+function openAiChat() {
+  const modal = document.getElementById("aiChatModalBg");
+  if (!modal) return;
+  modal.classList.add("active");
+  document.getElementById("aiApiKeyInput").value = getAiApiKey();
+  document.getElementById("aiModelSelect").value = getAiModel();
+  updateAiHeaderLabel();
+  if (!getAiApiKey()) {
+    document.getElementById("aiKeyPanel").classList.add("active");
+  }
+  const wrap = document.getElementById("aiMessages");
+  if (wrap && !wrap.children.length) {
+    appendAiMessage("assistant", "Привет! Я ваш ИИ-помощник по дневнику. Могу сделать **подробную аналитику и статистику** успеваемости, подсказать **Д/З на любую дату**, **записать новое Д/З** или **поставить оценку в свободную клетку**.\n\nНапример:\n- «Сделай подробную аналитику оценок»\n- «Какое ДЗ на завтра?»\n- «Запиши ДЗ по алгебре на завтра: № 412, 415»\n- «Поставь 4+ по физике»");
+  }
+  setTimeout(() => { const inp = document.getElementById("aiInput"); if (inp && getAiApiKey()) inp.focus(); }, 180);
+}
+function closeAiChat() {
+  const modal = document.getElementById("aiChatModalBg");
+  if (modal) modal.classList.remove("active");
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const m = document.getElementById("aiChatModalBg");
+  if (m) m.addEventListener("click", e => { if (e.target.id === "aiChatModalBg") closeAiChat(); });
+});
+
+function toggleAiKeyPanel() {
+  const p = document.getElementById("aiKeyPanel");
+  if (!p) return;
+  p.classList.toggle("active");
+  document.getElementById("aiApiKeyInput").value = getAiApiKey();
+  document.getElementById("aiModelSelect").value = getAiModel();
+}
+function saveAiSettings() {
+  const key = (document.getElementById("aiApiKeyInput").value || "").trim();
+  const model = document.getElementById("aiModelSelect").value || "gemini-3.8-flash";
+  try {
+    if (key) localStorage.setItem(AI_KEY_STORAGE, key);
+    else localStorage.removeItem(AI_KEY_STORAGE);
+    localStorage.setItem(AI_MODEL_STORAGE, model);
+  } catch (e) {}
+  updateAiHeaderLabel();
+  if (key) {
+    document.getElementById("aiKeyPanel").classList.remove("active");
+    showToast("✨ ИИ-помощник", "Ключ Gemini сохранён");
+  } else {
+    showToast("✨ ИИ-помощник", "Ключ удалён");
+  }
+}
+function clearAiChat() {
+  aiHistory = [];
+  const wrap = document.getElementById("aiMessages");
+  if (wrap) wrap.innerHTML = "";
+  appendAiMessage("assistant", "История чата очищена. Чем помочь?");
+}
+function handleAiInputKey(ev) {
+  if (ev.key === "Enter" && !ev.shiftKey) {
+    ev.preventDefault();
+    sendAiMessage();
+  }
+}
+function sendAiQuick(text) {
+  const inp = document.getElementById("aiInput");
+  if (inp) inp.value = text;
+  sendAiMessage();
+}
+
+function formatAiMarkdown(text) {
+  let s = escapeHtml(text || "");
+  s = s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  s = s.replace(/`([^`]+)`/g, "<code style='background:rgba(99,102,241,0.12);padding:1px 4px;border-radius:4px;font-size:12px;'>$1</code>");
+  const lines = s.split("\n");
+  let out = "", inUl = false;
+  for (const line of lines) {
+    const t = line.trim();
+    if (/^[-•*]\s+/.test(t)) {
+      if (!inUl) { out += "<ul>"; inUl = true; }
+      out += "<li>" + t.replace(/^[-•*]\s+/, "") + "</li>";
+    } else {
+      if (inUl) { out += "</ul>"; inUl = false; }
+      if (t) out += (out ? "<br>" : "") + line;
+      else if (out) out += "<br>";
+    }
+  }
+  if (inUl) out += "</ul>";
+  return out;
+}
+
+function appendAiMessage(role, text) {
+  const wrap = document.getElementById("aiMessages");
+  if (!wrap) return;
+  const div = document.createElement("div");
+  div.className = "ai-msg " + role;
+  if (role === "assistant") div.innerHTML = formatAiMarkdown(text);
+  else div.textContent = text;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+  return div;
+}
+function appendAiActionPill(text) {
+  const wrap = document.getElementById("aiMessages");
+  if (!wrap) return;
+  const div = document.createElement("div");
+  div.className = "ai-action-pill";
+  div.textContent = text;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function normalizeSubjectName(name) {
+  if (!name || !state || !Array.isArray(state.subjects)) return null;
+  const q = name.trim().toLowerCase();
+  if (q === "обж") {
+    const obz = state.subjects.find(s => s.toLowerCase() === "обизр");
+    if (obz) return obz;
+  }
+  const exact = state.subjects.find(s => s.toLowerCase() === q);
+  if (exact) return exact;
+  return state.subjects.find(s => s.toLowerCase().includes(q) || q.includes(s.toLowerCase())) || null;
+}
+
+function buildDiaryContextForAI() {
+  const now = new Date();
+  const todayIso = isoKey(now);
+  const tom = addDays(now, 1);
+  const tomIso = isoKey(tom);
+  const q = activeQuarter;
+  const dates = getCurrentDates();
+  const gradesMap = getCurrentGrades();
+  const schedule = getSchedule();
+
+  const subjectsInfo = (state.subjects || []).map(subj => {
+    const sg = gradesMap[subj] || {};
+    const entries = [];
+    const freeDates = [];
+    let swv = 0, sw = 0, cnt = 0, krCnt = 0;
+    dates.forEach(d => {
+      const p = parseGrade(sg[d]);
+      if (!p) { freeDates.push(d); return; }
+      const w = getWeight(p);
+      if (p.type === "kr") krCnt++;
+      const vals = getGradeValues(p);
+      vals.forEach(g => { swv += g * w; sw += w; cnt++; });
+      const label = p.grade2
+        ? `${p.grade}${p.sign || ""}/${p.grade2}${p.sign2 || ""}`
+        : `${p.grade}${p.sign || ""}`;
+      entries.push(`${d}:${label}${p.type === "kr" ? `(КР,w${w}${p.krSubtype ? "," + p.krSubtype : ""})` : ""}`);
+    });
+    const avg = sw > 0 ? Number((swv / sw).toFixed(2)) : null;
+    const qGrade = (state.quarters[subj] || {})[q] || null;
+    return { subject: subj, avg, count: cnt, krCount: krCnt, quarterGrade: qGrade, grades: entries, firstFreeDates: freeDates.slice(0, 6) };
+  });
+
+  const weeklySchedule = {};
+  for (let d = 0; d < 7; d++) {
+    const dayLessons = schedule[d] || [];
+    const arr = [];
+    dayLessons.forEach((l, s) => { if (l && l.subject) arr.push({ slot: s + 1, subject: l.subject, room: l.room || "" }); });
+    if (arr.length) weeklySchedule[DAY_NAMES[d]] = arr;
+  }
+
+  const hwList = [];
+  Object.keys(state.homework || {}).forEach(k => {
+    const parts = k.split("|");
+    if (parts.length < 3) return;
+    const dk = parts[0], di = parseInt(parts[1], 10), si = parseInt(parts[2], 10);
+    const l = (schedule[di] && schedule[di][si]) || null;
+    hwList.push({
+      date: dk,
+      weekday: DAY_NAMES[di] || "",
+      slot: si + 1,
+      subject: l ? l.subject : "",
+      text: state.homework[k],
+      done: !!(state.hwDone && state.hwDone[k]),
+      workType: (state.hwWorkTypes && state.hwWorkTypes[k]) || ""
+    });
+  });
+
+  const attSummary = { B: 0, O: 0, P: 0, N: 0, items: [] };
+  Object.keys(state.attendance || {}).forEach(k => {
+    const parts = k.split("|");
+    if (parts.length < 3) return;
+    const dt = new Date(parts[0] + "T00:00:00");
+    if (isNaN(dt.getTime()) || getQuarterByDate(dt) !== q) return;
+    const code = state.attendance[k];
+    if (code === "Б") attSummary.B++;
+    if (code === "О") attSummary.O++;
+    if (code === "П") attSummary.P++;
+    if (code === "Н") attSummary.N++;
+    const di = parseInt(parts[1], 10), si = parseInt(parts[2], 10);
+    const l = (schedule[di] && schedule[di][si]) || null;
+    attSummary.items.push({ date: parts[0], code, subject: l ? l.subject : "" });
+  });
+
+  return {
+    today: todayIso,
+    todayWeekday: DAY_NAMES[(now.getDay() + 6) % 7],
+    tomorrow: tomIso,
+    activeQuarter: q,
+    profile: { name: getProfile().name, class: getProfile().class },
+    quarterDates: dates,
+    subjects: subjectsInfo,
+    weeklySchedule,
+    homework: hwList,
+    attendanceThisQuarter: attSummary,
+    upcomingWorks: typeof getUpcomingWorkAlerts === "function" ? getUpcomingWorkAlerts() : []
+  };
+}
+
+const AI_TOOLS_DECL = [{
+  functionDeclarations: [
+    {
+      name: "add_homework",
+      description: "Записать или обновить домашнее задание (и опционально тип работы КР/СР/Диктант/Сочинение/Лабораторная работа) на конкретную дату и предмет в расписании.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          date: { type: "STRING", description: "Дата в формате YYYY-MM-DD" },
+          subject: { type: "STRING", description: "Название предмета из расписания" },
+          text: { type: "STRING", description: "Текст домашнего задания" },
+          workType: { type: "STRING", description: "Опционально: КР, СР, Диктант, Сочинение или Лабораторная работа" }
+        },
+        required: ["date", "subject", "text"]
+      }
+    },
+    {
+      name: "add_grade",
+      description: "Поставить оценку по предмету в свободную клетку (или на указанную дату текущей четверти). Знаки + и - не влияют на средний балл, только отображаются.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          subject: { type: "STRING", description: "Название предмета" },
+          grade: { type: "INTEGER", description: "Основная оценка от 1 до 5" },
+          sign: { type: "STRING", description: "Опционально: '+', '-' или пусто" },
+          date: { type: "STRING", description: "Опционально: дата колонки из quarterDates (ДД.ММ). Если не указана, берётся первая свободная клетка." },
+          type: { type: "STRING", description: "Тип работы: 'ur' (урок, вес 1) или 'kr' (контрольная, вес обычно 2)" },
+          weight: { type: "NUMBER", description: "Вес оценки (для ur обычно 1, для kr обычно 2)" },
+          grade2: { type: "INTEGER", description: "Опционально: вторая оценка через / (только для Русского языка и Литературы при КР)" },
+          sign2: { type: "STRING", description: "Опционально: знак второй оценки ('+' или '-')" },
+          krSubtype: { type: "STRING", description: "Опционально: для Русского (Диктант/Изложение/Сочинение) или Литературы (Сочинение)" },
+          comment: { type: "STRING", description: "Опционально: комментарий к оценке" }
+        },
+        required: ["subject", "grade"]
+      }
+    },
+    {
+      name: "mark_homework_done",
+      description: "Отметить домашнее задание на указанную дату и предмет как выполненное или не выполненное.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          date: { type: "STRING", description: "Дата в формате YYYY-MM-DD" },
+          subject: { type: "STRING", description: "Название предмета" },
+          done: { type: "BOOLEAN", description: "true — выполнено, false — снять отметку" }
+        },
+        required: ["date", "subject", "done"]
+      }
+    }
+  ]
+}];
+
+function executeAiFunctionCall(name, args) {
+  try {
+    if (name === "add_homework") {
+      const dateStr = args.date;
+      const dt = new Date(dateStr + "T00:00:00");
+      if (isNaN(dt.getTime())) return { ok: false, error: "Неверный формат даты" };
+      const dayIdx = (dt.getDay() + 6) % 7;
+      const schedule = getSchedule();
+      const dayLessons = schedule[dayIdx] || [];
+      const targetSubj = (args.subject || "").trim().toLowerCase();
+      let slotIdx = dayLessons.findIndex(l => l && l.subject && (l.subject.toLowerCase() === targetSubj || l.subject.toLowerCase().includes(targetSubj) || targetSubj.includes(l.subject.toLowerCase())));
+      if (slotIdx < 0) return { ok: false, error: `Урок «${args.subject}» не найден в расписании на ${DAY_NAMES[dayIdx]} (${dateStr}).` };
+      const hk = `${dateStr}|${dayIdx}|${slotIdx}`;
+      if (!state.homework) state.homework = {};
+      state.homework[hk] = String(args.text || "").trim();
+      if (state.hwDone) delete state.hwDone[hk];
+      if (args.workType) {
+        if (!state.hwWorkTypes) state.hwWorkTypes = {};
+        state.hwWorkTypes[hk] = String(args.workType);
+      }
+      saveState();
+      renderSchedule();
+      renderRiskBar();
+      const realSubj = dayLessons[slotIdx].subject;
+      appendAiActionPill(`✅ Д/З записано: ${realSubj} · ${dt.getDate()} ${MONTH_GEN[dt.getMonth()]}`);
+      return { ok: true, date: dateStr, weekday: DAY_NAMES[dayIdx], slot: slotIdx + 1, subject: realSubj, text: state.homework[hk], workType: args.workType || "" };
+    }
+
+    if (name === "add_grade") {
+      const subj = normalizeSubjectName(args.subject);
+      if (!subj) return { ok: false, error: `Предмет «${args.subject}» не найден.` };
+      const g = Math.max(1, Math.min(5, Math.round(Number(args.grade))));
+      if (isNaN(g)) return { ok: false, error: "Оценка должна быть от 1 до 5." };
+      if (!state.gradesByQuarter[activeQuarter]) state.gradesByQuarter[activeQuarter] = {};
+      if (!state.gradesByQuarter[activeQuarter][subj]) state.gradesByQuarter[activeQuarter][subj] = {};
+      const sg = state.gradesByQuarter[activeQuarter][subj];
+      const dates = getCurrentDates();
+      let targetDate = args.date && dates.includes(args.date) ? args.date : null;
+      if (!targetDate) {
+        targetDate = dates.find(d => !parseGrade(sg[d]));
+      }
+      if (!targetDate) return { ok: false, error: `Нет свободных клеток по предмету «${subj}» в ${activeQuarter} четверти.` };
+      const type = args.type === "kr" ? "kr" : "ur";
+      const weight = type === "kr" ? Math.max(1, Number(args.weight) || 2) : 1;
+      const rec = { grade: g, type, weight };
+      if (args.sign === "+" || args.sign === "-") rec.sign = args.sign;
+      if (type === "kr" && isRusOrLit(subj)) {
+        if (args.grade2) {
+          rec.grade2 = Math.max(1, Math.min(5, Math.round(Number(args.grade2))));
+          if (args.sign2 === "+" || args.sign2 === "-") rec.sign2 = args.sign2;
+        }
+        if (args.krSubtype) rec.krSubtype = args.krSubtype;
+      }
+      if (args.comment) rec.comment = String(args.comment).trim();
+      sg[targetDate] = rec;
+      addXP(g, type);
+      if (rec.grade2) addXP(rec.grade2, type);
+      saveState();
+      render();
+      renderQuarters();
+      const disp = rec.grade2 ? `${rec.grade}${rec.sign || ""}/${rec.grade2}${rec.sign2 || ""}` : `${rec.grade}${rec.sign || ""}`;
+      appendAiActionPill(`✅ Оценка ${disp} поставлена: ${subj} · ${targetDate}`);
+      return { ok: true, subject: subj, date: targetDate, grade: disp, type, weight };
+    }
+
+    if (name === "mark_homework_done") {
+      const dateStr = args.date;
+      const dt = new Date(dateStr + "T00:00:00");
+      if (isNaN(dt.getTime())) return { ok: false, error: "Неверный формат даты" };
+      const dayIdx = (dt.getDay() + 6) % 7;
+      const schedule = getSchedule();
+      const dayLessons = schedule[dayIdx] || [];
+      const targetSubj = (args.subject || "").trim().toLowerCase();
+      const slotIdx = dayLessons.findIndex(l => l && l.subject && (l.subject.toLowerCase() === targetSubj || l.subject.toLowerCase().includes(targetSubj)));
+      if (slotIdx < 0) return { ok: false, error: `Урок «${args.subject}» не найден на ${dateStr}.` };
+      const hk = `${dateStr}|${dayIdx}|${slotIdx}`;
+      if (!state.hwDone) state.hwDone = {};
+      if (args.done) state.hwDone[hk] = true;
+      else delete state.hwDone[hk];
+      saveState();
+      renderSchedule();
+      appendAiActionPill(`${args.done ? "✅" : "↩️"} Д/З ${args.done ? "выполнено" : "возвращено"}: ${dayLessons[slotIdx].subject}`);
+      return { ok: true, subject: dayLessons[slotIdx].subject, date: dateStr, done: !!args.done };
+    }
+    return { ok: false, error: "Неизвестная команда" };
+  } catch (err) {
+    return { ok: false, error: err.message || "Ошибка выполнения команды" };
+  }
+}
+
+async function sendAiMessage() {
+  if (aiBusy) return;
+  const inp = document.getElementById("aiInput");
+  const text = (inp ? inp.value : "").trim();
+  if (!text) return;
+  const apiKey = getAiApiKey();
+  if (!apiKey) {
+    document.getElementById("aiKeyPanel").classList.add("active");
+    appendAiMessage("error", "Сначала введите и сохраните ваш Gemini API-ключ вверху окна.");
+    return;
+  }
+
+  inp.value = "";
+  appendAiMessage("user", text);
+  aiHistory.push({ role: "user", parts: [{ text }] });
+  if (aiHistory.length > 20) aiHistory = aiHistory.slice(-20);
+
+  const sendBtn = document.getElementById("aiSendBtn");
+  aiBusy = true;
+  if (sendBtn) sendBtn.disabled = true;
+
+  const typingDiv = appendAiMessage("assistant", "");
+  typingDiv.innerHTML = `<div class="ai-typing"><span></span><span></span><span></span></div>`;
+
+  let model = getAiModel();
+  const buildUrl = (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  let url = buildUrl(model);
+  const ctxJson = JSON.stringify(buildDiaryContextForAI());
+  const systemInstruction = {
+    parts: [{
+      text: `Ты умный и дружелюбный ИИ-помощник внутри школьного электронного дневника. Отвечай всегда на русском языке, чётко, красиво, с цифрами и списками.\nТебе доступны все данные дневника ученика (JSON ниже):\n${ctxJson}\n\nПравила:\n- На вопросы об аналитике/статистике давай подробный разбор: общий средний балл, сильные/слабые предметы, какие предметы ниже 3.50/4.50 и сколько 4 или 5 нужно до цели, посещаемость (Б/О/П/Н), ближайшие КР/СР/Диктанты.\n- На вопросы о Д/З ищи задания по указанной дате (сегодня, завтра или дата из текста).\n- Если пользователь просит записать Д/З, отметить его выполненным или поставить оценку — вызывай соответствующий инструмент (add_homework, mark_homework_done, add_grade). Не выдумывай, что записал, без вызова функции!\n- Помни, что двойная оценка через / (например 4/3) считается как две оценки, а знаки + и - не влияют на средний балл.`
+    }]
+  };
+
+  try {
+    let contents = aiHistory.slice();
+    let finalReply = "";
+    for (let step = 0; step < 3; step++) {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ systemInstruction, contents, tools: AI_TOOLS_DECL })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        const msg = (data && data.error && data.error.message) ? data.error.message : `Ошибка API (${resp.status})`;
+        if ((resp.status === 404 || /no longer available|not found|deprecated/i.test(msg)) && model !== "gemini-3.8-flash") {
+          model = "gemini-3.8-flash";
+          url = buildUrl(model);
+          try { localStorage.setItem(AI_MODEL_STORAGE, model); } catch (e) {}
+          updateAiHeaderLabel();
+          continue;
+        }
+        throw new Error(msg);
+      }
+      const cand = data.candidates && data.candidates[0];
+      const parts = (cand && cand.content && cand.content.parts) || [];
+      const calls = parts.filter(p => p.functionCall);
+      if (calls.length > 0) {
+        contents.push({ role: "model", parts });
+        const fnRespParts = calls.map(p => {
+          const fc = p.functionCall;
+          const result = executeAiFunctionCall(fc.name, fc.args || {});
+          return { functionResponse: { name: fc.name, response: result } };
+        });
+        contents.push({ role: "user", parts: fnRespParts });
+        continue;
+      }
+      finalReply = parts.map(p => p.text || "").join("").trim();
+      if (finalReply) {
+        aiHistory.push({ role: "model", parts: [{ text: finalReply }] });
+      }
+      break;
+    }
+    typingDiv.remove();
+    appendAiMessage("assistant", finalReply || "Готово!");
+  } catch (err) {
+    typingDiv.remove();
+    appendAiMessage("error", `Не удалось получить ответ от Gemini: ${err.message}`);
+  } finally {
+    aiBusy = false;
+    if (sendBtn) sendBtn.disabled = false;
+  }
+}
+
 </script>
+
+<button type="button" class="ai-fab-btn" id="aiFabBtn" onclick="openAiChat()" title="ИИ-помощник Gemini" aria-label="ИИ-помощник">
+  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M12 2.2C12.3 6.8 14.2 8.7 18.8 9C14.2 9.3 12.3 11.2 12 15.8C11.7 11.2 9.8 9.3 5.2 9C9.8 8.7 11.7 6.8 12 2.2Z"/>
+    <path d="M18.4 13.8C18.6 16.1 19.5 17 21.8 17.2C19.5 17.4 18.6 18.3 18.4 20.6C18.2 18.3 17.3 17.4 15 17.2C17.3 17 18.2 16.1 18.4 13.8Z" opacity="0.92"/>
+    <path d="M5.4 14.8C5.55 16.4 6.2 17.05 7.8 17.2C6.2 17.35 5.55 18 5.4 19.6C5.25 18 4.6 17.35 3 17.2C4.6 17.05 5.25 16.4 5.4 14.8Z" opacity="0.82"/>
+  </svg>
+</button>
+
+<div class="modal-bg" id="aiChatModalBg">
+  <div class="modal ai-chat-modal">
+    <div class="ai-chat-head">
+      <div class="ai-head-left">
+        <div class="ai-head-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.2C12.3 6.8 14.2 8.7 18.8 9C14.2 9.3 12.3 11.2 12 15.8C11.7 11.2 9.8 9.3 5.2 9C9.8 8.7 11.7 6.8 12 2.2Z"/>
+            <path d="M18.4 13.8C18.6 16.1 19.5 17 21.8 17.2C19.5 17.4 18.6 18.3 18.4 20.6C18.2 18.3 17.3 17.4 15 17.2C17.3 17 18.2 16.1 18.4 13.8Z" opacity="0.92"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ai-head-title">ИИ-помощник</div>
+          <div class="ai-head-sub" id="aiModelLabel">Gemini · Аналитика и управление</div>
+        </div>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="ai-icon-btn" onclick="toggleAiKeyPanel()" title="API-ключ Gemini">⚙️</button>
+        <button type="button" class="ai-icon-btn" onclick="clearAiChat()" title="Очистить чат">🗑</button>
+        <button type="button" class="ai-icon-btn" onclick="closeAiChat()" title="Закрыть">✕</button>
+      </div>
+    </div>
+
+    <div class="ai-key-panel" id="aiKeyPanel">
+      <div style="font-weight:700;color:var(--text);margin-bottom:2px;">🔑 Подключение Gemini API</div>
+      <div style="color:var(--text-soft);line-height:1.35;">Вставьте ваш API-ключ из <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Google AI Studio</a>. Он хранится только в вашем браузере.</div>
+      <div class="ai-key-row">
+        <input type="password" class="ai-key-input" id="aiApiKeyInput" placeholder="AIzaSy...">
+        <select class="ai-model-select" id="aiModelSelect" style="flex:0 0 170px;">
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        </select>
+        <button type="button" class="ai-key-save" onclick="saveAiSettings()">Сохранить</button>
+      </div>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <div class="ai-chips">
+      <button type="button" class="ai-chip" onclick="sendAiQuick('Сделай подробную аналитику моей успеваемости за эту четверть')">📊 Подробная аналитика</button>
+      <button type="button" class="ai-chip" onclick="sendAiQuick('Какое ДЗ задано на завтра?')">📝 ДЗ на завтра</button>
+      <button type="button" class="ai-chip" onclick="sendAiQuick('По каким предметам мне важнее всего подтянуть оценки и сколько 4 или 5 нужно?')">🎯 Что подтянуть</button>
+      <button type="button" class="ai-chip" onclick="sendAiQuick('Покажи статистику моих пропусков и опозданий за четверть')">📋 Пропуски</button>
+    </div>
+
+    <div class="ai-input-bar">
+      <textarea class="ai-input" id="aiInput" rows="1" placeholder="Спросите про оценки, ДЗ или дайте команду..." onkeydown="handleAiInputKey(event)"></textarea>
+      <button type="button" class="ai-send-btn" id="aiSendBtn" onclick="sendAiMessage()" title="Отправить">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
