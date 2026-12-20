@@ -830,10 +830,13 @@
   .grade-btn:disabled { opacity: .3; cursor: not-allowed; transform: none !important; box-shadow: none; }
   .grade-btn.na { background: linear-gradient(135deg, #ef5350, #b71c1c); font-size: 14px; font-weight: 900; width: 80px; }
   .type-btns { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
-  .type-btn { padding: 10px 18px; border: 2px solid var(--border); background: var(--panel); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-soft); min-width: 110px; transition: .2s var(--ease); font-family: inherit; }
+  .type-btn { flex: 1; min-width: 0; padding: 10px 8px; border: 2px solid var(--border); background: var(--panel); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-soft); transition: .2s var(--ease); font-family: inherit; }
   .type-btn.selected[data-type="ur"] { border-color: var(--text-soft); background: color-mix(in srgb, var(--panel) 90%, var(--border)); color: var(--text); }
+  .type-btn.selected[data-type="sr"] { border-color: #d97706; background: #fffbeb; color: #b45309; }
+  [data-theme="dark"] .type-btn.selected[data-type="sr"], [data-theme="amoled"] .type-btn.selected[data-type="sr"] { background: #2e200d; color: #fbbf24; }
   .type-btn.selected[data-type="kr"] { border-color: #c62828; background: #ffebee; color: #c62828; }
   [data-theme="dark"] .type-btn.selected[data-type="kr"], [data-theme="amoled"] .type-btn.selected[data-type="kr"] { background: #2e1414; }
+  .type-label.sr { color: #d97706 !important; font-weight: 800; }
   .type-btn .hint { display: block; font-size: 10px; font-weight: normal; color: var(--text-mute); margin-top: 2px; }
   textarea { width: 100%; min-height: 90px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 13px; resize: vertical; margin-bottom: 10px; background: var(--panel); color: var(--text); }
   textarea:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
@@ -3144,16 +3147,59 @@
   .ai-fab-btn:active { transform: scale(0.95); }
   .ai-fab-btn svg { width: 28px; height: 28px; animation: aiSparkleSpin 4.5s ease-in-out infinite; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18)); }
 
-  body.auth-active .ai-fab-btn { display: none !important; }
+  body.auth-active .ai-fab-btn,
+  body.modal-open .ai-fab-btn,
+  body:has(.modal-bg.active) .ai-fab-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.75) translateY(14px) !important;
+  }
+  @keyframes aiMsgIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .ai-msg, .ai-action-pill { animation: aiMsgIn 0.24s cubic-bezier(0.22, 1.15, 0.36, 1) forwards; }
+  .ai-sheet-grabber {
+    display: none;
+    width: 40px; height: 4px; border-radius: 999px;
+    background: rgba(148, 163, 184, 0.45);
+    margin: 8px auto 2px;
+    flex-shrink: 0;
+  }
+  .ai-msg.assistant h4 { margin: 6px 0 4px; font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .ai-msg.assistant p { margin: 0 0 6px; }
+  .ai-msg.assistant p:last-child { margin-bottom: 0; }
+  .ai-fab-btn { opacity: 0.96; }
 
   @media (max-width: 768px) {
     .ai-fab-btn {
-      bottom: calc(88px + env(safe-area-inset-bottom));
-      right: 16px;
-      width: 52px;
-      height: 52px;
+      bottom: calc(90px + env(safe-area-inset-bottom));
+      right: 12px;
+      width: 46px;
+      height: 46px;
+      opacity: 0.92;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255,255,255,0.6) !important;
+      animation: none !important;
     }
-    .ai-fab-btn svg { width: 25px; height: 25px; }
+    .ai-fab-btn svg { width: 22px; height: 22px; animation: none !important; }
+    #aiChatModalBg {
+      align-items: flex-end !important;
+      padding: 0 !important;
+    }
+    .ai-chat-modal {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 88dvh !important;
+      max-height: 88dvh !important;
+      border-radius: 28px 28px 0 0 !important;
+      border-bottom: none !important;
+      padding-bottom: env(safe-area-inset-bottom) !important;
+    }
+    .ai-sheet-grabber { display: block; }
+    .ai-chat-head { padding: 10px 14px 12px; }
+    .ai-messages { padding: 12px 12px; }
+    .ai-msg { max-width: 92%; font-size: 13.5px; }
+    .ai-input-bar { padding: 8px 12px calc(12px + env(safe-area-inset-bottom)); }
   }
 
   /* ========== AI CHAT MODAL ========== */
@@ -3698,6 +3744,7 @@
     <div class="section-label">2. Тип работы и вес</div>
     <div class="type-btns">
       <button class="type-btn" data-type="ur" onclick="selectType('ur')">УР <span class="hint">Урок · вес 1</span></button>
+      <button class="type-btn" data-type="sr" onclick="selectType('sr')">СР <span class="hint">Самостоятельная</span></button>
       <button class="type-btn" data-type="kr" onclick="selectType('kr')">К/Р <span class="hint">Контрольная</span></button>
     </div>
     <div id="krSubtypeBlock" style="display:none;">
@@ -5593,7 +5640,7 @@ function parseGrade(v) {
       sign2: v.sign2 || "",
       type: v.type || "ur",
       krSubtype: v.krSubtype || "",
-      weight: v.weight || (v.type === "kr" ? 2 : 1),
+      weight: v.weight || (v.type === "kr" ? 2 : v.type === "sr" ? 1.5 : 1),
       comment: v.comment || ""
     };
   }
@@ -5601,6 +5648,20 @@ function parseGrade(v) {
 }
 function isRusOrLit(subj) {
   return subj === "Русский язык" || subj === "Литература";
+}
+function isPhysOrBio(subj) {
+  return subj === "Физика" || subj === "Биология";
+}
+function getKrSubtypesForSubject(subj) {
+  if (subj === "Русский язык") return ["Диктант", "Изложение", "Сочинение"];
+  if (subj === "Литература") return ["Сочинение"];
+  if (isPhysOrBio(subj)) return ["КР", "СР", "Лабораторная работа"];
+  return [];
+}
+function isCountedAsControlWork(p) {
+  if (!p || p.type !== "kr") return false;
+  if (p.krSubtype === "СР" || p.krSubtype === "Сочинение") return false;
+  return true;
 }
 function getGradeValues(p) {
   if (!p) return [];
@@ -5620,6 +5681,9 @@ function getShortKrSubtype(sub) {
   if (sub === "Диктант") return "Дикт.";
   if (sub === "Изложение") return "Излож.";
   if (sub === "Сочинение") return "Сочин.";
+  if (sub === "Лабораторная работа") return "Л/Р";
+  if (sub === "СР") return "С/Р";
+  if (sub === "КР") return "К/Р";
   return "К/Р";
 }
 function renderGradeBadgeHtml(parsed, extraInner = "") {
@@ -5636,7 +5700,7 @@ function getWeight(rec) {
   if (!rec) return 1;
   if (typeof rec === "number") return 1; 
   if (rec.weight) return parseFloat(rec.weight); 
-  return (rec.type === "kr") ? 2 : 1; 
+  return (rec.type === "kr") ? 2 : (rec.type === "sr" ? 1.5 : 1); 
 }
 
 function getCurrentGrades() { return state && state.gradesByQuarter ? (state.gradesByQuarter[activeQuarter] || {}) : {}; }
@@ -6063,15 +6127,15 @@ function selectKrSubtype(sub) {
   updateKrSubtypeUI();
 }
 function updateKrSubtypeUI() {
-  const isLit = gradeModal.subj === "Литература";
-  if (isLit && gradeModal.krSubtype && gradeModal.krSubtype !== "Сочинение") {
+  const wrap = document.getElementById("krSubtypeBtns");
+  const allowed = getKrSubtypesForSubject(gradeModal.subj);
+  if (gradeModal.krSubtype && !allowed.includes(gradeModal.krSubtype)) {
     gradeModal.krSubtype = "";
   }
-  document.querySelectorAll("#krSubtypeBtns .kr-subtype-btn").forEach(b => {
-    const st = b.dataset.subtype;
-    b.style.display = (isLit && st !== "Сочинение") ? "none" : "";
-    b.classList.toggle("selected", st === gradeModal.krSubtype);
-  });
+  if (!wrap) return;
+  wrap.innerHTML = allowed.map(st =>
+    `<button type="button" class="kr-subtype-btn ${st === gradeModal.krSubtype ? "selected" : ""}" data-subtype="${escapeHtml(st)}" onclick="selectKrSubtype('${escapeHtml(st)}')">${escapeHtml(st)}</button>`
+  ).join("");
 }
 function updateDualGradePreview() {
   const wrap = document.getElementById("dualPreviewWrap");
@@ -6095,17 +6159,18 @@ function selectType(type) {
   const krSubBlock = document.getElementById("krSubtypeBlock");
   const dualBlock = document.getElementById("dualGradeBlock");
   const rusLitKr = type === "kr" && isRusOrLit(gradeModal.subj);
-  if (type === "kr") {
+  const hasSubtypesKr = type === "kr" && getKrSubtypesForSubject(gradeModal.subj).length > 0;
+  if (type === "kr" || type === "sr") {
     weightInput.style.display = "block";
     weightLabel.style.display = "block";
-    if (!gradeModal.customWeight) weightInput.value = 2; 
+    if (!gradeModal.customWeight) weightInput.value = (type === "kr" ? 2 : 1.5);
   } else {
     weightInput.style.display = "none";
     weightLabel.style.display = "none";
     gradeModal.grade2 = null;
     gradeModal.krSubtype = "";
   }
-  if (krSubBlock) krSubBlock.style.display = rusLitKr ? "block" : "none";
+  if (krSubBlock) krSubBlock.style.display = hasSubtypesKr ? "block" : "none";
   if (dualBlock) dualBlock.style.display = rusLitKr ? "block" : "none";
   updateKrSubtypeUI();
   updateDualGradePreview();
@@ -6124,7 +6189,7 @@ function addXP(grade, type) {
   else if (grade === 2) xpChange = (type === "kr") ? -30 : -15;
   else if (grade === 1) xpChange = (type === "kr") ? -50 : -25;
 
-  if (type === "kr") {
+  if (type === "kr" || type === "sr") {
     const weightInput = document.getElementById("gradeWeightInput");
     let weight = parseFloat(weightInput?.value) || 2;
     if (grade >= 4) xpChange = Math.round(xpChange * (weight / 2));
@@ -6184,28 +6249,31 @@ function getQuarterTitles(q) {
 function saveGrade() {
   if (!gradeModal.grade) { alert("Выберите оценку!"); return; }
   const { subj, date, grade, grade2, sign, sign2, type, krSubtype } = gradeModal;
-  if (type === "kr" && isRusOrLit(subj) && !krSubtype) {
-    alert(subj === "Литература" ? "Выберите вид работы: Сочинение!" : "Выберите вид работы: Диктант, Изложение или Сочинение!");
+  const allowedSub = getKrSubtypesForSubject(subj);
+  if (type === "kr" && allowedSub.length > 0 && !krSubtype) {
+    alert("Выберите вид работы: " + allowedSub.join(", ") + "!");
     return;
   }
   const comment = (document.getElementById("gradeComment").value || "").trim();
   
   let weight = 1;
-  if (type === "kr") {
+  if (type === "kr" || type === "sr") {
     weight = parseFloat(document.getElementById("gradeWeightInput").value);
-    if (isNaN(weight) || weight < 1) weight = 2; 
+    if (isNaN(weight) || weight < 1) weight = (type === "kr" ? 2 : 1.5);
   }
 
   const grades = state.gradesByQuarter[activeQuarter];
   if (!grades[subj]) grades[subj] = {};
   const rec = { grade, type, weight };
   if (sign) rec.sign = sign;
-  if (type === "kr" && isRusOrLit(subj)) {
-    if (grade2) {
+  if (type === "kr") {
+    if (isRusOrLit(subj) && grade2) {
       rec.grade2 = grade2;
       if (sign2) rec.sign2 = sign2;
     }
-    if (krSubtype) rec.krSubtype = krSubtype;
+    if (krSubtype && getKrSubtypesForSubject(subj).includes(krSubtype)) {
+      rec.krSubtype = krSubtype;
+    }
   }
   
   if (comment) rec.comment = comment;
@@ -6426,7 +6494,7 @@ function render() {
       if (parsed) {
         const ci = parsed.comment ? `<span class="grade-comment-icon" title="${escapeHtml(parsed.comment)}">💬</span>` : "";
         const subTitle = parsed.krSubtype ? ` title="К/Р: ${escapeHtml(parsed.krSubtype)}"` : "";
-        const typeText = parsed.type === "kr" ? (parsed.krSubtype ? getShortKrSubtype(parsed.krSubtype) : "К/Р") : "УР";
+        const typeText = parsed.type === "kr" ? (parsed.krSubtype ? getShortKrSubtype(parsed.krSubtype) : "К/Р") : (parsed.type === "sr" ? "СР" : "УР");
         const isBad = parsed.grade <= 3 || (parsed.grade2 && parsed.grade2 <= 3);
         td.innerHTML = `<div class="grade-wrap${isBad ? " has-bad" : ""}">${renderGradeBadgeHtml(parsed, ci)}<span class="type-label ${parsed.type}"${subTitle}>${typeText}</span><span class="hidden-placeholder">•</span></div>`;
       }
@@ -7894,7 +7962,7 @@ function renderStats() {
     Object.values(sg).forEach(v => {
       const p = parseGrade(v); if (!p) return;
       const w = getWeight(p);
-      if (p.type === "kr") krc++;
+      if (isCountedAsControlWork(p)) krc++;
       getGradeValues(p).forEach(g => {
         sswv += g * w; ssw += w; 
         tswv += g * w; tsw += w; tcnt++;
@@ -8935,7 +9003,7 @@ function renderQuarterStats(period) {
         if (!p) return;
         const w = getWeight(p);
         getGradeValues(p).forEach(g => { sumWV += g * w; sumW += w; totalGrades++; });
-        if (p.type === "kr") countKr++;
+        if (isCountedAsControlWork(p)) countKr++;
       });
     });
   });
@@ -10831,7 +10899,7 @@ function openSubjectCombined(subj) {
     const p = parseGrade(v);
     if (!p) return;
     const w = getWeight(p);
-    if (p.type === "kr") krCount++;
+    if (isCountedAsControlWork(p)) krCount++;
     getGradeValues(p).forEach(g => {
       swv += g * w; sw += w; count++;
       if (byGrade[g] !== undefined) byGrade[g]++;
@@ -11015,7 +11083,7 @@ function openExtendedStats(subj) {
     const p = parseGrade(v); 
     if (p) { 
       const w = getWeight(p); 
-      if (p.type === 'kr') krCount++;
+      if (isCountedAsControlWork(p)) krCount++;
       getGradeValues(p).forEach(g => {
         swv += g * w; sw += w; count++;
         if (byGrade[g] !== undefined) byGrade[g]++;
@@ -11366,7 +11434,7 @@ function openKRDetails() {
       const avgBefore = curWeight > 0 ? curSum / curWeight : 0;
       
       const vals = getGradeValues(p);
-      if (p.type === "kr") {
+      if (isCountedAsControlWork(p)) {
         let newSum = curSum;
         let newWeight = curWeight;
         vals.forEach(g => { newSum += g * w; newWeight += w; });
@@ -11729,9 +11797,18 @@ function closeAiChat() {
   const modal = document.getElementById("aiChatModalBg");
   if (modal) modal.classList.remove("active");
 }
+function syncAiFabVisibility() {
+  const anyOpen = !!document.querySelector(".modal-bg.active");
+  document.body.classList.toggle("modal-open", anyOpen);
+}
 document.addEventListener("DOMContentLoaded", () => {
   const m = document.getElementById("aiChatModalBg");
   if (m) m.addEventListener("click", e => { if (e.target.id === "aiChatModalBg") closeAiChat(); });
+  syncAiFabVisibility();
+  try {
+    const obs = new MutationObserver(syncAiFabVisibility);
+    obs.observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true });
+  } catch (e) {}
 });
 
 function toggleAiKeyPanel() {
@@ -11764,9 +11841,15 @@ function clearAiChat() {
   appendAiMessage("assistant", "История чата очищена. Чем помочь?");
 }
 function handleAiInputKey(ev) {
+  const el = ev.target;
+  if (el && el.tagName === "TEXTAREA") {
+    el.style.height = "auto";
+    el.style.height = Math.min(92, el.scrollHeight) + "px";
+  }
   if (ev.key === "Enter" && !ev.shiftKey) {
     ev.preventDefault();
     sendAiMessage();
+    if (el) el.style.height = "auto";
   }
 }
 function sendAiQuick(text) {
@@ -11783,7 +11866,10 @@ function formatAiMarkdown(text) {
   let out = "", inUl = false;
   for (const line of lines) {
     const t = line.trim();
-    if (/^[-•*]\s+/.test(t)) {
+    if (/^#{1,4}\s+/.test(t)) {
+      if (inUl) { out += "</ul>"; inUl = false; }
+      out += "<h4>" + t.replace(/^#{1,4}\s+/, "") + "</h4>";
+    } else if (/^[-•*]\s+/.test(t)) {
       if (!inUl) { out += "<ul>"; inUl = true; }
       out += "<li>" + t.replace(/^[-•*]\s+/, "") + "</li>";
     } else {
@@ -11848,13 +11934,13 @@ function buildDiaryContextForAI() {
       const p = parseGrade(sg[d]);
       if (!p) { freeDates.push(d); return; }
       const w = getWeight(p);
-      if (p.type === "kr") krCnt++;
+      if (isCountedAsControlWork(p)) krCnt++;
       const vals = getGradeValues(p);
       vals.forEach(g => { swv += g * w; sw += w; cnt++; });
       const label = p.grade2
         ? `${p.grade}${p.sign || ""}/${p.grade2}${p.sign2 || ""}`
         : `${p.grade}${p.sign || ""}`;
-      entries.push(`${d}:${label}${p.type === "kr" ? `(КР,w${w}${p.krSubtype ? "," + p.krSubtype : ""})` : ""}`);
+      entries.push(`${d}:${label}${p.type === "kr" ? `(КР,w${w}${p.krSubtype ? "," + p.krSubtype : ""})` : p.type === "sr" ? `(СР,w${w})` : ""}`);
     });
     const avg = sw > 0 ? Number((swv / sw).toFixed(2)) : null;
     const qGrade = (state.quarters[subj] || {})[q] || null;
@@ -11943,11 +12029,11 @@ const AI_TOOLS_DECL = [{
           grade: { type: "INTEGER", description: "Основная оценка от 1 до 5" },
           sign: { type: "STRING", description: "Опционально: '+', '-' или пусто" },
           date: { type: "STRING", description: "Опционально: дата колонки из quarterDates (ДД.ММ). Если не указана, берётся первая свободная клетка." },
-          type: { type: "STRING", description: "Тип работы: 'ur' (урок, вес 1) или 'kr' (контрольная, вес обычно 2)" },
+          type: { type: "STRING", description: "Тип работы: 'ur' (урок, вес 1), 'sr' (самостоятельная работа, вес обычно 1.5) или 'kr' (контрольная, вес обычно 2)" },
           weight: { type: "NUMBER", description: "Вес оценки (для ur обычно 1, для kr обычно 2)" },
           grade2: { type: "INTEGER", description: "Опционально: вторая оценка через / (только для Русского языка и Литературы при КР)" },
           sign2: { type: "STRING", description: "Опционально: знак второй оценки ('+' или '-')" },
-          krSubtype: { type: "STRING", description: "Опционально: для Русского (Диктант/Изложение/Сочинение) или Литературы (Сочинение)" },
+          krSubtype: { type: "STRING", description: "Опционально: для Русского (Диктант/Изложение/Сочинение), Литературы (Сочинение), Физики и Биологии (КР/СР/Лабораторная работа)" },
           comment: { type: "STRING", description: "Опционально: комментарий к оценке" }
         },
         required: ["subject", "grade"]
@@ -12011,16 +12097,18 @@ function executeAiFunctionCall(name, args) {
         targetDate = dates.find(d => !parseGrade(sg[d]));
       }
       if (!targetDate) return { ok: false, error: `Нет свободных клеток по предмету «${subj}» в ${activeQuarter} четверти.` };
-      const type = args.type === "kr" ? "kr" : "ur";
-      const weight = type === "kr" ? Math.max(1, Number(args.weight) || 2) : 1;
+      const type = (args.type === "kr" || args.type === "sr") ? args.type : "ur";
+      const weight = (type === "kr" || type === "sr") ? Math.max(1, Number(args.weight) || (type === "kr" ? 2 : 1.5)) : 1;
       const rec = { grade: g, type, weight };
       if (args.sign === "+" || args.sign === "-") rec.sign = args.sign;
-      if (type === "kr" && isRusOrLit(subj)) {
-        if (args.grade2) {
+      if (type === "kr") {
+        if (isRusOrLit(subj) && args.grade2) {
           rec.grade2 = Math.max(1, Math.min(5, Math.round(Number(args.grade2))));
           if (args.sign2 === "+" || args.sign2 === "-") rec.sign2 = args.sign2;
         }
-        if (args.krSubtype) rec.krSubtype = args.krSubtype;
+        if (args.krSubtype && getKrSubtypesForSubject(subj).includes(args.krSubtype)) {
+          rec.krSubtype = args.krSubtype;
+        }
       }
       if (args.comment) rec.comment = String(args.comment).trim();
       sg[targetDate] = rec;
@@ -12156,6 +12244,7 @@ async function sendAiMessage() {
 
 <div class="modal-bg" id="aiChatModalBg">
   <div class="modal ai-chat-modal">
+    <div class="ai-sheet-grabber"></div>
     <div class="ai-chat-head">
       <div class="ai-head-left">
         <div class="ai-head-icon">
