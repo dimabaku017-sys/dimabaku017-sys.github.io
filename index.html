@@ -3388,6 +3388,383 @@
   .ai-send-btn:hover { transform: scale(1.06); }
   .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+
+/* === TEACHERS SCHEDULE (iOS 27 LIQUID GLASS) === */
+.profile-teachers-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.14), rgba(255, 255, 255, 0.62));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #1e293b;
+  cursor: pointer;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+  text-align: left;
+  font-family: inherit;
+}
+.profile-teachers-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2), rgba(255, 255, 255, 0.78));
+}
+.profile-teachers-btn:active { transform: scale(0.985); }
+.ptb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ptb-icon {
+  width: 40px; height: 40px; border-radius: 13px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+.ptb-text { display: flex; flex-direction: column; min-width: 0; }
+.ptb-title { font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+.ptb-sub { font-size: 11.5px; font-weight: 600; color: #475569; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptb-arrow {
+  width: 28px; height: 28px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 600; color: #334155;
+  background: rgba(255,255,255,0.68);
+  border: 1px solid rgba(255,255,255,0.85);
+  flex-shrink: 0;
+}
+
+.teachers-modal {
+  width: min(1240px, 96vw) !important;
+  max-width: 1240px !important;
+  max-height: 90vh !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px !important;
+  background: rgba(248, 250, 255, 0.86) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+}
+.ts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(124, 58, 237, 0.11), rgba(255, 255, 255, 0.55));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  flex-shrink: 0;
+}
+.ts-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ts-badge-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+.ts-title { font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.15; letter-spacing: -0.02em; }
+.ts-subtitle { font-size: 12.5px; font-weight: 600; color: #475569; margin-top: 2px; }
+.ts-close-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.68);
+  color: #1e293b; font-size: 18px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: transform .15s ease, background .15s ease;
+}
+.ts-close-btn:hover { background: #fff; transform: scale(1.06); }
+
+.ts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, 0.48);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  flex-shrink: 0;
+}
+.ts-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+.ts-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; opacity: 0.65; pointer-events: none;
+}
+.ts-search {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  font-family: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.ts-search:focus {
+  border-color: rgba(59, 130, 246, 0.65);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+.ts-days-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.ts-days-pills::-webkit-scrollbar { display: none; }
+.ts-day-pill {
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.7);
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: all .16s var(--ease);
+}
+.ts-day-pill:hover { background: #fff; color: #0f172a; }
+.ts-day-pill.is-today:not(.active) {
+  border-color: rgba(59, 130, 246, 0.55);
+  color: #1d4ed8;
+  background: rgba(219, 234, 254, 0.7);
+}
+.ts-day-pill.active {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.26);
+}
+
+.ts-body {
+  padding: 14px 20px 20px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+}
+
+/* Desktop matrix table */
+.ts-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+.ts-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-size: 11px;
+}
+.ts-table th, .ts-table td {
+  border-right: 1px solid rgba(203, 213, 225, 0.55);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+}
+.ts-table thead th.ts-sticky-col {
+  position: sticky; left: 0; z-index: 4;
+  background: linear-gradient(180deg, #eff6ff, #e0e7ff);
+  color: #1e293b; font-size: 12px; font-weight: 800;
+  min-width: 162px; max-width: 162px;
+  padding: 8px 10px;
+  text-align: left;
+  border-right: 2px solid rgba(99, 102, 241, 0.25);
+}
+.ts-table thead tr.ts-day-row th.ts-day-head {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 6px;
+  border-right: 2px solid rgba(100, 116, 139, 0.35);
+}
+.ts-table thead tr.ts-day-row th.ts-day-head.is-today {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+}
+.ts-table thead tr.ts-slot-row th.ts-slot-head {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 800;
+  width: 44px; min-width: 44px;
+  padding: 4px 2px;
+}
+.ts-table thead tr.ts-slot-row th.ts-slot-head.is-today {
+  background: rgba(219, 234, 254, 0.85);
+  color: #1d4ed8;
+}
+.ts-table .ts-day-sep { border-right: 2px solid rgba(100, 116, 139, 0.35) !important; }
+.ts-table tbody td.ts-teacher-cell {
+  position: sticky; left: 0; z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 162px; max-width: 162px;
+  border-right: 2px solid rgba(99, 102, 241, 0.22);
+  white-space: nowrap;
+}
+.ts-table tbody tr:hover td.ts-teacher-cell { background: #eff6ff; }
+.ts-table tbody tr:hover td.ts-cell { background: #f8fbff; }
+.ts-table tbody td.ts-cell {
+  width: 44px; min-width: 44px; height: 38px;
+  padding: 2px;
+  background: #fff;
+}
+.ts-table tbody td.ts-cell.is-today { background: rgba(239, 246, 255, 0.72); }
+.ts-table tbody td.ts-cell.is-empty { color: transparent; }
+.ts-cell-inner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1.1; gap: 1px;
+}
+.ts-cell-cls { font-size: 10.5px; font-weight: 800; color: #0f172a; }
+.ts-cell-cls.is-window { color: #94a3b8; font-weight: 700; font-size: 9.5px; }
+.ts-cell-room {
+  font-size: 9px; font-weight: 700; color: #475569;
+  background: rgba(226, 232, 240, 0.75);
+  border-radius: 5px; padding: 1px 4px;
+}
+.ts-cell.is-today .ts-cell-room {
+  background: rgba(191, 219, 254, 0.85);
+  color: #1e40af;
+}
+.ts-teacher-num {
+  display: inline-block; width: 18px; color: #94a3b8;
+  font-size: 10.5px; font-weight: 700; margin-right: 4px;
+}
+
+/* Mobile cards view */
+.ts-cards { display: none; flex-direction: column; gap: 10px; }
+.ts-card {
+  border-radius: 18px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+.ts-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.ts-card-name {
+  font-size: 15px; font-weight: 800; color: #0f172a;
+  display: flex; align-items: center; gap: 9px;
+}
+.ts-avatar-mini {
+  width: 32px; height: 32px; border-radius: 11px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(124, 58, 237, 0.18));
+  color: #1d4ed8;
+  font-size: 12px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ts-card-count {
+  font-size: 11px; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(219, 234, 254, 0.82);
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+.ts-card-count.is-free {
+  background: rgba(226, 232, 240, 0.72);
+  color: #64748b;
+}
+.ts-card-day-label {
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  color: #4f46e5; margin: 10px 0 6px;
+}
+.ts-card-day-label:first-of-type { margin-top: 2px; }
+.ts-lesson-list { display: flex; flex-direction: column; gap: 6px; }
+.ts-lesson-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(241, 245, 249, 0.75);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+.ts-lesson-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ts-lesson-num {
+  width: 24px; height: 24px; border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff; font-size: 12px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ts-lesson-meta { display: flex; flex-direction: column; min-width: 0; }
+.ts-lesson-cls { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.15; }
+.ts-lesson-cls.is-window { color: #64748b; font-style: italic; }
+.ts-lesson-time { font-size: 11px; font-weight: 600; color: #64748b; margin-top: 1px; }
+.ts-lesson-room {
+  font-size: 11.5px; font-weight: 800;
+  padding: 4px 9px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  color: #334155;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ts-empty-state {
+  text-align: center; padding: 34px 16px;
+  color: #64748b; font-size: 14px; font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .teachers-modal {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 92dvh !important;
+    max-height: 92dvh !important;
+    margin: auto 0 0 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    border-bottom: none !important;
+  }
+  #teachersScheduleModalBg {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .ts-header { padding: 15px 16px 12px; }
+  .ts-badge-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+  .ts-title { font-size: 17px; }
+  .ts-subtitle { font-size: 11.5px; }
+  .ts-toolbar { padding: 10px 14px; gap: 8px; }
+  .ts-search-wrap { flex: 1 1 100%; }
+  .ts-body { padding: 12px 14px calc(22px + env(safe-area-inset-bottom, 0px)); }
+  .ts-table-wrap { display: none; }
+  .ts-cards { display: flex; }
+}
+
 </style>
 </head>
 <body>
@@ -3969,6 +4346,16 @@
           <div class="profile-row"><span class="pr-label">Телефон</span><span class="pr-value" id="profilePhone">+7 950 759-68-56</span></div>
           <div class="profile-row" id="profileEmailRow"><span class="pr-label">Эл. почта</span><span class="pr-value" id="profileEmail"></span></div>
         </div>
+        <button type="button" class="profile-teachers-btn" onclick="openTeachersSchedule()">
+          <span class="ptb-left">
+            <span class="ptb-icon">👩‍🏫</span>
+            <span class="ptb-text">
+              <span class="ptb-title">Расписание учителей</span>
+              <span class="ptb-sub">2026–2027 · 14 преподавателей · Пн–Пт</span>
+            </span>
+          </span>
+          <span class="ptb-arrow">›</span>
+        </button>
         <div class="actions" style="margin-top:0;">
           <button class="action-btn done full" onclick="closeProfile()"><span class="ab-emoji">✓</span> Закрыть</button>
           <button class="logout-btn" onclick="doLogout()">🚪 Выйти из аккаунта</button>
@@ -3977,6 +4364,29 @@
     </div>
     <!-- ===== КОНЕЦ ОБЕРТКИ ===== -->
     
+  </div>
+</div>
+
+<div class="modal-bg" id="teachersScheduleModalBg">
+  <div class="modal teachers-modal" id="teachersScheduleModal">
+    <div class="ts-header">
+      <div class="ts-title-wrap">
+        <div class="ts-badge-icon">👩‍🏫</div>
+        <div>
+          <div class="ts-title">Расписание учителей</div>
+          <div class="ts-subtitle">2026–2027 учебный год · 14 преподавателей</div>
+        </div>
+      </div>
+      <button type="button" class="ts-close-btn" onclick="closeTeachersSchedule()" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ts-toolbar">
+      <div class="ts-search-wrap">
+        <span class="ts-search-icon">🔍</span>
+        <input type="text" id="teachersSearchInput" class="ts-search" placeholder="Поиск по фамилии, классу (9б) или кабинету..." oninput="renderTeachersSchedule()">
+      </div>
+      <div class="ts-days-pills" id="teachersDayPills"></div>
+    </div>
+    <div class="ts-body" id="teachersScheduleBody"></div>
   </div>
 </div>
 
@@ -11915,6 +12325,258 @@ function normalizeSubjectName(name) {
   return state.subjects.find(s => s.toLowerCase().includes(q) || q.includes(s.toLowerCase())) || null;
 }
 
+
+// === TEACHERS SCHEDULE DATA & UI ===
+const TEACHERS_DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
+const TEACHERS_DAYS_SHORT = ["Пн", "Вт", "Ср", "Чт", "Пт"];
+const TEACHERS_SCHEDULE = [
+  { name: "Подоляк С.В.", days: {
+    0: { 1: ["9б","44"], 3: ["9в","44"], 4: ["9в","44"], 5: ["9б","44"], 6: ["9б","44"], 7: ["11а","44/1"] },
+    1: { 1: ["11а","44"], 2: ["11а","44"], 3: ["9в","44"], 4: ["9в","44"], 5: ["11а","44"], 6: ["11а","44"], 7: ["11а","44/2"] },
+    2: { 4: ["9б","44"], 5: ["11а","44/2"], 6: ["11а","44/2"], 7: ["11а","44/1"] },
+    3: { 1: ["9б","44"], 2: ["9в","44"], 3: ["9в","44"], 4: ["9б","44"], 5: ["11а","44/1"], 6: ["11а","44/1"], 7: ["11а","44/2"] },
+    4: {}
+  }},
+  { name: "Мещерякова О.А.", days: {
+    0: { 1: ["11а","42"], 2: ["11а","42"], 3: ["7а","42"], 4: ["9б","42"], 5: ["9а","42"], 6: ["9а","42"] },
+    1: { 1: ["7а","42"], 2: ["7а","42"], 3: ["11а","42"], 4: ["11а","42"], 5: ["9а","42"], 6: ["9б","42"] },
+    2: { 1: ["9а","42"], 2: ["9а","42"], 3: ["9б","42"], 5: ["7а","42"], 6: ["7а","42"] },
+    3: { 2: ["7а","42"], 3: ["11а","42"], 4: ["11а","42"], 5: ["9б","42"], 6: ["9б","42"] },
+    4: { 1: ["7а","42"], 2: ["9а","42"], 3: ["11а","42"], 4: ["11а","42"], 5: ["9б","42"] }
+  }},
+  { name: "Милякова Т.М.", days: {
+    0: { 3: ["7б","17"], 4: ["7а","17"], 5: ["7в","17"], 6: ["10а","17"] },
+    1: { 1: ["9б","17"], 2: ["9б","17"], 3: ["9а","17"], 4: ["9а","17"], 5: ["9в","17"], 6: ["9в","17"] },
+    2: { 1: ["11а","17"], 2: ["11б","17"], 4: ["7в","17"], 5: ["7б","17"], 6: ["10а","17"], 7: ["11а","17/2"] },
+    3: { 1: ["9а","17"], 2: ["9г","17"], 3: ["7а","17"], 4: ["7а","17"] },
+    4: { 1: ["9б","17"], 2: ["11а","17"], 3: ["9в","17"], 4: ["11б","17"], 5: ["9г","17"], 6: ["9г","17"] }
+  }},
+  { name: "Злобин А.И.", days: {
+    0: { 4: ["5б","22/1"], 5: ["5а","22/1"], 6: ["5в","22/1"], 7: ["11б","22/1"] },
+    1: { 1: ["10а","22/1"], 2: ["10а","22/1"], 3: ["6г","22/2"], 4: ["6а","22/1"], 5: ["7а","22/1"], 6: ["6в","22/1"] },
+    2: { 1: ["9г","22/1"], 2: ["9б","22/1"], 3: ["9в","22/1"], 4: ["9а","22/1"], 5: ["5г","22/1"], 7: ["7в","22/1"] },
+    3: { 3: ["6б","22/1"], 4: ["7б","22/1"], 6: ["10а","22/2"], 7: ["11а","22/1"] },
+    4: { 3: ["10а","22"], 4: ["8г","22/2"], 5: ["8а","22/1"], 6: ["8в","22/1"], 7: ["8б","22/1"] }
+  }},
+  { name: "Уварова Ю.В.", days: {
+    0: { 2: ["9г","19/1"], 3: ["9а","19/2"], 4: ["5б","19/2"], 5: ["5а","19/2"], 6: ["5в","19/2"], 7: ["11б","19/2"] },
+    1: { 3: ["9б","19/2"], 4: ["9б","19/1"], 5: ["11а","19/2"], 6: ["11а","19/2"], 7: ["9в","19/1"] },
+    2: { 4: ["10а","19/2"], 5: ["5г","19/2"], 6: ["8а","19/2"] },
+    3: { 5: ["11а","19/2"], 6: ["11а","19/2"], 7: ["10а","19/1"] },
+    4: { 1: ["8б","19/2"], 2: ["8в","19/1"], 3: ["8г","19/1"], 4: ["окно","19/1"] }
+  }},
+  { name: "Якунина К.П.", days: {
+    0: { 1: ["10а","32/1"], 2: ["10а","32/1"], 3: ["9б","32"], 5: ["9в","32"], 6: ["9в","32"] },
+    1: { 1: ["9г","32"], 2: ["9а","32"] },
+    2: { 1: ["9в","32"], 2: ["5в","32"], 3: ["5а","32"], 4: ["9в","32"], 5: ["9б","32/1"], 6: ["9а","32/1"], 7: ["9г","32/1"] },
+    3: { 1: ["5а","32"], 2: ["5а","32"], 3: ["9г","32"], 4: ["9г","32"], 5: ["9а","32"], 6: ["9а","32"] },
+    4: { 1: ["10а","32/1"], 2: ["10а","32/1"], 4: ["5в","32"], 5: ["5в","32"], 6: ["9б","32"], 7: ["9б","32"] }
+  }},
+  { name: "Блаженов В.А.", days: {
+    0: { 1: ["8б","30"], 2: ["8б","30"], 3: ["11а","30"], 5: ["8а","30"], 6: ["8а","30"], 7: ["9г","30"] },
+    1: { 1: ["11б","30"], 2: ["9г","30"], 3: ["8в","30"], 4: ["8г","30"], 5: ["8а","30"], 6: ["9а","30"], 7: ["11б","30"] },
+    2: { 1: ["9б","30"], 2: ["9в","30"], 3: ["8в","30"], 4: ["8б","30"], 5: ["11а","30/1"] },
+    3: { 3: ["5б","31/1"], 4: ["5г","30/1"], 5: ["7а","30"], 6: ["7а","30"] },
+    4: { 2: ["9б","30"], 3: ["10а","30"], 4: ["9в","30/1"], 5: ["8г","30"], 6: ["9а","30"], 7: ["8в","30"] }
+  }},
+  { name: "Стожарова Е.В.", days: {
+    0: { 1: ["9г","16"], 2: ["9б","16"], 4: ["7б","16"], 5: ["5в","16"], 6: ["5г","16"], 7: ["9а","16"] },
+    1: { 3: ["6в","16"], 4: ["6г","16"], 5: ["8г","16"], 6: ["5б","16"] },
+    2: { 1: ["8б","16"], 2: ["8б","16"], 3: ["8а","16"], 4: ["8а","16"], 5: ["8в","16"], 6: ["8в","16"], 7: ["9а","16"] },
+    3: { 1: ["8г","16"], 2: ["7в","16"], 3: ["6а","16"], 4: ["5а","16"], 5: ["9в","16"], 6: ["9г","16"], 7: ["9б","16"] },
+    4: { 1: ["7в","16"], 2: ["7а","16"], 3: ["7а","16"], 4: ["7в","16"], 5: ["6б","16"], 6: ["7б","16"], 7: ["9в","16"] }
+  }},
+  { name: "Сбоева И.А.", days: {
+    0: { 4: ["8а","18"], 5: ["8б","18"], 6: ["8в","18"], 7: ["8в","18"] },
+    1: { 1: ["9а","18"], 2: ["9в","18"], 3: ["8г","18"], 4: ["9г","18"], 5: ["9б","18"] },
+    2: { 1: ["11б","18"], 2: ["11а","18"], 3: ["10а","18"] },
+    3: { 3: ["9б","18"], 4: ["9а","18"], 5: ["9г","18"], 6: ["9в","18"] },
+    4: { 1: ["8г","18"], 2: ["8а","18"], 3: ["8б","18"], 4: ["8в","18"], 5: ["7в","18"] }
+  }},
+  { name: "Кумова И.А.", days: {
+    0: { 1: ["10а","39/2"], 2: ["10а","39/2"] },
+    1: { 1: ["10а","39/1"], 2: ["10а","39/1"], 3: ["9г","39/1"], 4: ["4а","39/1"] },
+    2: { 1: ["5а","39/1"], 2: ["5а","39/1"], 3: ["5б","39/1"], 4: ["5б","39/1"], 5: ["9в","39/1"], 6: ["9в","39/1"] },
+    3: { 4: ["9в","39/1"], 6: ["10а","39/1"], 7: ["10а","39/2"] },
+    4: { 1: ["9г","39/1"], 2: ["9г","39/1"], 5: ["4а","39/1"] }
+  }},
+  { name: "Подлесных Е.В.", days: {
+    0: { 1: ["7б","28/1"], 2: ["7б","28/1"], 3: ["3в","28/1"], 4: ["3а","28/1"], 5: ["3б","28/1"], 6: ["окно","28/1"] },
+    1: { 1: ["8в","28/1"], 2: ["8в","28/1"], 3: ["9б","28"], 5: ["11б","28/1"], 6: ["7б","28/1"] },
+    2: { 1: ["7б","28/1"], 2: ["3б","28/1"], 3: ["3а","28/1"] },
+    3: { 1: ["11а","28/1"], 2: ["11а","28/1"], 3: ["3в","28/1"], 4: ["11б","28/1"], 5: ["8в","28/1"] },
+    4: { 1: ["11а","28/1"], 2: ["11б","28"], 3: ["9б","28/1"], 4: ["9б","28/1"], 5: ["окно","28/1"] }
+  }},
+  { name: "Акимова Е.Н.", days: {
+    0: { 1: ["3в","с"], 2: ["3а","с"], 3: ["3б","с"], 4: ["9а","с"], 5: ["11б","с"], 6: ["11а","с"], 7: ["9в","с"] },
+    1: { 1: ["5а","с"], 2: ["5в","с"], 3: ["3в","с"], 4: ["3б","с"], 5: ["3а","с"], 6: ["9г","с"], 7: ["9б","с"] },
+    2: { 4: ["11б","с"], 5: ["3в","с"], 6: ["5б","с"] },
+    3: { 1: ["9г","с"], 2: ["9б","с"], 3: ["5а","с"], 4: ["5в","с"], 5: ["3б","с"], 6: ["5б","с"], 7: ["8а","с"] },
+    4: { 1: ["9в","с"], 2: ["3а","с"], 4: ["9а","с"], 5: ["11а","с"], 6: ["8а","с"] }
+  }},
+  { name: "Пешкова И.В.", days: {
+    0: { 6: ["6а","25"] },
+    1: { 5: ["5б","25"], 6: ["5а","25"] },
+    2: { 4: ["9в","25/2"], 5: ["9б","25/2"], 6: ["9а","25/2"], 7: ["9г","25/2"] },
+    3: { 1: ["5г","25"], 5: ["5в","25"], 6: ["6в","25"] },
+    4: { 3: ["6г","25"], 6: ["6б","25"] }
+  }},
+  { name: "Миляков С.В.", days: {
+    0: {},
+    1: {},
+    2: { 2: ["9г","41"], 3: ["9а","41"], 4: ["11а","41"], 5: ["10а","41"], 6: ["9б","41"], 7: ["8в","41"] },
+    3: { 3: ["8а","41"], 5: ["11б","41"], 6: ["8г","41"], 7: ["8б","41"] },
+    4: { 4: ["10а","41"], 5: ["9в","41"], 6: ["11а","41"], 7: ["11б","41"] }
+  }}
+];
+
+let teachersActiveDay = ((new Date().getDay() + 6) % 7 <= 4) ? ((new Date().getDay() + 6) % 7) : 0;
+
+function tsEscapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+function tsFormatRoom(r) {
+  if (!r) return "";
+  return r === "с" ? "спортзал" : "каб. " + r;
+}
+function tsGetBellTime(slot) {
+  try {
+    if (typeof BELLS !== "undefined" && Array.isArray(BELLS) && BELLS[slot - 1]) {
+      return BELLS[slot - 1];
+    }
+  } catch (e) {}
+  return "";
+}
+function openTeachersSchedule() {
+  const rawDay = (new Date().getDay() + 6) % 7;
+  teachersActiveDay = rawDay <= 4 ? rawDay : 0;
+  const inp = document.getElementById("teachersSearchInput");
+  if (inp) inp.value = "";
+  renderTeachersDayPills();
+  renderTeachersSchedule();
+  const bg = document.getElementById("teachersScheduleModalBg");
+  if (bg) bg.classList.add("active");
+}
+function closeTeachersSchedule() {
+  const bg = document.getElementById("teachersScheduleModalBg");
+  if (bg) bg.classList.remove("active");
+}
+function setTeachersDay(d) {
+  teachersActiveDay = d;
+  renderTeachersDayPills();
+  renderTeachersSchedule();
+}
+function renderTeachersDayPills() {
+  const wrap = document.getElementById("teachersDayPills");
+  if (!wrap) return;
+  const rawDay = (new Date().getDay() + 6) % 7;
+  let html = "";
+  TEACHERS_DAYS_SHORT.forEach((lbl, idx) => {
+    const isToday = idx === rawDay;
+    const isActive = teachersActiveDay === idx;
+    html += `<button type="button" class="ts-day-pill${isActive ? " active" : ""}${isToday ? " is-today" : ""}" onclick="setTeachersDay(${idx})">${lbl}${isToday ? " ·" : ""}</button>`;
+  });
+  html += `<button type="button" class="ts-day-pill${teachersActiveDay === -1 ? " active" : ""}" onclick="setTeachersDay(-1)">Все дни</button>`;
+  wrap.innerHTML = html;
+}
+function tsTeacherMatches(t, q) {
+  if (!q) return true;
+  if (t.name.toLowerCase().includes(q)) return true;
+  for (let d = 0; d < 5; d++) {
+    const slots = t.days[d] || {};
+    for (const s of Object.keys(slots)) {
+      const [cls, room] = slots[s];
+      if ((cls && cls.toLowerCase().includes(q)) || (room && room.toLowerCase().includes(q))) return true;
+      if (q === "спортзал" && room === "с") return true;
+    }
+  }
+  return false;
+}
+function renderTeachersSchedule() {
+  const body = document.getElementById("teachersScheduleBody");
+  if (!body) return;
+  const inp = document.getElementById("teachersSearchInput");
+  const q = (inp ? inp.value : "").trim().toLowerCase();
+  const rawDay = (new Date().getDay() + 6) % 7;
+  const filtered = TEACHERS_SCHEDULE.filter(t => tsTeacherMatches(t, q));
+
+  if (!filtered.length) {
+    body.innerHTML = `<div class="ts-empty-state">Ничего не найдено по запросу «${tsEscapeHtml(q)}»</div>`;
+    return;
+  }
+
+  // Desktop matrix table
+  let tableHtml = `<div class="ts-table-wrap"><table class="ts-table"><thead>`;
+  tableHtml += `<tr class="ts-day-row"><th class="ts-sticky-col" rowspan="2">Преподаватель</th>`;
+  for (let d = 0; d < 5; d++) {
+    tableHtml += `<th class="ts-day-head${d === rawDay ? " is-today" : ""}" colspan="7">${TEACHERS_DAYS[d]}</th>`;
+  }
+  tableHtml += `</tr><tr class="ts-slot-row">`;
+  for (let d = 0; d < 5; d++) {
+    for (let s = 1; s <= 7; s++) {
+      tableHtml += `<th class="ts-slot-head${d === rawDay ? " is-today" : ""}${s === 7 ? " ts-day-sep" : ""}">${s}</th>`;
+    }
+  }
+  tableHtml += `</tr></thead><tbody>`;
+  filtered.forEach((t, idx) => {
+    tableHtml += `<tr><td class="ts-teacher-cell"><span class="ts-teacher-num">${idx + 1}</span>${tsEscapeHtml(t.name)}</td>`;
+    for (let d = 0; d < 5; d++) {
+      const slots = t.days[d] || {};
+      for (let s = 1; s <= 7; s++) {
+        const entry = slots[s];
+        const clsNames = `ts-cell${d === rawDay ? " is-today" : ""}${s === 7 ? " ts-day-sep" : ""}${entry ? "" : " is-empty"}`;
+        if (entry) {
+          const [c, r] = entry;
+          const isWin = c.toLowerCase() === "окно";
+          tableHtml += `<td class="${clsNames}" title="${tsEscapeHtml(t.name)} · ${TEACHERS_DAYS[d]}, ${s} урок · ${tsEscapeHtml(c)} (${tsEscapeHtml(tsFormatRoom(r))})"><div class="ts-cell-inner"><span class="ts-cell-cls${isWin ? " is-window" : ""}">${tsEscapeHtml(c)}</span><span class="ts-cell-room">${tsEscapeHtml(r)}</span></div></td>`;
+        } else {
+          tableHtml += `<td class="${clsNames}"></td>`;
+        }
+      }
+    }
+    tableHtml += `</tr>`;
+  });
+  tableHtml += `</tbody></table></div>`;
+
+  // Mobile cards view
+  const daysToShow = teachersActiveDay === -1 ? [0, 1, 2, 3, 4] : [teachersActiveDay];
+  let cardsHtml = `<div class="ts-cards">`;
+  filtered.forEach(t => {
+    const initials = t.name.split(" ")[0].slice(0, 2).toUpperCase();
+    let totalLessons = 0;
+    daysToShow.forEach(d => { totalLessons += Object.keys(t.days[d] || {}).length; });
+    cardsHtml += `<div class="ts-card"><div class="ts-card-head"><div class="ts-card-name"><span class="ts-avatar-mini">${tsEscapeHtml(initials)}</span><span>${tsEscapeHtml(t.name)}</span></div><span class="ts-card-count${totalLessons === 0 ? " is-free" : ""}">${totalLessons === 0 ? "нет уроков" : totalLessons + " ур."}</span></div>`;
+    daysToShow.forEach(d => {
+      const slotsObj = t.days[d] || {};
+      const slotKeys = Object.keys(slotsObj).map(Number).sort((a, b) => a - b);
+      if (teachersActiveDay === -1 && slotKeys.length === 0) return;
+      if (teachersActiveDay === -1) {
+        cardsHtml += `<div class="ts-card-day-label">${TEACHERS_DAYS[d]}${d === rawDay ? " · сегодня" : ""}</div>`;
+      }
+      if (slotKeys.length === 0) {
+        cardsHtml += `<div style="font-size:12.5px;color:#64748b;font-weight:600;padding:4px 2px;">В этот день уроков нет</div>`;
+      } else {
+        cardsHtml += `<div class="ts-lesson-list">`;
+        slotKeys.forEach(s => {
+          const [c, r] = slotsObj[s];
+          const isWin = c.toLowerCase() === "окно";
+          const bt = tsGetBellTime(s);
+          cardsHtml += `<div class="ts-lesson-row"><div class="ts-lesson-left"><span class="ts-lesson-num">${s}</span><div class="ts-lesson-meta"><span class="ts-lesson-cls${isWin ? " is-window" : ""}">${isWin ? "Окно" : tsEscapeHtml(c) + " класс"}</span>${bt ? `<span class="ts-lesson-time">${tsEscapeHtml(bt)}</span>` : ""}</div></div><span class="ts-lesson-room">${tsEscapeHtml(tsFormatRoom(r))}</span></div>`;
+        });
+        cardsHtml += `</div>`;
+      }
+    });
+    cardsHtml += `</div>`;
+  });
+  cardsHtml += `</div>`;
+
+  body.innerHTML = tableHtml + cardsHtml;
+}
+document.addEventListener("click", (e) => {
+  const bg = document.getElementById("teachersScheduleModalBg");
+  if (bg && e.target === bg) closeTeachersSchedule();
+});
+
 function buildDiaryContextForAI() {
   const now = new Date();
   const todayIso = isoKey(now);
@@ -11999,7 +12661,11 @@ function buildDiaryContextForAI() {
     weeklySchedule,
     homework: hwList,
     attendanceThisQuarter: attSummary,
-    upcomingWorks: typeof getUpcomingWorkAlerts === "function" ? getUpcomingWorkAlerts() : []
+    upcomingWorks: typeof getUpcomingWorkAlerts === "function" ? getUpcomingWorkAlerts() : [],
+    teachersSchedule: TEACHERS_SCHEDULE.map(t => ({
+      name: t.name,
+      schedule: Object.fromEntries(TEACHERS_DAYS.map((dn, idx) => [dn, t.days[idx] || {}]))
+    }))
   };
 }
 
@@ -12177,7 +12843,7 @@ async function sendAiMessage() {
   const ctxJson = JSON.stringify(buildDiaryContextForAI());
   const systemInstruction = {
     parts: [{
-      text: `Ты умный и дружелюбный ИИ-помощник внутри школьного электронного дневника. Отвечай всегда на русском языке, чётко, красиво, с цифрами и списками.\nТебе доступны все данные дневника ученика (JSON ниже):\n${ctxJson}\n\nПравила:\n- На вопросы об аналитике/статистике давай подробный разбор: общий средний балл, сильные/слабые предметы, какие предметы ниже 3.50/4.50 и сколько 4 или 5 нужно до цели, посещаемость (Б/О/П/Н), ближайшие КР/СР/Диктанты.\n- На вопросы о Д/З ищи задания по указанной дате (сегодня, завтра или дата из текста).\n- Если пользователь просит записать Д/З, отметить его выполненным или поставить оценку — вызывай соответствующий инструмент (add_homework, mark_homework_done, add_grade). Не выдумывай, что записал, без вызова функции!\n- Помни, что двойная оценка через / (например 4/3) считается как две оценки, а знаки + и - не влияют на средний балл.`
+      text: `Ты умный и дружелюбный ИИ-помощник внутри школьного электронного дневника. Отвечай всегда на русском языке, чётко, красиво, с цифрами и списками.\nТебе доступны все данные дневника ученика (JSON ниже):\n${ctxJson}\n\nПравила:\n- На вопросы об аналитике/статистике давай подробный разбор: общий средний балл, сильные/слабые предметы, какие предметы ниже 3.50/4.50 и сколько 4 или 5 нужно до цели, посещаемость (Б/О/П/Н), ближайшие КР/СР/Диктанты.\n- На вопросы о Д/З ищи задания по указанной дате (сегодня, завтра или дата из текста).\n- На вопросы о расписании учителей (например «Якунина сегодня к какому уроку?», «где сейчас Стожарова?», «когда у Подоляк 9б?»): смотри поле teachersSchedule, учитывай todayWeekday (если сегодня выходной — так и скажи и предложи ближайший учебный день), точно называй номер урока, класс и кабинет ("с" = спортзал).\n- Если пользователь просит записать Д/З, отметить его выполненным или поставить оценку — вызывай соответствующий инструмент (add_homework, mark_homework_done, add_grade). Не выдумывай, что записал, без вызова функции!\n- Помни, что двойная оценка через / (например 4/3) считается как две оценки, а знаки + и - не влияют на средний балл.`
     }]
   };
 
